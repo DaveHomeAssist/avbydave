@@ -55,6 +55,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://avbydave.com/field-kit/power-lighting/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://avbydave.com/field-kit/troubleshooting/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://avbydave.com/rehearsal-capture/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
