@@ -3,4 +3,5 @@ Allow: /
 Disallow: /404.html
 Disallow: /transfer.html
 Disallow: /equipment-lab/data/
+Disallow: /equipment-lab/runtime/
 Sitemap: https://avbydave.com/sitemap.xml
