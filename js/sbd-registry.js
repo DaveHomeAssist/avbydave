@@ -198,6 +198,9 @@
     './js/sbd-public-nav.js',
     './js/av-theme.js',
     './js/av-theme-mode.js',
+    './js/av-show-site.js',
+    './js/av-glossary.mjs',
+    './css/av-glossary.css',
     './js/sbd-handoff.js',
     './js/responsive-tables.js',
     './js/av-calculator.js',
@@ -506,7 +509,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-gear-specs',
+    version:'v20261206-glossary',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

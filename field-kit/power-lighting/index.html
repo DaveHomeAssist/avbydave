@@ -11,8 +11,11 @@
 <meta property="og:title" content="Power and lighting planners | AV by Dave"><meta property="og:description" content="Distribution, generator capacity, beam geometry and universe planning."><meta property="og:type" content="website"><meta property="og:url" content="https://avbydave.com/field-kit/power-lighting/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="../viewing/viewing.css">
+<script src="../../js/av-show-site.js"></script>
 <script src="../../js/av-theme-mode.js"></script><script src="../../js/av-units.js"></script>
 <script type="module" src="planner.mjs"></script>
+<link rel="stylesheet" href="../../css/av-glossary.css">
+<script type="module" src="../../js/av-glossary.mjs"></script>
 </head>
 <body><a href="#main" class="skip">Skip to field checks</a><header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Field Kit</a></header>
 <main id="main"><h1>Power and lighting planners</h1>
@@ -49,5 +52,6 @@
 <label>Fixture count<input id="count" type="number" value="3" min="1" max="512"></label></div>
 <p id="patch-result" class="result" role="status"></p><details><summary>Fixture-by-fixture patch</summary><ol id="patch-list"></ol></details>
 <p>Starting at 1/499, a ten-slot fixture occupies 499–508. The next fixture begins at 2/1. Physical DMX output labels here are local worksheet labels from 1 to 65535. They require a gateway or console assignment. Art-Net shows decimal Net:Sub-Net:Universe and the actual wire Port-Address. Some consoles label wire address zero as display universe one. Address zero is deprecated in the current specification and is available here only for an existing legacy mapping.</p>
-<p><a href="https://www.etcconnect.com/WebDocs/Networking/GCEHelp/Content/00Definitions/Universe.htm">ETC DMX universe</a> · <a href="https://www.etcconnect.com/webdocs/Controls/LightDesigner_OnlineHelp5.1/Content/10UsingPatch/CreateACNUniverse.htm">ETC sACN numbering</a> · <a href="https://art-net.org.uk/downloads/art-net.pdf">Artistic Licence Art-Net specification</a> · <a href="../../av/?app=lighting">Open the Lighting console</a></p></section>
+<p><a href="https://www.etcconnect.com/WebDocs/Networking/GCEHelp/Content/00Definitions/Universe.htm">ETC DMX universe</a> · <a href="https://www.etcconnect.com/webdocs/Controls/LightDesigner_OnlineHelp5.1/Content/10UsingPatch/CreateACNUniverse.htm">ETC sACN numbering</a> · <a href="https://art-net.org.uk/downloads/art-net.pdf">Artistic Licence Art-Net specification</a> · <a href="../../av/?app=lighting">Open the Lighting console</a></p><div data-av-terms="universe" hidden></div>
+</section>
 </main></body></html>
