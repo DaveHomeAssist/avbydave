@@ -3,8 +3,8 @@
   "site": "avbydave",
   "domain": "avbydave.com",
   "sourceRepository": "DaveHomeAssist/system-by-dave",
-  "sourceCommit": "3158ff27b8bab31232def529e0caa729e8876802",
+  "sourceCommit": "09b4ae27382d852658243c1fbc5f751b0706fa53",
   "cutover": true,
-  "files": 899,
-  "artifactSha256": "51b664618ca8feeae23c928be35b2379c3c8c9036a4ae82ecf9990aecf50e424"
+  "files": 901,
+  "artifactSha256": "989464e79a8d78cb751d1f32acb99cad13bfb296867c224b2fcfe1348b90580b"
 }
