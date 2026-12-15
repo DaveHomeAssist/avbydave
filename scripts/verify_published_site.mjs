@@ -78,6 +78,20 @@ if (!has('av/index.html')) fail('the console at /av/ is not published.');
 const home = has('index.html') ? text('index.html') : '';
 if (!/id="getBehindConsole"[^>]*href="[^"]*av\/"/.test(home) && !/href="[^"]*av\/"[^>]*id="getBehindConsole"/.test(home)) fail('home page has no "Get behind the console" link to /av/.');
 
+// First visits open dark everywhere (Dave, Dec 15 2026). Saved choices still win.
+const DARK_DEFAULTS = [
+  ['index.html', /<html[^>]*data-av-theme="black"/],
+  ['blog/index.html', /<html[^>]*data-theme="dark"/],
+  ['equipment-lab/index.html', /<html[^>]*data-av-theme="dark"/],
+  ['ontrack.html', /<html[^>]*data-av-theme="dark"/],
+  ['ProjectorThrow/index.html', /saved !== "light"/],
+  ['ProjectorThrow/Stage3D.html', /saved!=='light'/]
+];
+for (const [rel, pattern] of DARK_DEFAULTS) {
+  if (!has(rel)) fail(rel + ' is not published.');
+  else if (!pattern.test(text(rel))) fail('first visit does not default to dark: ' + rel);
+}
+
 if (!has('field-kit/index.html')) fail('field-kit/ is not published.');
 const launch = has('js/sbd-launch-config.js') ? text('js/sbd-launch-config.js') : '';
 if (!/priceLabel:\s*'\$12'/.test(launch)) fail('Field Kit price label is not $12.');

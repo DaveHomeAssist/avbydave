@@ -35,7 +35,7 @@
       if (!plannerRequested) window.location.replace(`${DEFAULT_WORKSPACE}${window.location.search}`);
     })();
   </script>
-  <script>(() => { try { if (localStorage.getItem("throwline:theme:v1") === "dark") { document.documentElement.dataset.theme = "dark"; document.getElementById("themeColor").content = "#15181d"; } } catch { } })();</script>
+  <script>(() => { let saved = null; try { saved = localStorage.getItem("throwline:theme:v1"); } catch { } if (saved !== "light") { document.documentElement.dataset.theme = "dark"; document.getElementById("themeColor").content = "#15181d"; } })();</script>
   <!-- Inside an AV Suite console panel (?sbdEmbed=panel) the page marks itself embedded; Throwline keeps its own rail, which is the tool's workspace navigation. -->
   <script>if (window.parent !== window && new URLSearchParams(window.location.search).get("sbdEmbed") === "panel") document.documentElement.setAttribute("data-sbd-embed", "panel");</script>
   <!-- THROWLINE_CATALOG_START -->
@@ -4062,7 +4062,7 @@ window.AVWorkspaceVersion="v20261215-department-order";
     function applyTheme(theme, { persist = false, announce = false } = {}) {
       const dark = theme === "dark";
       if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
-      el.themeToggle.setAttribute("aria-pressed", String(dark));
+      el.themeToggle.setAttribute("aria-pressed", String(!dark));
       el.themeToggle.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
       el.themeLabel.textContent = dark ? "light" : "dark";
       el.themeColor.content = dark ? "#15181d" : "#f4f1ea";

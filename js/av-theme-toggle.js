@@ -25,7 +25,8 @@
     function sync() {
       var dark = isDark();
       button.textContent = dark ? 'Light mode' : 'Dark mode';
-      button.setAttribute('aria-pressed', String(dark));
+      /* Pressed means the light theme is on, so it reads false in dark mode. */
+      button.setAttribute('aria-pressed', String(!dark));
       button.setAttribute('aria-label', 'Use ' + (dark ? 'light' : 'dark') + ' mode');
     }
     button.addEventListener('click', function () {

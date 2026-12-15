@@ -10,7 +10,7 @@ export function App() {
   const [host] = useState<PackHost>(() => ({ show: type => workspace.current?.show(type) ?? false, notify: () => {}, resetLayout: () => {}, panels: () => workspace.current?.panels.map(panel => panel.type) || [], mode: () => workspace.current?.mode || 'desktop' }));
   const pack = useEquipmentLabPack(host), ws = useConsoleWorkspace(pack.views, pack.library); workspace.current = ws;
   const [short, setShort] = useState(innerHeight < 500);
-  const [theme, setTheme] = useState(() => { try { const value = localStorage.getItem('av-theme-mode.v1'); return value && ['light','dark','white','black','system'].includes(value) ? value : 'light'; } catch { return 'light'; } });
+  const [theme, setTheme] = useState(() => { try { const value = localStorage.getItem('av-theme-mode.v1'); return value && ['light','dark','white','black','system'].includes(value) ? value : 'dark'; } catch { return 'dark'; } });
   const dark = ['dark','black'].includes(theme) || theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches;
   useEffect(() => { const resize = () => setShort(innerHeight < 500); addEventListener('resize',resize); return () => removeEventListener('resize',resize); }, []);
   useEffect(() => { document.documentElement.dataset.avTheme = theme; for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[data-av-theme-color]')) meta.media = theme === 'system' ? `(prefers-color-scheme: ${meta.dataset.avThemeColor})` : meta.dataset.avThemeColor === (dark ? 'dark' : 'light') ? 'all' : 'not all'; }, [theme, dark]);
