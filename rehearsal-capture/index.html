@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-poKAfWpTcE3BLa2qM1XxaoTJM3RtvcYU/ogz06p/sic=' 'sha256-9YUnEsLMvh1L8aI7+IKzleXnvsMxg+LPk5CtfP8O91o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+viLZbFgGhowllQiZmpGLY0M3VuP/DMdL9sey20Nur4=' 'sha256-s0f/HMSaLt0EdfEDvs22qPoLDBlDXTfNKb4vcDk1g/g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="Step through a rehearsal capture cue by cue: photos, MIDI firings and observations, with review marks and notes kept in this browser.">
 <meta name="twitter:image" content="https://avbydave.com/img/rehearsal-capture-og.png">
 <meta name="twitter:image:alt" content="Rehearsal Capture reviewing a sample session: the before and after photos around cue 21 with the cue strip underneath">
-<script>// Rehearsal Capture appearance, shared with the console. Earlier browser keys are copied forward on read.
+<script>// Rehearsal Capture appearance, shared with the console. Earlier browser keys are copied forward on read. A first visit with nothing saved opens dark.
 // Loaded before styles so a remembered dark choice does not flash light first.
 (() => {
   if (window.RehearsalCaptureTheme) return;
@@ -35,7 +35,7 @@
   const modes = ['light', 'dark', 'system'];
   const valid = value => modes.includes(value);
   const media = window.matchMedia('(prefers-color-scheme: dark)');
-  let mode = 'light', persisted = true, inherited = false;
+  let mode = 'dark', persisted = true, inherited = false;
   function read() {
     try {
       const saved = localStorage.getItem(KEY);
@@ -53,8 +53,8 @@
       }
       const legacy = [carry('rehearsal-capture.theme.v1', 'wst.frozen.theme.v1'), carry('rehearsal-capture.monitor-theme.v1', 'projctl.monitor.theme.v1'), localStorage.getItem('theme')];
       try { legacy.unshift(JSON.parse(carry('rehearsal-capture.ui.v1', 'projctl.ui.v1') || 'null')?.theme); } catch { /* Another preference may still be valid. */ }
-      return legacy.find(valid) || (legacy.includes('deep-freeze') ? 'dark' : 'light');
-    } catch { persisted = false; return 'light'; }
+      return legacy.find(valid) || 'dark';
+    } catch { persisted = false; return 'dark'; }
   }
   const theme = () => mode === 'system' ? media.matches ? 'dark' : 'light' : mode;
   function apply() {
@@ -1899,7 +1899,7 @@ button[id^="t-"] { min-height: 44px; }
   'use strict';
   const FRC = window.FRC;
   const VERSION = '0.3.0';
-  const BUILT = '2026-12-06T14:30:55Z';
+  const BUILT = '2026-12-15T19:05:22Z';
   const TZ = 'America/New_York';
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
