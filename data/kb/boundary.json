@@ -1,0 +1,21 @@
+{
+  "$schema": "system-by-dave.kb-boundary.v1",
+  "note": "Learn articles are venue-neutral. Private terms are not stored in this public repository; set AVBD_KB_PRIVATE_TERMS (comma separated) in the environment to enforce them. The structural rules below always run (dashes, prices, private workspace links, local paths, personal email, unlisted addresses).",
+  "terms": [],
+  "patterns": [
+    {
+      "regex": "/Use[r]s/[a-z]",
+      "reason": "contains a local file path"
+    },
+    {
+      "regex": "[a-z0-9._%+-]+@(gmail|icloud|yahoo|outlook)\\.com",
+      "reason": "contains a personal email address"
+    }
+  ],
+  "allowedAddresses": [
+    "192.168.10.50",
+    "192.168.10.20",
+    "255.255.255.0",
+    "239.255.0.1"
+  ]
+}
