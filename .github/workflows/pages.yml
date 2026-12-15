@@ -1,15 +1,14 @@
 name: Deploy Pages
 
-# DaveHomeAssist/system-by-dave pushes this site's files here after its release
-# gates pass (scripts/publish_domain_site.sh). Edit the source there.
+# avbydave.com builds from this repository's source. It was split out of
+# DaveHomeAssist/system-by-dave on 2026-12-15 with its history. Every run checks
+# the site (npm run verify) and stages it with scripts/stage_domain_sites.mjs;
+# pushes to main then deploy GitHub Pages. Pull requests run the checks only.
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-    paths:
-      - '.github/workflows/pages.yml'
-      - '.github/scripts/**'
   workflow_dispatch:
 
 permissions:
@@ -24,42 +23,57 @@ concurrency:
 jobs:
   contract:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gen_sitemap.py --lastmod reads each page's last commit date
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
       - name: Verify publisher contract
         run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
       - name: Verify read-only metadata access
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/pages_artifact_ready.py --probe-access
+      - name: Site checks
+        run: npm run verify
+      - name: Build and check the published site
+        run: npm run build
+      # Headless only: the runner image already has Chromium's libraries.
+      - run: npx playwright install --only-shell chromium
+      - name: Home page console entry (browser)
+        run: npm run test:av-home-browser
 
   deploy:
     needs: contract
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
-      # Actions pinned by SHA, matching system-by-dave's Pages workflow.
+      # Actions pinned by SHA.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gen_sitemap.py --lastmod reads each page's last commit date
 
       - name: Stage site
         id: stage
         run: |
-          if [ ! -f source.json ]; then
-            echo "Nothing published yet; skipping deploy."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          mkdir -p _site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='/README.md' --exclude='_site' ./ _site/
-          echo "Staged $(find _site -type f | wc -l) files from $(python3 -c 'import json; print(json.load(open("source.json"))["sourceCommit"][:12])')."
+          node scripts/stage_domain_sites.mjs --out _sites
+          node scripts/verify_published_site.mjs _sites/avbydave
+          mv _sites/avbydave _site
+          echo "Staged $(find _site -type f | wc -l) files from $(git rev-parse --short=12 HEAD)."
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Configure Pages

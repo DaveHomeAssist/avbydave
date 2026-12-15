@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+_site/
+_sites/
+* 2.*
+* 3.*
+.env
+.env.*
+*.token
+*secret*.json
+credentials.json
