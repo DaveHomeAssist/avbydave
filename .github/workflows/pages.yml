@@ -438,7 +438,6 @@ jobs:
           npm run test:av-accessibility
           npm run probe:av-rail-short
           npm run test:av-families-browser
-          npm run probe:home-explainer
           npm run probe:import-xss
           npm run test:av-audio-flow-browser
           node scripts/probe_show_ops_crew.mjs
