@@ -11,7 +11,8 @@
   const compactFilm = matchMedia('(max-width: 720px)');
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const themeKey = 'av-theme-mode.v1';
-  let mode = 'white';
+  // First visit with nothing saved starts dark (Dave, Dec 15 2026).
+  let mode = 'black';
   let active;
   let timeline;
   let filmPaused = false;
@@ -28,7 +29,8 @@
     root.dataset.avTheme = mode;
     root.dataset.theme = dark ? 'dark' : 'light';
     theme.textContent = dark ? 'Light' : 'Dark';
-    theme.setAttribute('aria-pressed', String(dark));
+    // Pressed means the light theme is on, matching the 404 page toggle.
+    theme.setAttribute('aria-pressed', String(!dark));
     theme.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     document.querySelector('#themeColor').content = getComputedStyle(root).getPropertyValue('--av-surface').trim();
   }

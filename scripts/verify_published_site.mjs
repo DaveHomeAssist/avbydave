@@ -25,11 +25,6 @@ const text = (rel) => fs.readFileSync(path.join(dir, rel), 'utf8');
 const FAVICON_EXCEPTIONS = new Set([
   // Hash-pinned Equipment Lab package file; changing it needs a new package release.
   'equipment-lab/data/models/cartoni.maxima30.reference/checklist.html',
-  // PixelForge design reference pages.
-  'pixelforge/PixelForge Logo.html',
-  'pixelforge/PixelForge Home.html',
-  'pixelforge/PixelForge Onboarding.html',
-  'pixelforge/PixelForge Guide.html'
 ]);
 const PRIVATE_EMAIL = ['daverobertson', '9353@gmail.com'].join('');
 

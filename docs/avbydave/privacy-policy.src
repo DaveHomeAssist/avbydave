@@ -95,6 +95,14 @@
         <p>To work offline, the console and some tools use a service worker, a browser feature that keeps copies of the site's own pages and files in the browser's cache.</p>
       </section>
 
+      <section class="policy-section" aria-labelledby="operator-link-title">
+        <h2 id="operator-link-title">Operator names in shared links</h2>
+        <p>Some links to AV by Dave tools can carry an operator name in the address, as <code>?sbdOperator=</code> followed by the name. If you open a link like that, the site reads the name without asking you first.</p>
+        <p>On the StagePlotter page, the name is filled into the Owner field and saved with that page's layout in your browser's local storage, under the key <code>stage-plot.v1</code>. On tool pages that show the AV Suite dock at the bottom, the name is kept for that visit, and it is saved in local storage under the key <code>av-suite-dashboard.v1</code> if the dock saves while the link is open, for example when you mark the tool Ready, Issue or Skip, or save a dock note. Links between these tools can also pass the name along in the address.</p>
+        <p>The name stays in local storage on the device and browser you used. It isn't sent to AV by Dave or anyone else. The site has no accounts and no server copy of it.</p>
+        <p>To remove it, clear the Owner field on StagePlotter or use that page's Reset button. You can also clear site data for avbydave.com in your browser's settings, which removes it from both places. Clearing site data also removes your other saved work, so export a backup first if you want to keep it.</p>
+      </section>
+
       <section class="policy-section" aria-labelledby="cookies-title">
         <h2 id="cookies-title">Cookies</h2>
         <p>avbydave.com doesn't set cookies. The site remembers your settings and saved work with browser storage instead, as described above.</p>

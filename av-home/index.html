@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-av-theme="white">
+<html lang="en" data-theme="dark" data-av-theme="black">
 <head>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,7 +12,7 @@
 <!-- Published as the avbydave.com home page; this source path is its noindex alias (scripts/domain-sites.json). -->
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://avbydave.com/">
-<meta name="theme-color" content="#ffffff" id="themeColor">
+<meta name="theme-color" content="#080808" id="themeColor">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AV by Dave">
@@ -28,6 +28,8 @@
 <meta name="twitter:description" content="Live video engineering, projection and show control in the Philadelphia region.">
 <meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AV by Dave","url":"https://avbydave.com/","image":"https://avbydave.com/img/av-by-dave-og.png","description":"Live video engineering, projection and show control in the Philadelphia region.","founder":{"@type":"Person","name":"Dave Robertson","jobTitle":"Live event video engineer","memberOf":{"@type":"Organization","name":"IATSE Local 8"}},"email":"avbydave@gmail.com","telephone":"+1-267-665-3324","address":{"@type":"PostalAddress","addressLocality":"Oaklyn","addressRegion":"NJ","addressCountry":"US"},"areaServed":"Philadelphia region"}</script>
+<!-- Apply the saved theme (av-theme-mode.v1), or dark when nothing is saved, before the stylesheets paint. -->
+<script src="../js/av-theme-mode.js"></script>
 <link rel="stylesheet" href="../css/av-theme.css">
 <link rel="stylesheet" href="../av-home/home.css">
 <script defer src="../js/vendor/gsap.min.js"></script>
@@ -45,7 +47,7 @@
       <a href="https://avbydave.com/blog/">Blog</a>
       <a href="#brief">Contact</a>
     </nav>
-    <button class="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark</button>
+    <button class="theme" type="button" aria-label="Switch to light mode" aria-pressed="true">Light</button>
   </header>
   <main id="main" tabindex="-1">
     <section class="home-view hero" id="overview" aria-labelledby="overview-title">
