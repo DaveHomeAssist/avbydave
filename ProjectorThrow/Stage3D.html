@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://systembydave.com/img/throwline-og.jpg">
 <meta name="twitter:image:alt" content="Two large-venue projectors casting measured light cones across a 3D stage toward a projection screen">
 <title>Throwline Stage 3D · Spatial workspace</title>
-<script>(()=>{try{if(localStorage.getItem('throwline:theme:v1')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('themeColor').content='#101822';}}catch{}})();</script>
+<script>(()=>{let saved=null;try{saved=localStorage.getItem('throwline:theme:v1');}catch{}if(saved!=='light'){document.documentElement.dataset.theme='dark';document.getElementById('themeColor').content='#101822';}})();</script>
 <!-- Inside an AV Suite console panel (?sbdEmbed=panel) the page marks itself embedded; its header is the tool's own workspace navigation. -->
 <script>if(window.parent!==window&&new URLSearchParams(window.location.search).get("sbdEmbed")==="panel")document.documentElement.setAttribute("data-sbd-embed","panel");</script>
 <!-- THROWLINE_CATALOG_START -->
@@ -1644,7 +1644,7 @@ function currentTheme(){ return document.documentElement.dataset.theme === 'dark
 function applyTheme(theme,{persist=false,announceChange=false}={}){
   const dark = theme === 'dark';
   if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
-  themeToggle.setAttribute('aria-pressed', String(dark));
+  themeToggle.setAttribute('aria-pressed', String(!dark));
   themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
   themeLabel.textContent = dark ? 'light' : 'dark';
   themeColor.content = dark ? '#101822' : '#e9eef4';
