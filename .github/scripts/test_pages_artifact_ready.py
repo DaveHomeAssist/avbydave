@@ -126,8 +126,8 @@ class ArtifactContract(unittest.TestCase):
                     "fc324d3547104276b827a68afc52ff2a11cc49c9", "cd2ce8fcbc39b97be8ca5fce6e763baed58fa128"):
             self.assertIn("@" + pin, source)
         stage = source.split("      - name: Stage site\n", 1)[1].split("      - name: Configure Pages\n", 1)[0]
-        # Only the root README is excluded; package preservation has behavioral coverage.
-        self.assertEqual(hashlib.sha256(stage.encode()).hexdigest(), 'b0142a4d5264caa58097445cf7fbec79f2eff96d31441d4a73932907a5125b47')
+        # The stage step builds the site from source and checks it before upload.
+        self.assertEqual(hashlib.sha256(stage.encode()).hexdigest(), '9d53def2e92a13548516acd6116f8d6b79c8b320ee69c4358dc0ae99564b82d0')
 
 
 if __name__ == "__main__":

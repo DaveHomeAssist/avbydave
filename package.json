@@ -1,0 +1,40 @@
+{
+  "name": "avbydave",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/stage_domain_sites.mjs --out _sites && node scripts/verify_published_site.mjs _sites/avbydave",
+    "verify": "node scripts/stage_domain_sites.mjs --check && node scripts/sync_av_search.cjs --check && npm run verify:equipment-lab && npm run test:unit",
+    "test:unit": "node --test scripts/av_public_names.test.mjs scripts/domain_robots.test.mjs scripts/field_kit_launch.test.mjs",
+    "sync:av-search": "node scripts/sync_av_search.cjs",
+    "test:av-home-browser": "node scripts/probe_av_home_entry.mjs",
+    "probe:field-kit": "node scripts/launch/probe_field_kit.mjs",
+    "hash:field-kit-link": "node scripts/launch/field_kit_link_hash.mjs",
+    "build:equipment-lab": "vite build --config apps/equipment-lab/vite.config.ts",
+    "typecheck:equipment-lab": "tsc -p apps/equipment-lab/tsconfig.json --noEmit",
+    "verify:equipment-lab": "node scripts/equipment_lab_release.mjs --check && node scripts/equipment_lab_rig_transport.mjs --check && node scripts/equipment_lab_public_catalog.mjs --check && node scripts/equipment_lab_stable_keys.mjs",
+    "sync:equipment-lab": "node scripts/equipment_lab_release.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "0.184.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "axe-core": "4.14.1",
+    "dexie": "^4.0.11",
+    "playwright": "1.63.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "0.184.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.4.5",
+    "vitest": "4.1.12",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@xyflow/react": "^12.12.0",
+    "gsap": "^3.15.0"
+  }
+}
