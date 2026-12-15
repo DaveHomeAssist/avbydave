@@ -117,7 +117,10 @@ class ArtifactContract(unittest.TestCase):
         source = (Path(__file__).parents[1] / "workflows/pages.yml").read_text()
         self.assertIn("cancel-in-progress: false", source)
         self.assertIn("permissions:\n  contents: read\n  pages: write\n  id-token: write", source)
-        self.assertIn("needs: contract\n    if: github.event_name != 'pull_request'", source)
+        # Deploy waits for the contract job and every AV build/browser job, and only runs on main.
+        self.assertIn("needs: [contract, site-browser, av-video, equipment-lab, panels, retained, retained-consoles]\n    # Pull requests and manual runs on other branches check only; main deploys.\n    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'", source)
+        for job in ("site-browser", "av-video", "equipment-lab", "panels", "retained", "retained-consoles"):
+            self.assertIn("\n  " + job + ":\n", source)
         self.assertIn("PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}", source)
         self.assertEqual(source.count("${{ env.PAGES_ARTIFACT_NAME }}"), 2)
         self.assertIn("EXPECTED_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}", source)
