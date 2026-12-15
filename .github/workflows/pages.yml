@@ -372,8 +372,83 @@ jobs:
           git diff --exit-code -- the-shop infrastructure av-video av-audio show-ops show-control front-office av-lighting
           test -z "$(git status --porcelain -- the-shop infrastructure av-video av-audio show-ops show-control front-office av-lighting)"
 
+  av-contracts:
+    name: AV contracts (workspaces, viewports, themes, Learn, accessibility)
+    if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Actions pinned by SHA per GitHub's security-hardening guide.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gen_sitemap.py --lastmod reads each page's last commit date
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install verification dependencies
+        run: npm ci
+
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Verify Throwline browser runtime
+        env:
+          CHROME_CHANNEL: chrome
+        run: npm run test:throwline-browser
+
+      - name: Verify bounded workspaces in WebKit and OnTrack
+        env:
+          CHROME_CHANNEL: chrome
+        run: |
+          AV_WORKSPACE_BROWSER=webkit npm run test:av-workspace
+          npm run test:ontrack-browser
+
+      - name: Verify theme readiness, themes and viewports
+        env:
+          CHROME_CHANNEL: chrome
+          VIEWPORT_BASE: http://127.0.0.1:4173/
+        run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          npm run test:av-theme-readiness
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/av-viewport-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail "$VIEWPORT_BASE" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --silent --fail "$VIEWPORT_BASE" >/dev/null
+          node scripts/probe_av_themes.js --base="$VIEWPORT_BASE" --width=390
+          node scripts/probe_av_themes.js --base="$VIEWPORT_BASE" --width=1280
+          npm run test:calculator-viewport
+          node scripts/probe_cue_viewport.cjs
+          node scripts/probe_stage_viewport.cjs
+
+      - name: Verify Cue Sheet editing, console guide, accessibility and short screens
+        env:
+          CHROME_CHANNEL: chrome
+        run: |
+          npm run probe:cue-sheet-editing
+          npm run probe:console-guide
+          npm run test:av-accessibility
+          npm run probe:av-rail-short
+          npm run test:av-families-browser
+          npm run probe:import-xss
+          npm run test:av-audio-flow-browser
+          node scripts/probe_show_ops_crew.mjs
+
+      - name: Verify Learn in a browser
+        env:
+          CHROME_CHANNEL: chrome
+        run: npm run test:learn-browser
+
   deploy:
-    needs: [contract, site-browser, av-video, equipment-lab, panels, retained, retained-consoles]
+    needs: [contract, site-browser, av-video, equipment-lab, panels, retained, retained-consoles, av-contracts]
     # Pull requests and manual runs on other branches check only; main deploys.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
