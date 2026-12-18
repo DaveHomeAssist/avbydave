@@ -30,6 +30,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AV by Dave","url":"https://avbydave.com/","image":"https://avbydave.com/img/av-by-dave-og.png","description":"Live video engineering, projection and show control in the Philadelphia region.","founder":{"@type":"Person","name":"Dave Robertson","jobTitle":"Live event video engineer","memberOf":{"@type":"Organization","name":"IATSE Local 8"}},"email":"avbydave@gmail.com","telephone":"+1-267-665-3324","address":{"@type":"PostalAddress","addressLocality":"Oaklyn","addressRegion":"NJ","addressCountry":"US"},"areaServed":"Philadelphia region"}</script>
 <!-- Apply the saved theme (av-theme-mode.v1), or dark when nothing is saved, before the stylesheets paint. -->
 <script src="../js/av-theme-mode.js"></script>
+<link rel="preload" as="image" href="../av-home/follow-the-picture.webp" fetchpriority="high">
 <link rel="stylesheet" href="../css/av-theme.css">
 <link rel="stylesheet" href="../av-home/home.css">
 <script defer src="../js/vendor/gsap.min.js"></script>
@@ -62,7 +63,7 @@
         </div>
       </div>
       <figure class="film">
-        <video id="heroFilm" width="960" height="1000" muted loop playsinline preload="none" poster="../av-home/follow-the-picture.jpg?v=polish-2026-12-09" data-src="../av-home/follow-the-picture.mp4?v=polish-2026-12-09" data-compact-src="../av-home/follow-the-picture-phone.mp4?v=polish-2026-12-09" aria-hidden="true"></video>
+        <video id="heroFilm" width="960" height="1000" muted loop playsinline preload="none" poster="../av-home/follow-the-picture.webp" data-src="../av-home/follow-the-picture.mp4?v=polish-2026-12-09" data-compact-src="../av-home/follow-the-picture-phone.mp4?v=polish-2026-12-09" aria-hidden="true"></video>
         <figcaption><a class="film-action" href="#switcher">Try the M/E 1 switcher <span aria-hidden="true">↗</span></a></figcaption>
         <button type="button" class="film-toggle" hidden aria-label="Pause equipment film">Pause film</button>
       </figure>
