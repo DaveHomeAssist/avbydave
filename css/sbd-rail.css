@@ -479,3 +479,29 @@
     width: 224px;
   }
 }
+
+/* AV console (/av/) and other .av-video-shell pages: the same hold as the Equipment
+   Lab above. Below 720px the launcher is a 44px bar above the workspace; from 720px
+   the rail is a 56px (224px from 1440px) column beside it. Until the rail mounts the
+   host is empty, so keep that row or column open and the workspace doesn't move. */
+@media screen {
+  .av-video-shell > .sbd-rail-host:empty:not([data-rail-state="unavailable"]) {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    height: 44px;
+  }
+}
+
+@media screen and (min-width: 720px) {
+  .av-video-shell > .sbd-rail-host:empty:not([data-rail-state="unavailable"]) {
+    height: auto;
+    width: 56px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .av-video-shell > .sbd-rail-host:empty:not([data-rail-state="unavailable"]) {
+    width: 224px;
+  }
+}
