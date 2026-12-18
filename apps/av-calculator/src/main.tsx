@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { PageErrorBoundary } from '../../shared/av-console/PageErrorBoundary';
 import { prepare } from './bridge';
 import '../../shared/av-console/console.css';
 import './styles.css';
@@ -13,7 +14,7 @@ function start() {
   setTimeout(() => {
     prepare();
     if (window.parent !== window && new URLSearchParams(location.search).get('sbdEmbed') === 'console') document.documentElement.classList.add('calculator-embedded');
-    createRoot(document.getElementById('calculatorRoot')!).render(<React.StrictMode><App /></React.StrictMode>);
+    createRoot(document.getElementById('calculatorRoot')!).render(<React.StrictMode><PageErrorBoundary label="AV Calculator"><App /></PageErrorBoundary></React.StrictMode>);
     document.documentElement.dataset.calculatorViewport = 'ready';
   }, 0);
 }

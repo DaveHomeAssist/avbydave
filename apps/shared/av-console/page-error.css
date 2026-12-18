@@ -1,0 +1,8 @@
+/* Crash screen for the standalone tool pages; mirrors .suite-blocked in apps/av-suite/src/shell.css. */
+.av-page-error{display:grid;align-content:center;justify-items:start;gap:8px;min-height:100vh;max-width:34rem;margin:0 auto;padding:24px;box-sizing:border-box;color:var(--av-text,#211d1a);font-family:inherit}
+.av-page-error h1{margin:0;font-size:22px;line-height:1.25}
+.av-page-error p{margin:0;font-size:15px;line-height:1.5;color:var(--av-text-2,var(--av-text,#211d1a))}
+.av-page-error button{min-height:44px;padding:0 16px;border:1px solid var(--av-line-strong,var(--av-line,currentColor));border-radius:8px;background:var(--av-surface-2,transparent);color:var(--av-text,inherit);font:inherit;cursor:pointer}
+.av-page-error a{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;color:var(--av-accent,#9e432b)}
+.av-page-error button:focus-visible,.av-page-error a:focus-visible{outline:2px solid var(--av-focus,var(--av-accent,#e08a4f));outline-offset:2px}
+.av-page-error__detail{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px!important;color:var(--av-muted,var(--av-text,#211d1a))!important;overflow-wrap:anywhere}
