@@ -454,3 +454,28 @@
     display: none !important;
   }
 }
+
+/* Equipment Lab: hold the rail's grid column open until sbd-rail-mount.js fills the
+   host. Without this, #root painted at the left edge and then slid 44px (phone
+   launcher) or 56px (desktop rail) right when the rail mounted, a layout shift of
+   about 0.05 on every load. */
+@media screen {
+  .lab-shell > .sbd-rail-host:empty:not([data-rail-state="unavailable"]) {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    width: 44px;
+  }
+}
+
+@media screen and (min-width: 720px) {
+  .lab-shell > .sbd-rail-host:empty:not([data-rail-state="unavailable"]) {
+    width: 56px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .lab-shell > .sbd-rail-host:empty:not([data-rail-state="unavailable"]) {
+    width: 224px;
+  }
+}
