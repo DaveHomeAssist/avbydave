@@ -26,6 +26,8 @@ In 054 the Field Kit color sampler explains the sample count. The additional ras
 
 In 055 the same stage image shows how a rolling shutter samples pulsing light. Each row averages a sinusoid over its exposure. At 120 Hz and 1/240 s expect bands. At 1/120 s or 1/60 s expect equal light. With 100 Hz try 1/100 s. Scan time changes the spacing and steady light removes the bands at every shutter setting. Check all 36 combinations, reset, route restoration and the printed comparison. The simulation holds motion still and normalizes to the brightest row.
 
+In 056 the audience compares playback with an upright projector. The source flip, Rear mode and viewing through the back of a translucent screen each contribute a horizontal reflection. Test all eight combinations, including the apparently correct result when two errors cancel. Verify the playback reference, screen, status, reset, saved link and printed comparison.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.
