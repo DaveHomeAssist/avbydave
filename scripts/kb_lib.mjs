@@ -150,7 +150,7 @@ export function loadDenylist() {
   return list;
 }
 
-export function checkArticle(article, { tools, gear, categories, denylist }) {
+export function checkArticle(article, { tools, gear, models, categories, denylist }) {
   const problems = [];
   const where = `data/kb/articles/${article.entry.id}.md`;
   const need = ['id', 'title', 'category', 'type', 'summary', 'status', 'last_verified'];
@@ -162,6 +162,8 @@ export function checkArticle(article, { tools, gear, categories, denylist }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(article.last_verified || '')) problems.push(`${where}: last_verified must be YYYY-MM-DD.`);
   for (const id of article.related_tools || []) if (!tools.has(id)) problems.push(`${where}: related tool "${id}" is not a registry tool or guide.`);
   for (const id of article.related_gear || []) if (!gear.has(id)) problems.push(`${where}: related gear "${id}" is not a Gear Reference sheet.`);
+  // `models` is the Equipment Lab inventory; a caller that does not pass it skips the check.
+  for (const id of article.related_models || []) if (models && !models.has(id)) problems.push(`${where}: related model "${id}" is not an Equipment Lab entry.`);
   const sources = new Map((article.sources || []).map((s) => [s.id, s]));
   for (const s of sources.values()) {
     if (!/^https:\/\//.test(s.url || '')) problems.push(`${where}: source "${s.id}" needs an https URL.`);

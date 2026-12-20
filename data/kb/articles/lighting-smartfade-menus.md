@@ -8,6 +8,7 @@ audience: [lighting tech, A/V generalist running a small desk, ballroom and meet
 status: published
 last_verified: 2026-12-08
 related_tools: [av-lighting, desk-specs, console-spec, lighting-planner]
+related_models: [I03]
 glossary: [DMX512, patch, independent, HTP, sequence, stack, crossfader, MIDI Show Control, grand master]
 sources:
   - id: sf-manual

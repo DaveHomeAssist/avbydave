@@ -1,0 +1,14 @@
+{
+  "schema": "system-by-dave.device-links.v1",
+  "note": "One row per physical device that appears in more than one catalog. gearId is a Gear Reference sheet (data/gear/index.json), labId an Equipment Lab entry (equipment-lab/runtime/catalog.json), throwlineId a Throwline projector (ProjectorThrow/data/throwline-pilot-catalog.v1.json). Leave a field empty when the device is not in that catalog.",
+  "updated": "2026-12-20",
+  "devices": [
+    { "gearId": "blackmagic-atem-television-studio-hd8-iso", "labId": "F01", "throwlineId": "" },
+    { "gearId": "blackmagic-atem-camera-control-panel", "labId": "F02", "throwlineId": "" },
+    { "gearId": "birddog-p240", "labId": "F03", "throwlineId": "" },
+    { "gearId": "ptzoptics-superjoy-g1", "labId": "F04", "throwlineId": "" },
+    { "gearId": "blackmagic-ursa-broadcast-g2", "labId": "R01", "throwlineId": "" },
+    { "gearId": "blackmagic-camera-fiber-converter", "labId": "R04", "throwlineId": "" },
+    { "gearId": "blackmagic-studio-fiber-converter", "labId": "R05", "throwlineId": "" }
+  ]
+}

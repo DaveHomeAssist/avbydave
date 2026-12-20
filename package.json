@@ -64,6 +64,7 @@
     "test:av-audio-drafts-browser": "node scripts/probe_av_audio_drafts.mjs",
     "test:av-job-links-browser": "node scripts/probe_av_job_links.mjs",
     "test:av-issues-panel-browser": "node scripts/probe_av_issues_panel.mjs",
+    "test:device-links-browser": "node scripts/probe_device_links.mjs",
     "test:av-routes-browser": "AV_FAMILY_REDIRECTS=1 node scripts/probe_av_routes.mjs",
     "test:av-retained-browser": "node scripts/probe_av_retained.mjs",
     "test:av-canvas-menus-browser": "node scripts/probe_av_canvas_menus.mjs",

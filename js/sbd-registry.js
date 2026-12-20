@@ -293,6 +293,7 @@
     './css/responsive-tables.css',
     './css/fonts.css',
     './data/gear/index.json',
+    './data/gear/device-links.json',
     './data/gear/epson-powerlite-x39.json',
     './data/gear/blackmagic-ursa-broadcast-g2.json',
     './data/gear/fujinon-4k-broadcast-zoom.json',
@@ -538,7 +539,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261220-all-issues',
+    version:'v20261220-device-links',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

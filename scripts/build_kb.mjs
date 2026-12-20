@@ -41,6 +41,15 @@ for (const g of registry.guides) links.set(g.id, { name: g.name, href: g.href, e
 const gearIndex = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/gear/index.json'), 'utf8'));
 const gearList = gearIndex.entries || gearIndex.sheets || gearIndex.items || [];
 const gear = new Map(gearList.map((g) => [g.id, g]));
+/* Equipment Lab models for the devices an article covers (reconciliation C5). An article names a
+   model directly with related_models, and a related gear sheet brings its model along through
+   data/gear/device-links.json. */
+const labModels = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'equipment-lab/runtime/catalog.json'), 'utf8')).entries.map((m) => [m.inventoryId, m]));
+const sheetModel = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/gear/device-links.json'), 'utf8')).devices.filter((d) => d.gearId && d.labId).map((d) => [d.gearId, d.labId]));
+function modelsFor(a) {
+  const ids = [...(a.related_models || []), ...(a.related_gear || []).map((id) => sheetModel.get(id)).filter(Boolean)];
+  return [...new Set(ids)].filter((id) => labModels.has(id));
+}
 const glossary = loadGlossaryTerms();
 
 function listGenerated() {
@@ -158,7 +167,8 @@ function articlePage(a, published) {
   const sources = (a.sources || []).map((s) => `<li id="src-${s.id}"><a href="${escapeHtml(s.url)}" rel="noopener noreferrer">${escapeHtml(s.title)}</a></li>`).join('');
   const accuracy = (a.accuracy || []).map((x) => `<tr><td>${inline(x.claim)}</td><td><span class="kb-status kb-${x.status}" title="${escapeHtml(STATUS_TEXT[x.status])}">${x.status}</span></td><td>${x.source ? `<a href="#src-${x.source}">Source</a>` : ''}${x.note ? `${x.source ? '. ' : ''}${inline(x.note)}` : ''}</td></tr>`).join('');
   const tools = (a.related_tools || []).map((id) => `<li>${linkFor(id, 2)}</li>`).join('');
-  const gearLinks = (a.related_gear || []).map((id) => `<li><a href="../../gear-reference.html#${id}">${escapeHtml(gear.get(id).displayName || id)}</a></li>`).join('');
+  const gearLinks = (a.related_gear || []).map((id) => `<li><a href="../../gear-reference.html?gear=${id}">${escapeHtml(gear.get(id).displayName || id)}</a></li>`).join('');
+  const modelLinks = modelsFor(a).map((id) => `<li><a href="../../equipment-lab/?equipment=${id}">${escapeHtml(labModels.get(id).name)}</a></li>`).join('');
   const i = published.indexOf(a);
   const prev = published[i - 1];
   const next = published[i + 1];
@@ -176,7 +186,7 @@ ${terms.length ? `<div data-av-terms="${terms.join(' ')}" hidden></div>` : ''}
 ${toc.length > 2 ? `<nav class="kb-toc" aria-label="On this page"><h2>On this page</h2><ul>${toc.map((t) => `<li><a href="#${t.id}">${inline(t.text)}</a></li>`).join('')}</ul></nav>` : ''}
 ${html}
 ${tools ? `<section class="kb-related" aria-labelledby="try"><h2 id="try">Try it</h2><ul>${tools}</ul></section>` : ''}
-${gearLinks ? `<section class="kb-related" aria-labelledby="gear"><h2 id="gear">Gear sheets</h2><ul>${gearLinks}</ul></section>` : ''}
+${gearLinks ? `<section class="kb-related" aria-labelledby="gear"><h2 id="gear">Gear sheets</h2><ul>${gearLinks}</ul></section>` : ''}${modelLinks ? `<section class="kb-related" aria-labelledby="models"><h2 id="models">3D models</h2><ul>${modelLinks}</ul></section>` : ''}
 <section aria-labelledby="sources"><h2 id="sources">Sources</h2><ol class="kb-sources">${sources}</ol></section>
 <section aria-labelledby="accuracy"><h2 id="accuracy">Accuracy log</h2>
 <p>Each claim is labeled confirmed, corrected, unverified or estimate, the same scale the Gear Reference uses.</p>
@@ -198,7 +208,7 @@ const ids = new Set();
 for (const a of articles) {
   if (ids.has(a.id)) problems.push(`data/kb/index.json: duplicate article ${a.id}.`);
   ids.add(a.id);
-  problems.push(...checkArticle(a, { tools: new Set(links.keys()), gear: new Set(gear.keys()), categories, denylist }));
+  problems.push(...checkArticle(a, { tools: new Set(links.keys()), gear: new Set(gear.keys()), models: new Set(labModels.keys()), categories, denylist }));
 }
 problems.push(...checkBoundary(JSON.stringify(index), 'data/kb/index.json', denylist));
 const learnGuide = registry.guides.find((g) => g.id === 'learn');

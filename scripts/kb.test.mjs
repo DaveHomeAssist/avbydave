@@ -79,6 +79,13 @@ test('confirmed claims need a listed source', () => {
   assert.deepEqual(ok, []);
 });
 
+test('a related model must be an Equipment Lab entry', () => {
+  const base = { id: 'a', title: 'T', category: 'cameras', type: 'how-to', summary: 'S', status: 'published', last_verified: '2026-12-06', entry: { id: 'a' }, text: 'ok', sources: [{ id: 's', title: 'Maker', url: 'https://example.com' }], accuracy: [{ claim: 'X', status: 'confirmed', source: 's' }] };
+  const ctx = { tools: new Set(), gear: new Set(), models: new Set(['I03']), categories: new Set(['cameras']), denylist };
+  assert.deepEqual(checkArticle({ ...base, related_models: ['I03'] }, ctx), []);
+  assert.ok(checkArticle({ ...base, related_models: ['Z99'] }, ctx).some((p) => /related model "Z99" is not an Equipment Lab entry/.test(p)));
+});
+
 test('every indexed article loads and stays inside the boundary', () => {
   const index = loadIndex();
   const articles = loadArticles(index);

@@ -425,6 +425,7 @@
     </div>
     <div class="top-actions">
       <div class="chips" id="entryChips" aria-label="Gear summary"></div>
+      <a class="button" id="labLink" href="equipment-lab/" hidden>3D model</a>
       <button class="button" id="printAll" type="button">Print all</button>
     </div>
   </header>
@@ -466,6 +467,9 @@
   'use strict';
 
   var INDEX_URL='data/gear/index.json';
+  /* Devices that also have an Equipment Lab model (data/gear/device-links.json). Optional: the library works without it. */
+  var LINKS_URL='data/gear/device-links.json';
+  var deviceLinks=[];
   var ALLOWED_TYPES=['specTable','table','figure','figure+table','procedure','checklist','cards','accuracyLog','parts'];
   var ACCURACY_STATUSES=['confirmed','corrected','unverified','estimate'];
   var indexData=null;
@@ -578,6 +582,18 @@
     $('entryChips').appendChild(beta);
     (entry.tags||[]).slice(0,4).forEach(function(tag){$('entryChips').appendChild(element('span','chip',tag));});
     $('entryChips').appendChild(element('span','chip '+String(entry.status||'').toLowerCase(),entry.status||'Current'));
+    renderLabLink(entry);
+  }
+
+  function renderLabLink(entry){
+    var link=$('labLink');
+    var match=deviceLinks.find(function(row){return row.gearId===entry.id;});
+    var labId=match&&/^[A-Z]\d{2}$/.test(match.labId)?match.labId:'';
+    link.hidden=!labId;
+    if(!labId) return;
+    link.href='equipment-lab/?equipment='+labId;
+    link.setAttribute('aria-label','Inspect the '+entry.displayName+' 3D model in Equipment Lab');
+    link.title='Inspect in Equipment Lab';
   }
 
   function appendHeading(panel,section,index){
@@ -980,7 +996,12 @@
 
   function boot(){
     setLoadState('Loading Gear Reference','Reading the local library index.',false);
-    return fetchJson(INDEX_URL).then(validateIndex).then(function(data){
+    // The cross-catalog links load beside the index; a missing or damaged file only hides the model link.
+    var links=fetchJson(LINKS_URL).then(function(data){
+      deviceLinks=data&&Array.isArray(data.devices)?data.devices.filter(function(row){return row&&cleanId(row.gearId)&&typeof row.labId==='string';}):[];
+    }).catch(function(){deviceLinks=[];});
+    return Promise.all([fetchJson(INDEX_URL).then(validateIndex),links]).then(function(results){
+      var data=results[0];
       indexData=data;
       populateIndex();
       var requested=requestedEntryId();

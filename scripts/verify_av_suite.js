@@ -211,7 +211,7 @@ function assertRailRegistryContracts(registry) {
     if (!registry.baseAssets.includes(asset)) fail(`Rail asset is missing from baseAssets: ${asset}.`);
     if (!registry.offlineAssets().includes(asset)) fail(`Rail asset is missing from offlineAssets: ${asset}.`);
   });
-  if (registry.version !== 'v20261220-all-issues') fail(`AV cache generation is not current: ${registry.version}.`);
+  if (registry.version !== 'v20261220-device-links') fail(`AV cache generation is not current: ${registry.version}.`);
   if (registry.offlineAssets().some((asset) => /^https?:/i.test(asset))) fail('Offline assets include an external host.');
 
   const storageKeyCount = registry.tools.flatMap((tool) => tool.storageKeys || []).length;
@@ -226,7 +226,7 @@ function assertRailRegistryContracts(registry) {
     const stub = read(tool.href);
     if (!/<meta name="robots" content="noindex,follow">/.test(stub) || !stub.includes(`location.replace('/av/?app=${tool.retired}')`) || !/rel="canonical" href="https:\/\/avbydave\.com\/"/.test(stub)) fail(`Retired route ${tool.href} is not a noindex redirect stub into /av/?app=${tool.retired}.`);
   });
-  if (registry.tools.length !== 42 || registry.baseAssets.length !== 271 || registry.offlineAssets().length !== 290 || storageKeyCount !== 76) {
+  if (registry.tools.length !== 42 || registry.baseAssets.length !== 272 || registry.offlineAssets().length !== 291 || storageKeyCount !== 76) {
     fail(`AV application integration changed an inventory count unexpectedly (tools=${registry.tools.length}, baseAssets=${registry.baseAssets.length}, offlineAssets=${registry.offlineAssets().length}, storageKeys=${storageKeyCount}).`);
   }
   (registry.externals || []).forEach((external) => {
@@ -446,6 +446,27 @@ async function assertRemoteChecks(registry) {
   assertRailRegistryContracts(registry);
   assertPageContracts(registry);
   await assertRemoteChecks(registry);
+
+  // One identity per physical device (data/gear/device-links.json): every id must exist in its catalog.
+  {
+    const links = JSON.parse(read('data/gear/device-links.json'));
+    const gearIds = new Set(JSON.parse(read('data/gear/index.json')).entries.map((entry) => entry.id));
+    const labIds = new Set(JSON.parse(read('equipment-lab/runtime/catalog.json')).entries.map((entry) => entry.inventoryId));
+    const throwIds = new Set(JSON.parse(read('ProjectorThrow/data/throwline-pilot-catalog.v1.json')).projectors.map((entry) => entry.projector_id));
+    if (links.schema !== 'system-by-dave.device-links.v1' || !Array.isArray(links.devices) || !links.devices.length) fail('data/gear/device-links.json is missing its schema or devices.');
+    const seen = { gearId: new Set(), labId: new Set(), throwlineId: new Set() };
+    for (const row of links.devices || []) {
+      const label = JSON.stringify(row);
+      if (!row || Object.keys(row).sort().join() !== 'gearId,labId,throwlineId' || Object.values(row).some((value) => typeof value !== 'string')) { fail(`Device link ${label} must have exactly gearId, labId and throwlineId strings.`); continue; }
+      if ([row.gearId, row.labId, row.throwlineId].filter(Boolean).length < 2) fail(`Device link ${label} joins fewer than two catalogs.`);
+      if (row.gearId && !gearIds.has(row.gearId)) fail(`Device link gearId ${row.gearId} is not a Gear Reference sheet.`);
+      if (row.labId && !labIds.has(row.labId)) fail(`Device link labId ${row.labId} is not an Equipment Lab entry.`);
+      if (row.throwlineId && !throwIds.has(row.throwlineId)) fail(`Device link throwlineId ${row.throwlineId} is not a Throwline projector.`);
+      for (const key of Object.keys(seen)) { if (row[key] && seen[key].has(row[key])) fail(`Device link ${key} ${row[key]} appears twice.`); seen[key].add(row[key]); }
+    }
+    if (!/LINKS_URL='data\/gear\/device-links\.json'/.test(read('gear-reference.html')) || !/data\/gear\/device-links\.json/.test(read('apps/equipment-lab/src/pack.tsx'))) fail('Gear Reference and Equipment Lab must both read data/gear/device-links.json.');
+    notes.push(`deviceLinks=${(links.devices || []).length}`);
+  }
 
   if (failures.length) {
     console.error('AV Suite verification failed:');

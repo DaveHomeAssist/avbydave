@@ -443,6 +443,7 @@ jobs:
           npm run test:av-audio-drafts-browser
           npm run test:av-job-links-browser
           npm run test:av-issues-panel-browser
+          npm run test:device-links-browser
           node scripts/probe_show_ops_crew.mjs
 
       - name: Verify Learn in a browser
