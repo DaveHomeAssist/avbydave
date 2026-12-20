@@ -1,7 +1,8 @@
 import { blank, validPlan, KEY, type InfrastructurePlan, type RecordRow, type Kind } from '../../../infrastructure/model.mjs';
 import { workspaceSchema, type Workspace, type PanelDef, type View } from '../../shared/av-console/layout';
+import { withJob } from '../../shared/av-console/job';
 
-export type Plan = InfrastructurePlan & { workspace?: Workspace };
+export type Plan = InfrastructurePlan & { workspace?: Workspace; jobId?: string };
 export const DRAFT_KEY = 'sbd.infrastructure.draft.v1';
 export const LAYOUT_KEY = 'sbd.infrastructure.layout.v1';
 export const LIBRARY: PanelDef[] = [
@@ -23,7 +24,7 @@ export const DEFAULT_VIEWS: View[] = [
   ] },
 ];
 export function parsePlan(value: unknown): Plan {
-  const plan = validPlan(value);
+  const plan = withJob(validPlan(value), value);
   return plan.workspace === undefined ? plan as Plan : { ...plan, workspace: workspaceSchema.parse(plan.workspace) };
 }
 export function loadPlan(storage: Pick<Storage, 'getItem'>) {

@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { unlinked, unnamed, type JobRef } from "../../shared/av-console/job";
 import type { Panel, View } from "../../shared/av-console/layout";
 import { download, errorText, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
 import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, taskBlocker, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview } from "../../../show-ops/model.mjs";
@@ -187,6 +188,7 @@ export function useShowOpsPack(host: PackHost): Pack {
     render, quick: LIBRARY.map(panel => ({ type: panel.type, label: panel.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { setDoc(d => ({ ...d, workspace: { version: 1, views: next } })); notify(text); },
     layout: recovery.layout,
+    job: { id: doc.jobId ?? null, link: (job: JobRef | null) => { if (!blocked) setDoc(d => job ? { ...d, jobId: job.id, show: unnamed(d.show) ? job.name : d.show } : unlinked(d)); } },
   };
 }
 

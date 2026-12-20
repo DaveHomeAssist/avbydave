@@ -27,6 +27,7 @@ importScripts('./js/sbd-registry.js');
 // December 20: drop the unused sheet handoff script from the cache.
 // December 20: cache the console bundle with Audio draft recovery.
 // December 20: cache StagePlotter and the console bundle with the renamed StagePlotter export schema.
+// December 20: cache the console bundle with job links (Menu, Job).
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

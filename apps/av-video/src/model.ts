@@ -27,6 +27,8 @@ const documentSchema = z.object({
   graphPositions: z.record(z.string(), z.object({ x: z.number().finite(), y: z.number().finite() }).strict()).default({}),
   /* Stored console views (panel arrangements only). Absent in older plans, which open with the default views. */
   workspace: workspaceSchema.optional(),
+  /* Optional link to a Front Office job (apps/shared/av-console/job.ts). */
+  jobId: z.string().min(1).max(100).optional(),
 }).strict().superRefine((doc, ctx) => {
   for (const rows of [doc.shots, doc.cues]) if (new Set(rows.map(r => r.id)).size !== rows.length) ctx.addIssue({ code: "custom", message: "Duplicate sequence IDs" });
   if (new Set(doc.displays.map(r => r.id)).size !== doc.displays.length) ctx.addIssue({ code: "custom", message: "Duplicate display IDs" });

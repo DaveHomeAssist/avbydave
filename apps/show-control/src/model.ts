@@ -1,7 +1,8 @@
 import { emptyRun, validate, STORE, type Run } from '../../../show-control/model.mjs';
 import { workspaceSchema, type Workspace, type PanelDef, type View } from '../../shared/av-console/layout';
+import { keepJob, withJob } from '../../shared/av-console/job';
 
-export type CallingRun = Run & { workspace?: Workspace };
+export type CallingRun = Run & { workspace?: Workspace; jobId?: string };
 export const DRAFT_KEY = 'sbd.showControl.draft.v1';
 export const LAYOUT_KEY = 'sbd.showControl.layout.v1';
 export const LIBRARY: PanelDef[] = [
@@ -26,12 +27,12 @@ export const DEFAULT_VIEWS: View[] = [
 ];
 // Compose presentation validation without changing the pure calling/import model.
 export function parseRun(value: unknown): CallingRun {
-  const run = validate(value);
+  const run = withJob(validate(value), value);
   const workspace = (value as { workspace?: unknown }).workspace;
   return workspace === undefined ? run : { ...run, workspace: workspaceSchema.parse(workspace) };
 }
 export function retainWorkspace(current: CallingRun, next: Run): CallingRun {
-  return current.workspace ? { ...next, workspace: current.workspace } : next;
+  return keepJob(current, current.workspace ? { ...next, workspace: current.workspace } : next);
 }
 export function loadRun(storage: Pick<Storage, 'getItem'>) {
   let raw: string | null = null;

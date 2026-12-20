@@ -1,7 +1,8 @@
 import { empty, validate, KEY, type Document } from "../../../show-ops/model.mjs";
 import { workspaceSchema, type Workspace, type PanelDef, type View } from "../../shared/av-console/layout";
+import { keepJob, withJob } from "../../shared/av-console/job";
 
-export type ShowDocument = Document & { workspace?: Workspace };
+export type ShowDocument = Document & { workspace?: Workspace; jobId?: string };
 export const DRAFT_KEY = "sbd.showOps.draft.v1";
 export const LAYOUT_KEY = "sbd.showOps.layout.v1";
 export const LIBRARY: PanelDef[] = [
@@ -32,12 +33,12 @@ export const DEFAULT_VIEWS: View[] = [
 // Keep the existing domain validator and copy functions authoritative. Layout
 // validation is composed at the console boundary, never mixed into domain data.
 export function parseDocument(value: unknown): ShowDocument {
-  const doc = validate(value);
+  const doc = withJob(validate(value), value);
   const workspace = (value as { workspace?: unknown }).workspace;
   return workspace === undefined ? doc : { ...doc, workspace: workspaceSchema.parse(workspace) };
 }
 export function preserveWorkspace(current: ShowDocument, next: Document): ShowDocument {
-  return current.workspace ? { ...next, workspace: current.workspace } : next;
+  return keepJob(current, current.workspace ? { ...next, workspace: current.workspace } : next);
 }
 export function loadDocument(storage: Pick<Storage, "getItem">) {
   let raw: string | null = null;

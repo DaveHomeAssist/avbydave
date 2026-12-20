@@ -1,7 +1,8 @@
 import { emptyPlan, validatePlan, KEY, type ShopPlan, type ShopItem } from '../../../the-shop/model.mjs';
 import { workspaceSchema, type Workspace, type PanelDef, type View } from '../../shared/av-console/layout';
+import { keepJob, withJob } from '../../shared/av-console/job';
 
-export type Plan = ShopPlan & { workspace?: Workspace };
+export type Plan = ShopPlan & { workspace?: Workspace; jobId?: string };
 export const DRAFT_KEY = 'sbd.shop.draft.v1';
 export const LAYOUT_KEY = 'sbd.shop.layout.v1';
 export const LIBRARY: PanelDef[] = [
@@ -18,12 +19,12 @@ export const DEFAULT_VIEWS: View[] = [
 ];
 // Keep the pure logistics model unchanged; validate optional presentation data here.
 export function parsePlan(value: unknown): Plan {
-  const plan = validatePlan(value);
+  const plan = withJob(validatePlan(value), value);
   const workspace = (value as { workspace?: unknown }).workspace;
   return workspace === undefined ? plan : { ...plan, workspace: workspaceSchema.parse(workspace) };
 }
 export function retainWorkspace(current: Plan, next: ShopPlan): Plan {
-  return current.workspace ? { ...next, workspace: current.workspace } : next;
+  return keepJob(current, current.workspace ? { ...next, workspace: current.workspace } : next);
 }
 // Normalize only an explicitly applied edit, never saved imports or retained originals.
 export function normalizeItemEdit(item: ShopItem): ShopItem {

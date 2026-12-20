@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { unlinked, unnamed, type JobRef } from '../../shared/av-console/job';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
 import { KEY, SCHEMA, TYPES, legacyPreview, mergeLegacy, counts, issueFor, type Kind, type RecordRow } from '../../../infrastructure/model.mjs';
@@ -148,6 +149,7 @@ export function useInfrastructurePack(host: PackHost): Pack {
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { if (editable) setPlan(p => ({ ...p, workspace: { version: 1, views: next } })); notify(editable ? text : 'Recover the saved plan before storing views.', !editable); },
     layout: recovery.layout,
+    job: { id: plan.jobId ?? null, link: (job: JobRef | null) => { if (editable) setPlan(p => job ? { ...p, jobId: job.id, name: unnamed(p.name) ? job.name.slice(0, 500) : p.name } : unlinked(p)); } },
   };
 }
 

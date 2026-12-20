@@ -1,0 +1,37 @@
+# Job links
+
+One identity for a show across the console (reconciliation C1, 2026-12-20).
+
+## Source of truth
+
+Front Office jobs, in the saved Front Office document (`sbd.frontOffice.document.v1`).
+A job has an id, a name, a client and a venue. No other application stores client
+or venue identity as a record.
+
+## The link
+
+Seven plans may carry an optional `jobId`: Video, Audio, Lighting, Infrastructure
+(Power, Network & Cable), The Shop, Show Control and Show Ops. The field is absent in every plan written
+before this change, and those plans load and save unchanged.
+
+- `apps/shared/av-console/job.ts` is the only reader. `listJobs` returns the saved
+  jobs or a plain error; it never throws and never writes.
+- Zod plans (Video, Audio) declare `jobId` in their schema. The others compose it at
+  the console boundary with `withJob`, beside `workspace`, so each domain validator
+  stays as it was.
+- A plan's export file carries its `jobId`. A link to a job that is not in this
+  browser is kept and shown as "Linked job was removed", with Unlink.
+
+## The control
+
+Menu, Job in the console header:
+
+- **Active job** chooses which job Link offers. It is a device preference
+  (`sbd.avSuite.job.v1`), not part of any plan.
+- **Link to active job** sets the open plan's `jobId`. A plan still named
+  "Untitled ..." takes the job's name, and an empty venue field takes the job's
+  venue. Nothing is saved until Save.
+- **Unlink** removes the field.
+
+Linking never writes to Front Office. `npm run test:av-job-links-browser` checks all
+seven plans.

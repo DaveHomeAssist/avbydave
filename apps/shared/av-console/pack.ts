@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { LayoutState } from "./drafts";
 import type { Panel, PanelDef, View } from "./layout";
 import type { PanelRender } from "./Workspace";
+import type { JobLink } from "./job";
 
 /* Panel pack (docs/av-suite-shell.md). An application exposes everything its
    standalone page held except the workspace and page chrome: its document,
@@ -48,6 +49,9 @@ export type Pack = {
      workspace messages here). */
   notify: (text: string, error?: boolean) => void;
   recovery: PackRecovery;
+  /* Optional link from this document to a Front Office job (job.ts). The shell
+     owns the control; the pack only stores the id and fills an unnamed plan. */
+  job?: JobLink;
   render: (type: string, panel: Panel) => PanelRender;
   /* Dialogs that must stay mounted while the pack is live. */
   dialogs?: ReactNode;

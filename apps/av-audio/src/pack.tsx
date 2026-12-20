@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { unlinked, unnamed, type JobRef } from "../../shared/av-console/job";
 import { SignalFlow } from "./SignalFlow";
 import type { Panel, PanelDef, View } from "../../shared/av-console/layout";
 import { download, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
@@ -78,6 +79,7 @@ export function useAudioPack(host: PackHost): Pack {
     dirty, blocked, save: store, exportDoc: exportFile, status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     layout: recovery.layout,
+    job: { id: doc.jobId ?? null, link: (job: JobRef | null) => setDoc((d: AudioDoc) => job ? { ...d, jobId: job.id, title: unnamed(d.title) ? job.name : d.title } : unlinked(d)) },
     render, quick: LIBRARY.map(x=>({type:x.type,label:x.name})), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { setViews(next); setDoc((d: AudioDoc)=>({...d,workspace:{version:1,views:next}})); notify(text); },
   };

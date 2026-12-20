@@ -7,6 +7,7 @@ import { ConsoleWorkspace, useConsoleWorkspace } from "../../shared/av-console/W
 import { readLayout, writeLayout, type LayoutState } from "../../shared/av-console/drafts";
 import { overlaps, type Panel, type View } from "../../shared/av-console/layout";
 import { CONTEXT_KEYS, showContext, type Pack, type PackHost } from "../../shared/av-console/pack";
+import { findJob, JOB_STORE, jobLabel, listJobs, cleanJobId } from "../../shared/av-console/job";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
 import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
@@ -25,6 +26,9 @@ const FOCUS_KEY = "sbd.avSuite.focus.v1";
    the page flow above the workspace, never over it. */
 const SUITE_KEY_PREFIX = "sbd.avSuite.";
 const INTRO_KEY = "sbd.avSuite.intro.v1";
+/* The job the operator is working on (apps/shared/av-console/job.ts): a device preference, like focus.
+   Each plan stores its own link; this only chooses which job "Link" offers. */
+const JOB_KEY = "sbd.avSuite.job.v1";
 const PHONE_INTRO = "(max-width: 719px)";
 // A phone held sideways is tablet width with room for one row of panels. Under this height a view of
 // three or more panels shows one panel with the switcher; one or two stay side by side (PHONE-LANDSCAPE-1).
@@ -360,6 +364,33 @@ export function App() {
     finally { setBusy(""); }
   }
   const context = showContext();
+  // Jobs come from the saved Front Office document: re-read when it is saved here or in another tab.
+  const frontOfficeDirty = packs.find(pack => pack.id === "front-office")?.dirty;
+  const [jobsStamp, setJobsStamp] = useState(0);
+  useEffect(() => {
+    const receive = (event: StorageEvent) => { if (event.key === JOB_STORE || event.key === null) setJobsStamp(stamp => stamp + 1); };
+    window.addEventListener("storage", receive); return () => window.removeEventListener("storage", receive);
+  }, []);
+  const jobs = useMemo(() => listJobs(localStorage), [frontOfficeDirty, jobsStamp]);
+  const [activeJobId, setActiveJobId] = useState(() => { try { return cleanJobId(localStorage.getItem(JOB_KEY)) || ""; } catch { return ""; } });
+  const activeJob = findJob(jobs, activeJobId);
+  function chooseJob(id: string) {
+    setActiveJobId(id);
+    try { if (id) localStorage.setItem(JOB_KEY, id); else localStorage.removeItem(JOB_KEY); }
+    catch { setStatus({ app: "", text: "Active job changed for this visit; browser preferences could not be saved.", error: true }); return; }
+    const job = findJob(jobs, id);
+    setStatus({ app: "", text: job ? `Active job: ${jobLabel(job)}. Link a plan to it from Menu, Job.` : "No active job.", error: false });
+  }
+  const packJob = activePack?.job;
+  const linkedJob = findJob(jobs, packJob?.id);
+  const linkText = !activePack ? "Open an application to link its plan to a job." : !packJob ? `${activePack.label} keeps no plan to link.` : !packJob.id ? `This ${activePack.label} plan is not linked to a job.` : linkedJob ? `This ${activePack.label} plan is linked to ${jobLabel(linkedJob)}.` : "Linked job was removed from Front Office. Unlink, or link this plan to another job.";
+  function linkPlan(unlink: boolean) {
+    if (!activePack?.job || activePack.blocked) return;
+    if (unlink) { activePack.job.link(null); setStatus({ app: activePack.label, text: "Plan unlinked from its job. Save to keep the change.", error: false }); return; }
+    if (!activeJob) return;
+    activePack.job.link(activeJob);
+    setStatus({ app: activePack.label, text: `Plan linked to ${jobLabel(activeJob)}. Save to keep the change. Front Office was not changed.`, error: false });
+  }
   const offer = activePack?.recovery.offer;
   const dirtyApps = packs.filter(pack => pack.dirty).map(pack => pack.label);
   // Hidden legacy app slots must not collide with a newly chosen native panel.
@@ -389,6 +420,14 @@ export function App() {
             <button type="button" className="primary" disabled={!activePack || activePack.blocked || busy === "Save"} aria-busy={busy === "Save" || undefined} onClick={() => activePack && void run("Save", activePack.label, () => activePack.save())}>Save{activePack?.dirty ? " •" : ""}</button>
         {installEvent && <button type="button" className="suite-install-menu" onClick={() => void promptInstall()}>Install app</button>}
         <button type="button" disabled={!activePack} onClick={() => activePack && void run("Export", activePack.label, () => activePack.exportDoc())}>Export</button></> },
+          { name: "Job", description: "The show this plan belongs to", content: <>
+            <label className="theme-label"><span>Active job</span><select aria-label="Active job" value={activeJob ? activeJob.id : ""} onChange={e => chooseJob(e.target.value)}><option value="">No active job</option>{jobs.jobs.map(job => <option key={job.id} value={job.id}>{jobLabel(job)}</option>)}</select></label>
+            {jobs.error ? <p role="alert">{jobs.error}</p> : jobs.jobs.length === 0 && <p>No saved jobs yet. Add a job in Front Office and Save it.</p>}
+            {activeJob && <p>{[activeJob.client, activeJob.venue, activeJob.location, activeJob.stage].filter(Boolean).join(" · ")}</p>}
+            <p data-job-link>{linkText}</p>
+            <button type="button" disabled={!packJob || !activeJob || activePack?.blocked || packJob.id === activeJob.id} onClick={() => linkPlan(false)}>Link to active job</button>
+            <button type="button" disabled={!packJob?.id || activePack?.blocked} onClick={() => linkPlan(true)}>Unlink</button>
+          </> },
           { name: "Appearance", description: "Palette, system theme and focus", content: <>
             <label className="theme-label"><span>Palette</span><select aria-label="Palette" value={theme === "system" ? systemPalette : theme} onChange={e => changeTheme(e.target.value as Palette)}><option value="light">Light</option><option value="dark">Dark</option><option value="white">White</option><option value="black">Black</option></select></label>
         <label className="follow-system"><input type="checkbox" checked={theme === "system"} onChange={e => changeTheme(e.target.checked ? "system" : systemPalette)} /><span>Follow system</span></label>
@@ -403,7 +442,7 @@ export function App() {
             <p role="status">{offlineLabel} {offline === "ready" && controlled && inventory.total > 0 && `${inventory.total - inventory.missing} of ${inventory.total} offline files saved.`}</p>
             <button type="button" disabled={checking} onClick={() => void checkFieldCache()}>{checking ? "Checking files…" : "Check offline files"}</button>
           </> },
-          { name: "Status", description: "Plan summary, saved state and offline readiness", content: <><p>{activePack?.title || "Workspace"}</p><p>{activePack?.summary || "Add any panel to this workspace."}</p><p>{offlineLabel}</p><p>{storageLabel}</p>{context && <p>{context}</p>}{dirtyApps.length > 0 && <p>Unsaved: {dirtyApps.join(", ")}</p>}</> },
+          { name: "Status", description: "Plan summary, saved state and offline readiness", content: <><p>{activePack?.title || "Workspace"}</p><p>{activePack?.summary || "Add any panel to this workspace."}</p><p>{offlineLabel}</p><p>{storageLabel}</p>{context && <p>{context}</p>}{packJob?.id && <p>{linkedJob ? `Job: ${jobLabel(linkedJob)}` : "Linked job was removed."}</p>}{dirtyApps.length > 0 && <p>Unsaved: {dirtyApps.join(", ")}</p>}</> },
         ]} />
       </div>
     </header>

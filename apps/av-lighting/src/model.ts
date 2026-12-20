@@ -1,7 +1,8 @@
 import { blank, validate, KEY, type LightingPlan } from '../../../av-lighting/model.mjs';
 import { workspaceSchema, type Workspace, type PanelDef, type View } from '../../shared/av-console/layout';
+import { withJob } from '../../shared/av-console/job';
 
-export type Plan = LightingPlan & { workspace?: Workspace };
+export type Plan = LightingPlan & { workspace?: Workspace; jobId?: string };
 export const DRAFT_KEY = 'sbd.avLighting.draft.v1';
 export const LAYOUT_KEY = 'sbd.avLighting.layout.v1';
 export const LIBRARY: PanelDef[] = [
@@ -19,7 +20,7 @@ export const DEFAULT_VIEWS: View[] = [
   { id: 'plan', name: 'Plan', panels: [{ id: 'document', type: 'document', x: 0, y: 0, w: 12, h: 8 }] },
 ];
 export function parsePlan(value: unknown): Plan {
-  const plan = validate(value);
+  const plan = withJob(validate(value), value);
   const workspace = (value as { workspace?: unknown }).workspace;
   return workspace === undefined ? plan : { ...plan, workspace: workspaceSchema.parse(workspace) };
 }

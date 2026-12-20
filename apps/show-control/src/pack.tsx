@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { unlinked, unnamed, type JobRef } from '../../shared/av-console/job';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
 import { CUE_KEY, STORE, emptyRun, fromCueSheet, cueForgeLists, fromCueForge, logEvent, cueState, calledCount, type CallingSource } from '../../../show-control/model.mjs';
@@ -146,6 +147,7 @@ export function useShowControlPack(host: PackHost): Pack {
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { if (!blocked) setRun(r => ({ ...r, workspace: { version: 1, views: next } })); notify(blocked ? 'Recover the saved run before storing views.' : text, blocked); },
     layout: recovery.layout,
+    job: { id: run.jobId ?? null, link: (job: JobRef | null) => { if (!blocked) setRun(r => job ? { ...r, jobId: job.id, title: unnamed(r.title) ? job.name.slice(0, 200) : r.title } : unlinked(r)); } },
   };
 }
 
