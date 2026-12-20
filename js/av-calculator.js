@@ -959,14 +959,14 @@
     const actualDistance = numberValue('throwDistance');
     const heightFt = widthFt / aspect;
     const diagonalIn = Math.sqrt((widthFt * 12) ** 2 + (heightFt * 12) ** 2);
-    const idealThrowFt = widthFt * throwRatio;
-    const requiredRatio = actualDistance / widthFt;
+    const idealThrowFt = AVFormulas.throwDistance(widthFt, throwRatio);
+    const requiredRatio = AVFormulas.throwRatio(actualDistance, widthFt);
     const varianceFt = actualDistance - idealThrowFt;
     els.screenHeight.textContent = renderLength(heightFt);
     els.screenDiagonal.textContent = lengthUnit === 'm' ? renderLength(diagonalIn / 12) : `${format(diagonalIn, 0)} in`;
     els.idealThrow.textContent = renderLength(idealThrowFt,1);
     els.projectionHint.textContent = `Actual distance needs a ${format(requiredRatio, 2)}:1 lens. Variance from selected ratio is ${renderLength(varianceFt,1)}.`;
-    els.widthAtDistance.textContent = actualDistance > 0 ? renderLength(actualDistance / throwRatio) : 'Enter the throw distance';
+    els.widthAtDistance.textContent = actualDistance > 0 ? renderLength(AVFormulas.imageWidth(actualDistance, throwRatio)) : 'Enter the throw distance';
     const areaFt2 = widthFt * heightFt;
     const gain = numberValue('screenGain');
     const usable = numberValue('usableLightPct') / 100;
@@ -1019,7 +1019,7 @@
     const complete = method === 'amps' ? ampsEach > 0 : wattsEach > 0 && powerFactor > 0;
     const ampsEstimate = method === 'amps'
       ? ampsEach * count
-      : complete && voltage > 0 ? totalWatts / (voltage * powerFactor) : 0;
+      : complete && voltage > 0 ? AVFormulas.loadAmps(totalWatts, voltage, powerFactor) : 0;
     const referenceAmps = circuitAmps * 0.8;
     const percentOfReference = complete && referenceAmps > 0 ? ampsEstimate / referenceAmps * 100 : 0;
 
@@ -1097,39 +1097,29 @@
     const providedCabinetPixelsHigh = optionalNumberValue('ledCabinetPixelsHigh');
     const rasterIncomplete = Boolean(providedCabinetPixelsWide) !== Boolean(providedCabinetPixelsHigh);
     const enteredRasterProvided = Boolean(providedCabinetPixelsWide && providedCabinetPixelsHigh);
-    const pitchDerivedEnteredWide = enteredCabinetWidthMm / pitchMm;
-    const pitchDerivedEnteredHigh = enteredCabinetHeightMm / pitchMm;
-    const enteredCabinetPixelsWide = enteredRasterProvided ? providedCabinetPixelsWide : Math.max(1, Math.round(pitchDerivedEnteredWide));
-    const enteredCabinetPixelsHigh = enteredRasterProvided ? providedCabinetPixelsHigh : Math.max(1, Math.round(pitchDerivedEnteredHigh));
-    const impliedPitchWideMm = enteredCabinetWidthMm / enteredCabinetPixelsWide;
-    const impliedPitchHighMm = enteredCabinetHeightMm / enteredCabinetPixelsHigh;
-    const rotated = String(state.ledCabinetRotation) === '90';
-    const cabinetWidthMm = rotated ? enteredCabinetHeightMm : enteredCabinetWidthMm;
-    const cabinetHeightMm = rotated ? enteredCabinetWidthMm : enteredCabinetHeightMm;
-    const cabinetPixelsWide = rotated ? enteredCabinetPixelsHigh : enteredCabinetPixelsWide;
-    const cabinetPixelsHigh = rotated ? enteredCabinetPixelsWide : enteredCabinetPixelsHigh;
     const targetWidthFt = numberValue('ledTargetWidthFt');
     const targetHeightFt = numberValue('ledTargetHeightFt');
     const targetWidthPx = numberValue('ledTargetWidthPx');
     const targetHeightPx = numberValue('ledTargetHeightPx');
-    const ceilCabinets = value => Math.max(1, Math.ceil(value - 1e-10));
-
-    let cabinetsWide = numberValue('ledCabinetsWide');
-    let cabinetsHigh = numberValue('ledCabinetsHigh');
+    // Whole-cabinet geometry comes from the shared formula core (js/av-formulas-core.js).
+    const layout = AVFormulas.ledWallLayout({
+      mode, pitchMm, cabinetWidthMm: enteredCabinetWidthMm, cabinetHeightMm: enteredCabinetHeightMm,
+      cabinetPixelsWide: providedCabinetPixelsWide, cabinetPixelsHigh: providedCabinetPixelsHigh,
+      rotated: String(state.ledCabinetRotation) === '90',
+      cabinetsWide: numberValue('ledCabinetsWide'), cabinetsHigh: numberValue('ledCabinetsHigh'),
+      targetWidthFt, targetHeightFt, targetWidthPx, targetHeightPx
+    });
+    const { rotated, cabinetWidthMm, cabinetHeightMm, cabinetPixelsWide, cabinetPixelsHigh, cabinetsWide, cabinetsHigh,
+      wallWidthMm, wallHeightMm, wallWidthPx, wallHeightPx } = layout;
+    const pitchDerivedEnteredWide = layout.pitchDerivedWide;
+    const pitchDerivedEnteredHigh = layout.pitchDerivedHigh;
+    const enteredCabinetPixelsWide = layout.enteredPixelsWide;
+    const enteredCabinetPixelsHigh = layout.enteredPixelsHigh;
+    const impliedPitchWideMm = enteredCabinetWidthMm / enteredCabinetPixelsWide;
+    const impliedPitchHighMm = enteredCabinetHeightMm / enteredCabinetPixelsHigh;
     let targetOutcome = 'The entered whole-cabinet layout is used directly.';
-    if (mode === 'targetSize') {
-      cabinetsWide = ceilCabinets((targetWidthFt * 304.8) / cabinetWidthMm);
-      cabinetsHigh = ceilCabinets((targetHeightFt * 304.8) / cabinetHeightMm);
-    } else if (mode === 'targetRaster') {
-      cabinetsWide = ceilCabinets(targetWidthPx / cabinetPixelsWide);
-      cabinetsHigh = ceilCabinets(targetHeightPx / cabinetPixelsHigh);
-    }
 
     const cabinetsTotal = cabinetsWide * cabinetsHigh;
-    const wallWidthMm = cabinetWidthMm * cabinetsWide;
-    const wallHeightMm = cabinetHeightMm * cabinetsHigh;
-    const wallWidthPx = cabinetPixelsWide * cabinetsWide;
-    const wallHeightPx = cabinetPixelsHigh * cabinetsHigh;
     const totalPixels = wallWidthPx * wallHeightPx;
     const aspectRatio = wallWidthPx / wallHeightPx;
     const wallWidthM = wallWidthMm / 1000;
@@ -1344,8 +1334,7 @@
   function calculateLedViewing(pitchMm) {
     const closestDistance = numberValue('ledClosestViewer');
     const closestUnit = state.ledClosestViewerUnit === 'm' ? 'm' : 'ft';
-    const minimumM = pitchMm;
-    const optimalM = pitchMm * 3;
+    const { minimumM, optimalM } = AVFormulas.ledViewingRule(pitchMm);
     const minimumFt = minimumM * 3.28084;
     const optimalFt = optimalM * 3.28084;
     const closestM = closestUnit === 'ft' ? closestDistance * 0.3048 : closestDistance;

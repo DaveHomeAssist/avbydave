@@ -211,7 +211,7 @@ function assertRailRegistryContracts(registry) {
     if (!registry.baseAssets.includes(asset)) fail(`Rail asset is missing from baseAssets: ${asset}.`);
     if (!registry.offlineAssets().includes(asset)) fail(`Rail asset is missing from offlineAssets: ${asset}.`);
   });
-  if (registry.version !== 'v20261220-infrastructure-pull') fail(`AV cache generation is not current: ${registry.version}.`);
+  if (registry.version !== 'v20261220-formula-core') fail(`AV cache generation is not current: ${registry.version}.`);
   if (registry.offlineAssets().some((asset) => /^https?:/i.test(asset))) fail('Offline assets include an external host.');
 
   const storageKeyCount = registry.tools.flatMap((tool) => tool.storageKeys || []).length;
@@ -226,7 +226,7 @@ function assertRailRegistryContracts(registry) {
     const stub = read(tool.href);
     if (!/<meta name="robots" content="noindex,follow">/.test(stub) || !stub.includes(`location.replace('/av/?app=${tool.retired}')`) || !/rel="canonical" href="https:\/\/avbydave\.com\/"/.test(stub)) fail(`Retired route ${tool.href} is not a noindex redirect stub into /av/?app=${tool.retired}.`);
   });
-  if (registry.tools.length !== 42 || registry.baseAssets.length !== 272 || registry.offlineAssets().length !== 291 || storageKeyCount !== 76) {
+  if (registry.tools.length !== 42 || registry.baseAssets.length !== 274 || registry.offlineAssets().length !== 293 || storageKeyCount !== 76) {
     fail(`AV application integration changed an inventory count unexpectedly (tools=${registry.tools.length}, baseAssets=${registry.baseAssets.length}, offlineAssets=${registry.offlineAssets().length}, storageKeys=${storageKeyCount}).`);
   }
   (registry.externals || []).forEach((external) => {
@@ -316,7 +316,7 @@ function assertPageContracts(registry) {
   if (!/id="powerMethod"[\s\S]*value="amps"[\s\S]*value="watts"/.test(calculator)) {
     fail('AV Calculator power load does not offer nameplate-amps and watts-plus-PF methods.');
   }
-  if (!/totalWatts \/ \(voltage \* powerFactor\)/.test(calculatorLogic)) {
+  if (!/AVFormulas\.loadAmps\(totalWatts, voltage, powerFactor\)/.test(calculatorLogic) || !/return watts \/ \(volts \* powerFactor\)/.test(read('js/av-formulas-core.js')) || !/src="js\/av-formulas-core\.js"><\/script>[\s\S]*src="js\/av-calculator\.js"/.test(calculator)) {
     fail('AV Calculator watts mode does not calculate single-phase current with power factor.');
   }
   if (!/calculator will not silently assume PF 1/.test(calculatorLogic)) {

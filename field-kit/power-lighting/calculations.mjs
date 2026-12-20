@@ -1,3 +1,4 @@
+import { loadAmps } from '../../js/av-formulas.mjs';
 const positive = value => Number.isFinite(value) && value > 0;
 const nonnegative = value => Number.isFinite(value) && value >= 0;
 const inRange = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
@@ -11,7 +12,7 @@ export function distribution({ mode, volts, factor, branches, balancedWatts, res
   if (!Array.isArray(branches) || branches.length !== expected || !branches.every(nonnegative) || !nonnegative(balancedWatts)) throw Error('Enter nonnegative running watts for every visible load.');
   if (!threePhase && balancedWatts) throw Error('A balanced three-phase load needs a three-phase supply.');
   const legVoltage = threePhase ? volts / Math.sqrt(3) : volts;
-  const currents = branches.map(watts => (watts + balancedWatts / expected) / (legVoltage * factor));
+  const currents = branches.map(watts => loadAmps(watts + balancedWatts / expected, legVoltage, factor));
   const runningKW = (branches.reduce((sum, watts) => sum + watts, balancedWatts)) / 1000;
   const runningKVA = runningKW / factor;
   const highest = Math.max(...currents);

@@ -1,4 +1,5 @@
 export { readLength, showLength } from '../../js/av-length.mjs';
+import { acuityMaxPitchMm } from '../../js/av-formulas.mjs';
 const positive = value => Number.isFinite(value) && value > 0;
 export function frameWidth(sensorMm, focalMm, distanceM) {
   if (![sensorMm, focalMm, distanceM].every(positive)) throw Error('Enter a positive active sensor width, focal length and distance.');
@@ -19,7 +20,7 @@ export function screenDetail(distanceM, imageM, raster, elementPx) {
 export function pitchChoice(distanceM, pitches, budget, camera) {
   if (!positive(distanceM)) throw Error('Enter a positive distance to the nearest viewer.');
   if (!['economy','balanced','detail'].includes(budget) || !['none','background','close'].includes(camera)) throw Error('Choose a budget and a camera use.');
-  const maxPitch = distanceM * 1000 / 3438;
+  const maxPitch = acuityMaxPitchMm(distanceM);
   const usable = [...new Set(pitches.filter(pitch => positive(pitch) && pitch <= maxPitch + 1e-9))].sort((a,b) => b-a);
   // A repeatable shortlist policy. The acuity limit itself never changes with budget or shot.
   const steps = Math.max(['economy','balanced','detail'].indexOf(budget), ['none','background','close'].indexOf(camera));

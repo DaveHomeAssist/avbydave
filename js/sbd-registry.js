@@ -247,6 +247,8 @@
     './js/av-units.js',
     './js/av-length.mjs',
     './js/av-length-core.js',
+    './js/av-formulas.mjs',
+    './js/av-formulas-core.js',
     './console-guide/protocols/',
     './console-guide/protocols/protocols.mjs',
     './console-guide/protocols/protocols.css',
@@ -539,7 +541,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261220-infrastructure-pull',
+    version:'v20261220-formula-core',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

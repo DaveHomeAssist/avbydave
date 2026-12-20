@@ -3,6 +3,7 @@
 // LED Wall Calculator: the wall it holds in its saved state.
 // Both are read only here; neither planner's data is changed.
 import { Display, newDisplay } from "./displays";
+import { ledWallLayout } from "../../../js/av-formulas.mjs";
 
 export const THROWLINE_JOBS = "throwline:jobs:v2";
 export const LED_WALL_STATE = "avCalculator.v1";
@@ -58,21 +59,18 @@ export function throwlineDisplay(value: Bag, fingerprint: string): Display {
 }
 
 export type LedWall = { product: string; cabinetsWide: number; cabinetsHigh: number; widthPx: number; heightPx: number; widthMm: number; heightMm: number; pitchMm: number; refreshHz: number };
-// Same whole-cabinet rules as calculateLedWall() in js/av-calculator.js: rotation swaps the
-// cabinet, and a target size or raster rounds up to whole cabinets.
+// The whole-cabinet rules are the LED Wall Calculator's own, from the shared formula core.
 export function ledWall(state: Bag): LedWall {
   const need = (key: string) => { const value = num(state[key]); if (!(value > 0)) throw new Error("The LED Wall Calculator has no complete wall saved. Open it, set the cabinet and layout, then import again."); return value; };
-  const pitchMm = need("ledPitchMm"), enteredW = need("ledCabinetWidthMm"), enteredH = need("ledCabinetHeightMm");
-  const givenW = num(state.ledCabinetPixelsWide), givenH = num(state.ledCabinetPixelsHigh), given = givenW > 0 && givenH > 0;
-  const pxW = given ? givenW : Math.max(1, Math.round(enteredW / pitchMm)), pxH = given ? givenH : Math.max(1, Math.round(enteredH / pitchMm));
-  const rotated = String(state.ledCabinetRotation) === "90";
-  const cabW = rotated ? enteredH : enteredW, cabH = rotated ? enteredW : enteredH, cabPxW = rotated ? pxH : pxW, cabPxH = rotated ? pxW : pxH;
-  const up = (value: number) => Math.max(1, Math.ceil(value - 1e-10));
-  const mode = state.ledMode;
-  const cabinetsWide = mode === "targetSize" ? up(need("ledTargetWidthFt") * 304.8 / cabW) : mode === "targetRaster" ? up(need("ledTargetWidthPx") / cabPxW) : need("ledCabinetsWide");
-  const cabinetsHigh = mode === "targetSize" ? up(need("ledTargetHeightFt") * 304.8 / cabH) : mode === "targetRaster" ? up(need("ledTargetHeightPx") / cabPxH) : need("ledCabinetsHigh");
-  return { product: str(state.ledProductName) || "LED wall", cabinetsWide, cabinetsHigh, widthPx: cabPxW * cabinetsWide, heightPx: cabPxH * cabinetsHigh,
-    widthMm: cabW * cabinetsWide, heightMm: cabH * cabinetsHigh, pitchMm, refreshHz: num(state.ledRefreshHz) };
+  const mode = state.ledMode, pitchMm = need("ledPitchMm");
+  const givenW = num(state.ledCabinetPixelsWide), givenH = num(state.ledCabinetPixelsHigh);
+  const wall = ledWallLayout({ mode, pitchMm, cabinetWidthMm: need("ledCabinetWidthMm"), cabinetHeightMm: need("ledCabinetHeightMm"),
+    cabinetPixelsWide: givenW > 0 ? givenW : null, cabinetPixelsHigh: givenH > 0 ? givenH : null, rotated: String(state.ledCabinetRotation) === "90",
+    cabinetsWide: mode === "targetSize" || mode === "targetRaster" ? 1 : need("ledCabinetsWide"), cabinetsHigh: mode === "targetSize" || mode === "targetRaster" ? 1 : need("ledCabinetsHigh"),
+    targetWidthFt: mode === "targetSize" ? need("ledTargetWidthFt") : 0, targetHeightFt: mode === "targetSize" ? need("ledTargetHeightFt") : 0,
+    targetWidthPx: mode === "targetRaster" ? need("ledTargetWidthPx") : 0, targetHeightPx: mode === "targetRaster" ? need("ledTargetHeightPx") : 0 });
+  return { product: str(state.ledProductName) || "LED wall", cabinetsWide: wall.cabinetsWide, cabinetsHigh: wall.cabinetsHigh, widthPx: wall.wallWidthPx, heightPx: wall.wallHeightPx,
+    widthMm: wall.wallWidthMm, heightMm: wall.wallHeightMm, pitchMm, refreshHz: num(state.ledRefreshHz) };
 }
 function aspect(width: number, height: number): string {
   const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;

@@ -444,6 +444,8 @@ jobs:
           npm run test:av-job-links-browser
           npm run test:av-planner-imports-browser
           npm run test:av-cue-links-browser
+          npm run test:av-formulas
+          npm run test:av-formulas-browser
           npm run test:infrastructure-pull-browser
           npm run test:av-issues-panel-browser
           npm run test:device-links-browser
