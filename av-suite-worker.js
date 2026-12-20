@@ -35,6 +35,7 @@ importScripts('./js/sbd-registry.js');
 // December 20: cache the console bundle with Show Control cue links in Video Cameras and Playback.
 // December 20: cache the console bundle and Infrastructure model with Pull from saved plans.
 // December 20: cache js/av-formulas.mjs and js/av-formulas-core.js, the shared formula core, and the pages that load it.
+// December 20: cache the console bundle with the shared flow router drawing Audio signal flow wires.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

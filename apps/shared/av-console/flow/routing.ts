@@ -1,4 +1,4 @@
-// Orthogonal visibility routing shared by the interactive canvas and SVG handoff.
+// Orthogonal visibility routing shared by the Video signal canvas, its SVG handoff and the Audio signal flow diagram.
 export type Point = { x: number; y: number };
 export type Obstacle = Point & { width: number; height: number };
 export function crosses(a: Point, b: Point, r: Obstacle): boolean {

@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { emptyDocument, parseDocument, sampleDocument } from "./model";
-import { crosses } from "./routing";
+import { crosses } from "../../shared/av-console/flow/routing";
 import { addDevice, addDevices, buildGraph, connectDevices, deviceId, diagramSvg, deviceNames, numberedDeviceNames, renameDevice, routeDiagram } from "./graph";
 
 it("shows a shared switcher with incoming feeds and branching outputs", () => {

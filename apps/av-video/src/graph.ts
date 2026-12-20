@@ -1,4 +1,4 @@
-import { routeCables } from "./routing";
+import { routeCables } from "../../shared/av-console/flow/routing";
 import { DeviceKind, newRoute, Route, uid, VideoDocument } from "./model";
 
 export type Device = { id: string; label: string; kind: DeviceKind; position: { x: number; y: number }; routes: string[]; inputs: number; outputs: number; issue: boolean };

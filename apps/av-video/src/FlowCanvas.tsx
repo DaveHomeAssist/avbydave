@@ -6,7 +6,7 @@ import { DeviceKind, VideoDocument } from "./model";
 import { addDevices, buildGraph, connectDevices, Device, DEVICE_BATCH_LIMIT, deviceHeight, deviceId, deviceNames, diagramSvg, numberedDeviceNames, renameDevice, routeDiagram, Wire } from "./graph";
 import { DEVICE_TYPES, GearChoice, groupChoices, loadGearLibrary, suggestName } from "./gear";
 
-import type { RoutedPath } from "./routing";
+import type { RoutedPath } from "../../shared/av-console/flow/routing";
 
 type DeviceData = { device: Device; incoming: Wire[]; outgoing: Wire[]; active: boolean; dim: boolean };
 type DeviceNodeType = Node<DeviceData, "device">;

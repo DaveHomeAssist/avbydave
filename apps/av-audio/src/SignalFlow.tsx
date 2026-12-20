@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { connectionProblem, deviceConnectionProblem, emptyFlow, KINDS, LEVELS, newConnection, newDevice, poweredTemplate, traceFlow, type AudioFlow, type Connection, type Device } from "./flow";
+import { routeCables } from "../../shared/av-console/flow/routing";
 import "./flow.css";
+
+const NODE_W = 260, NODE_H = 126;
 
 type Props = { value?: AudioFlow; onChange: (flow: AudioFlow) => void };
 export function SignalFlow({ value, onChange }: Props) {
@@ -25,6 +28,14 @@ export function SignalFlow({ value, onChange }: Props) {
   const positions = new Map<string, { x: number; y: number }>();
   const stages = [["mixer"], ["crossover", "unknown"], ["amp"], ["powered", "passive"]];
   stages.forEach((kinds, stage) => flow.devices.filter(d => kinds.includes(d.kind)).forEach((d, i) => positions.set(d.id, { x: 24 + stage * 340, y: 40 + i * 138 + (stage === 0 || stage === 1 ? 98 : stage === 2 ? 276 : 0) })));
+  // Wire ends spread down each device edge; the shared router bends each wire around the device boxes.
+  const ends = new Map<string, { id: string; target: string; start: { x: number; y: number }; end: { x: number; y: number } }>();
+  for (const w of flow.connections) {
+    const a = positions.get(w.source), b = positions.get(w.target); if (!a || !b) continue;
+    const outgoing = flow.connections.filter(c => c.source === w.source), incoming = flow.connections.filter(c => c.target === w.target);
+    ends.set(w.id, { id: w.id, target: w.target, start: { x: a.x + NODE_W, y: a.y + 45 + outgoing.indexOf(w) * Math.min(18, 65 / outgoing.length) }, end: { x: b.x - 6, y: b.y + 45 + incoming.indexOf(w) * Math.min(18, 65 / incoming.length) } });
+  }
+  const wires = routeCables([...ends.values()], Array.from(positions.values(), p => ({ x: p.x, y: p.y, width: NODE_W, height: NODE_H })));
   const height = Math.max(460, ...Array.from(positions.values(), p => p.y + 140));
   const name = (id: string) => flow.devices.find(d => d.id === id)?.name || "Unknown device";
   const issues = flow.connections.filter(w => connectionProblem(flow, w));
@@ -60,11 +71,9 @@ export function SignalFlow({ value, onChange }: Props) {
         <defs>{Object.keys(LEVELS).map(level => <marker key={level} id={`${marker}-${level}`} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" className={`arrow-${level}`}/></marker>)}</defs>
         {["SOURCE", "PROCESSING / DISTRIBUTION", "POWER AMPLIFICATION", "LOUDSPEAKERS"].map((label, i) => <text className="audio-flow-stage" key={label} x={24 + i * 340} y="25">{label}</text>)}
         {flow.connections.map(w => {
-          const a = positions.get(w.source), b = positions.get(w.target); if (!a || !b) return null;
-          const outgoing = flow.connections.filter(c => c.source === w.source), incoming = flow.connections.filter(c => c.target === w.target);
-          const sy = a.y + 45 + outgoing.indexOf(w) * Math.min(18, 65 / outgoing.length), ty = b.y + 45 + incoming.indexOf(w) * Math.min(18, 65 / incoming.length);
-          const sx = a.x + 260, tx = b.x, mid = (sx + tx) / 2;
-          return <g key={w.id} className={`${trace.connections.has(w.id) ? "" : "audio-flow-dim"} wire-${w.level}`}><title>{name(w.source)} → {name(w.target)}: {w.label || "Unnamed connection"}, {LEVELS[w.level]}, {w.confirmed ? "confirmed" : "unconfirmed"}</title><path d={`M ${sx} ${sy} C ${mid} ${sy}, ${mid} ${ty}, ${tx - 6} ${ty}`} fill="none" strokeWidth="3" strokeDasharray={w.confirmed ? undefined : "7 5"} markerEnd={`url(#${marker}-${w.level})`}/><text x={tx - 10} y={ty - 9} textAnchor="end">{w.level === "unknown" ? "LEVEL ?" : w.level.toUpperCase()}</text></g>;
+          const end = ends.get(w.id), routed = wires.get(w.id); if (!end || !routed) return null;
+          const tx = end.end.x, ty = end.end.y;
+          return <g key={w.id} className={`${trace.connections.has(w.id) ? "" : "audio-flow-dim"} wire-${w.level}`}><title>{name(w.source)} → {name(w.target)}: {w.label || "Unnamed connection"}, {LEVELS[w.level]}, {w.confirmed ? "confirmed" : "unconfirmed"}</title><path d={routed.path} fill="none" strokeLinejoin="round" strokeWidth="3" strokeDasharray={w.confirmed ? undefined : "7 5"} markerEnd={`url(#${marker}-${w.level})`}/><text x={tx - 10} y={ty - 9} textAnchor="end">{w.level === "unknown" ? "LEVEL ?" : w.level.toUpperCase()}</text></g>;
         })}
         {flow.devices.map(d => { const p = positions.get(d.id)!; return <g key={d.id} role="button" tabIndex={0} aria-label={`Trace ${d.name}`} aria-pressed={selected === d.id} onClick={() => setSelected(selected === d.id ? "" : d.id)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelected(selected === d.id ? "" : d.id); } }} transform={`translate(${p.x},${p.y})`} className={`audio-flow-node ${trace.devices.has(d.id) ? "" : "audio-flow-dim"} ${selected === d.id ? "is-selected" : ""}`}>
           <title>{d.name} — {KINDS[d.kind]} — {d.confirmed ? "Confirmed" : "Unconfirmed"} — Quantity: {d.quantity || "unconfirmed"}. {d.notes}</title><rect width="260" height="126" rx="8"/><text x="14" y="24" className="node-kind">{KINDS[d.kind]}</text><text x="14" y="50" className="node-name">{d.name.length > 28 ? `${d.name.slice(0, 27)}…` : d.name}</text><text x="14" y="74">{d.confirmed ? "Confirmed device" : "UNCONFIRMED device"}</text><text x="14" y="96">{d.kind === "powered" ? "LINE IN · built-in amp" : d.kind === "amp" ? "LINE IN → SPEAKER OUT" : d.kind === "passive" ? "SPEAKER IN" : "Ports: see Connections"}</text><text x="14" y="115">Qty: {d.quantity || "unconfirmed"}</text>

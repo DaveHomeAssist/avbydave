@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { buildGraph, deviceHeight, deviceId, diagramSvg, routeDiagram } from "./graph";
 import { emptyDocument, newRoute, sampleDocument } from "./model";
-import { crosses, orthogonalPath, type Point } from "./routing";
+import { crosses, orthogonalPath, type Point } from "../../shared/av-console/flow/routing";
 
 it("routes every sample cable around unrelated equipment, including camera past converter", () => {
   const { devices, wires } = buildGraph(sampleDocument());
