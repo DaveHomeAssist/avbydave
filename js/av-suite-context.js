@@ -33,66 +33,11 @@
   var READINESS_BUTTON_LABELS = {pending:'Pending', ready:'Ready', issue:'Issue', skipped:'Skip'};
   var READINESS_VALUES = ['pending', 'ready', 'issue', 'skipped'];
   var PHASE_LABELS={advance:'Advance',prep:'Prep',loadin:'Load In',show:'Show',strike:'Strike',closeout:'Closeout'};
-  var PHASE_TOOLS={
-    advance:[
-      {name:'Show Advance',href:'show-advance.html'},
-      {name:'Site Survey',href:'site-survey.html'},
-      {name:'Breakout Room Matrix',href:'breakout-room-matrix.html'},
-      {name:'Crew Call',href:'crew-call.html'},
-      {name:'StagePlotter',href:'stage-plot.html'},
-      {name:'Input List',href:'input-list.html'}
-    ],
-    prep:[
-      {name:'Gear Prep',href:'gear-prep.html'},
-      {name:'Truck Pack Plan',href:'truck-pack.html'},
-      {name:'Cue Sheet',href:'cue-sheet.html'},
-      {name:'Teleprompter',href:'teleprompter.html'},
-      {name:'Playback Check',href:'playback-check.html'},
-      {name:'Audio Patch',href:'audio-patch.html'},
-      {name:'Video Patch',href:'video-patch.html'},
-      {name:'Network Plan',href:'network-plan.html'}
-    ],
-    loadin:[
-      {name:'Load In Plan',href:'load-in-plan.html'},
-      {name:'Room Check',href:'room-check.html'},
-      {name:'Power Plan',href:'power-plan.html'},
-      {name:'Line Check',href:'line-check.html'},
-      {name:'Display Plan',href:'display-plan.html'},
-      {name:'Projection Plan',href:'projection-plan.html'},
-      {name:'Speaker Plan',href:'speaker-plan.html'},
-      {name:'Show Task Board',href:'show-task-board.html'}
-    ],
-    show:[
-      {name:'Teleprompter',href:'teleprompter.html'},
-      {name:'Show Timer',href:'show-timer.html'},
-      {name:'Cue Sheet',href:'cue-sheet.html'},
-      {name:'Show Task Board',href:'show-task-board.html'},
-      {name:'Breakout Room Matrix',href:'breakout-room-matrix.html'},
-      {name:'Record Log',href:'record-log.html'},
-      {name:'Comms Check',href:'comms-check.html'},
-      {name:'Camera Shot List',href:'camera-shot-list.html'}
-    ],
-    strike:[
-      {name:'Strike Plan',href:'strike-plan.html'},
-      {name:'Truck Pack Plan',href:'truck-pack.html'},
-      {name:'Cable Plan',href:'cable-plan.html'},
-      {name:'Show Task Board',href:'show-task-board.html'},
-      {name:'Crew Time Log',href:'crew-time-log.html'}
-    ],
-    closeout:[
-      {name:'Show Handoff',href:'show-handoff.html'},
-      {name:'Show Report',href:'show-report.html'},
-      {name:'Client Sign Off',href:'client-signoff.html'},
-      {name:'Change Order',href:'change-order.html'},
-      {name:'Record Log',href:'record-log.html'},
-      {name:'Crew Time Log',href:'crew-time-log.html'}
-    ]
-  };
+  /* Filled from js/sbd-registry.js below; every page that loads this dock
+     loads the registry first. */
+  var PHASE_TOOLS={advance:[],prep:[],loadin:[],show:[],strike:[],closeout:[]};
   var ROUTE_ALIASES={};
 
-  /* Prefer js/sbd-registry.js (single source of truth) when a page loads it
-     before this script; the literals above remain as a fallback so the dock
-     still works on pages that never include the registry. */
   (function(){
     var REG = window.SBD_REGISTRY;
     if(!REG || !REG.recommended || !REG.toolById) return;

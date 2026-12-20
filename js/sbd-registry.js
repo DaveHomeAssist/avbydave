@@ -24,13 +24,13 @@
      tool writes (used by saved-data scan + show-package export/import). */
   var TOOLS=[
     {id:'equipment-lab',name:'Equipment Lab',href:'equipment-lab/',dept:'Reference',phases:['prep','loadin'],tag:'Application',desc:'Shared equipment library, native model inspection, practice and source references.',storageKeys:[]},
-    {id:'av-video',name:'Video',href:'av-video/',dept:'Video',phases:['advance','prep','loadin','show'],tag:'Application',desc:'Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules.',storageKeys:[{key:'sbd.avVideo.v1',label:'Video plan'},{key:'sbd.avVideo.draft.v1',label:'Video unsaved draft'},{key:'sbd.avVideo.layout.v1',label:'Video panel layout'}]},
+    {id:'av-video',name:'Video',href:'av-video/',dept:'Video',phases:['advance','prep','loadin','show','closeout'],tag:'Application',desc:'Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules.',storageKeys:[{key:'sbd.avVideo.v1',label:'Video plan'},{key:'sbd.avVideo.draft.v1',label:'Video unsaved draft'},{key:'sbd.avVideo.layout.v1',label:'Video panel layout'}]},
     {id:'av-audio',name:'Audio',href:'av-audio/',dept:'Audio',phases:['advance','prep','loadin','show'],tag:'Application',desc:'Inputs, patch, line checks and speaker zones in one saved Audio plan.',storageKeys:[{key:'sbd.avAudio.v1',label:'Audio plan'}]},
     {id:'show-control',name:'Show Control',href:'show-control/',dept:'Show Flow',phases:['prep','show'],tag:'Application',desc:'Configurable calling, rundown, notes and log panels; CueForge remains the executable show-control product.',storageKeys:[{key:'sbd.showControl.v1',label:'Show Control run'},{key:'sbd.showControl.draft.v1',label:'Show Control recovery draft'},{key:'sbd.showControl.layout.v1',label:'Show Control device layout'}]},
-    {id:'show-ops',name:'Show Ops',href:'show-ops/',dept:'Rooms',phases:['advance','prep','loadin','show','closeout'],tag:'Application',desc:'Room readiness, crew calls, tasks and show handoff in one saved workspace.',storageKeys:[{key:'sbd.showOps.document.v1',label:'Show Ops document'},{key:'sbd.showOps.draft.v1',label:'Show Ops unsaved draft'},{key:'sbd.showOps.layout.v1',label:'Show Ops device layout'}]},
+    {id:'show-ops',name:'Show Ops',href:'show-ops/',dept:'Rooms',phases:['advance','prep','loadin','show','strike','closeout'],tag:'Application',desc:'Room readiness, crew calls, tasks and show handoff in one saved workspace.',storageKeys:[{key:'sbd.showOps.document.v1',label:'Show Ops document'},{key:'sbd.showOps.draft.v1',label:'Show Ops unsaved draft'},{key:'sbd.showOps.layout.v1',label:'Show Ops device layout'}]},
     {id:'front-office',name:'Front Office',href:'front-office/',dept:'Client',phases:['advance','prep','show','closeout'],tag:'Application',desc:'Working client, venue, job and advance panels with explicit Save and an independent local document.',storageKeys:[{key:'sbd.frontOffice.document.v1',label:'Front Office document'},{key:'sbd.frontOffice.draft.v1',label:'Front Office recovery draft'},{key:'sbd.frontOffice.layout.v1',label:'Front Office device layout'}]},
     {id:'the-shop',name:'The Shop',href:'the-shop/',dept:'Logistics',phases:['prep','loadin','strike'],tag:'Application',desc:'Configurable worklist, item inspector, plan/import and backup panels with source-preserving copies.',storageKeys:[{key:'sbd.shop.v1',label:'The Shop plan'},{key:'sbd.shop.draft.v1',label:'The Shop recovery draft'},{key:'sbd.shop.layout.v1',label:'The Shop device layout'}]},
-    {id:'infrastructure',name:'Infrastructure',href:'infrastructure/',dept:'Power',phases:['advance','prep','loadin'],tag:'Application',desc:'Working power, network, cable and issue panels with compatible imports and explicit Save.',storageKeys:[{key:'sbd.infrastructure.v1',label:'Infrastructure plan'},{key:'sbd.infrastructure.draft.v1',label:'Infrastructure recovery draft'},{key:'sbd.infrastructure.layout.v1',label:'Infrastructure device layout'}],keywords:['power','network','cable']},
+    {id:'infrastructure',name:'Infrastructure',href:'infrastructure/',dept:'Power',phases:['advance','prep','loadin','strike'],tag:'Application',desc:'Working power, network, cable and issue panels with compatible imports and explicit Save.',storageKeys:[{key:'sbd.infrastructure.v1',label:'Infrastructure plan'},{key:'sbd.infrastructure.draft.v1',label:'Infrastructure recovery draft'},{key:'sbd.infrastructure.layout.v1',label:'Infrastructure device layout'}],keywords:['power','network','cable']},
     {id:'av-lighting',name:'Lighting',href:'av-lighting/',dept:'Lighting',phases:['advance','prep','loadin','show'],tag:'Application',desc:'Working fixture, patch, focus and import panels; PlotForge remains the full lighting-plot product.',storageKeys:[{key:'sbd.avLighting.v1',label:'Lighting plan'},{key:'sbd.avLighting.draft.v1',label:'Lighting recovery draft'},{key:'sbd.avLighting.layout.v1',label:'Lighting device layout'}]},
     {id:'teleprompter',icon:'teleprompter',name:'Teleprompter',href:'teleprompter.html',dept:'Show Flow',phases:['prep','show'],tag:'Script',desc:'Script reader with formatting, saved scripts, cues, remote mode, rundown, and a compact read view.',storageKeys:[{key:'teleprompter.v1',label:'Teleprompter state'},{key:'teleprompter.script.v1',label:'Teleprompter script'},{key:'teleprompter.preferences.v1',label:'Teleprompter preferences'},{key:'teleprompter.savedScripts.v1',label:'Teleprompter saved scripts'},{key:'teleprompter.savedFormats.v1',label:'Teleprompter saved looks'},{key:'teleprompter.pacePresets.v1',label:'Teleprompter saved paces'},{key:'teleprompter.bookmarks.v1',label:'Teleprompter bookmarks'},{key:'teleprompter.customColors.v1',label:'Teleprompter custom colors'}]},
     {id:'show-timer',icon:'clock',name:'Show Timer',href:'show-timer.html',dept:'Show Flow',phases:['prep','show'],tag:'Clock',desc:'Countdown, count up, clock mode, stage view, warning states, and keyboard control.',storageKeys:[{key:'showTimer.preferences.v1',label:'Show Timer preferences'}]},
@@ -78,14 +78,16 @@
     {id:'ontrack',name:'OnTrack',href:'ontrack.html',dept:'Music',phases:['prep','show','closeout'],tag:'DJ',desc:'DJ set intelligence — rekordbox library import, planned vs played sets, tags, and per-track debrief notes.',storageKeys:[{key:'ontrack_v1',label:'OnTrack library, sets, and notes'}]}
   ];
 
-  /* Per-phase recommendations shown by the console and the context dock. */
+  /* Per-phase recommendations shown by the console and the context dock.
+     Live tools only: each retired sheet's place is taken by the pack that
+     absorbed it (verify:av fails on a retired id or an empty phase). */
   var RECOMMENDED={
-    advance:['show-advance','site-survey','breakout-room-matrix','crew-call','throwline','stageplotter','pixelforge','input-list'],
-    prep:['gear-prep','gear-reference','truck-pack','cue-sheet','teleprompter','playback-check','pixelforge','audio-patch','video-patch','network-plan'],
-    loadin:['load-in-plan','gear-reference','room-check','show-board','power-plan','line-check','display-plan','projection-plan','throwline','speaker-plan','show-task-board'],
-    show:['teleprompter','show-timer','cue-sheet','show-board','show-task-board','breakout-room-matrix','pixelforge','record-log','comms-check','camera-shot-list'],
-    strike:['strike-plan','truck-pack','cable-plan','show-task-board','crew-time-log'],
-    closeout:['show-handoff','show-report','client-signoff','change-order','record-log','crew-time-log']
+    advance:['front-office','show-ops','throwline','stageplotter','pixelforge','av-audio'],
+    prep:['the-shop','gear-reference','cue-sheet','teleprompter','av-video','pixelforge','av-audio','infrastructure'],
+    loadin:['the-shop','gear-reference','show-ops','infrastructure','av-audio','av-video','av-lighting','throwline'],
+    show:['show-control','teleprompter','show-timer','cue-sheet','show-ops','pixelforge','av-video','av-audio'],
+    strike:['the-shop','infrastructure','show-ops'],
+    closeout:['show-ops','front-office','av-video']
   };
 
   /* Universal-nav grouping (matches the homepage + All Tools directory).
@@ -548,7 +550,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261220-show-board',
+    version:'v20261220-phase-tools',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

@@ -22,6 +22,7 @@ importScripts('./js/sbd-registry.js');
 // December 15: refresh the Rail section controls and All apps dialog.
 // December 15: refresh department order and Video labels in the console and Rail.
 // December 20: cache the console bundle with the Show Board timeline and its model.
+// December 20: refresh the phase recommendations for the context dock (live tools only).
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

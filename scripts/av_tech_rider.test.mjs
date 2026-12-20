@@ -75,3 +75,26 @@ test('print one page from an actual StagePlotter export, native Audio and legacy
   await overflow.close();
   assert.deepEqual(await page.evaluate(() => [localStorage.getItem('sbd.avAudio.v1'),localStorage.getItem('input-list.v1')]), localSources);
 });
+
+test('use the Audio plan saved in this browser without changing it', async t => {
+  const { site, browser } = await openBrowserFixture(t);
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(12000);
+  await page.goto(site.base + '/av/?app=show-ops&start=gig');
+  const rider = page.getByRole('region', { name: 'One-page tech rider' });
+  const saved = rider.getByRole('button', { name: 'Use saved Audio plan' });
+  await saved.click();
+  await rider.getByRole('alert').filter({ hasText: 'No Audio plan is saved in this browser' }).waitFor();
+  const raw = JSON.stringify({ schema: 'system-by-dave.av-audio.v1', title: 'House plan', channels: [
+    { id: 'a', origin: '', legacy: {}, channel: '1', source: 'Lectern', stagebox: 'Stage A', input: 'A01' },
+    { id: 'b', origin: '', legacy: {}, channel: '2', source: 'Handheld', input: 'A02' },
+  ], speakers: [], imports: [] });
+  await page.evaluate(value => localStorage.setItem('sbd.avAudio.v1', value), raw);
+  await saved.click();
+  await rider.locator('summary').filter({ hasText: '2 of 2 inputs · Saved Audio plan' }).click();
+  await rider.getByRole('checkbox', { name: /Lectern/ }).waitFor();
+  await page.evaluate(() => localStorage.setItem('sbd.avAudio.v1', '{broken'));
+  await saved.click();
+  await rider.getByRole('alert').filter({ hasText: 'saved Audio plan is unreadable' }).waitFor();
+  assert.equal(await page.evaluate(() => localStorage.getItem('sbd.avAudio.v1')), '{broken');
+});

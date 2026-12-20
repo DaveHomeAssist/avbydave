@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
-import { LEGACY, SCHEMA, preview as previewAudio } from "../../av-audio/src/model";
+import { LEGACY, SCHEMA, STORE as AUDIO_STORE, preview as previewAudio } from "../../av-audio/src/model";
 
+const SAVED_AUDIO = "Saved Audio plan";
 type Input = { channel: string; source: string; patch: string };
 type PlotItem = { label: string; x: number; y: number; w: number; h: number; rotation: number };
 type RiderPlot = { name: string; items: PlotItem[] };
@@ -101,6 +102,21 @@ export function useTechRider(show: string, date: string) {
   }
   const selectedInputs = inputs.filter((_, i) => pickedInputs.includes(i));
   const selectedPlot = { ...plot, items: plot.items.filter((_, i) => pickedItems.includes(i)) };
+  /* Read only: the Audio plan saved in this browser is never changed from here. */
+  async function useSavedAudio() {
+    const request = ++reading.current.inputs;
+    try {
+      let raw: string | null = null;
+      try { raw = localStorage.getItem(AUDIO_STORE); } catch { /* storage unavailable */ }
+      if (!raw) throw Error("No Audio plan is saved in this browser. Save one in Audio, or choose an export.");
+      const rows = await readInputs(raw, SAVED_AUDIO);
+      if (request !== reading.current.inputs) return;
+      setInputs(rows); setInputFile(SAVED_AUDIO); setPickedInputs(rows.map((_, i) => i)); setMessage("");
+    } catch (error) {
+      if (request !== reading.current.inputs) return;
+      setMessage(error instanceof SyntaxError ? "The saved Audio plan is unreadable. Open Audio to recover it, or choose an export." : error instanceof Error ? error.message : "Could not read the saved Audio plan.");
+    }
+  }
   async function importFile(file: File, kind: "inputs" | "plot") {
     const request = ++reading.current[kind];
     try {
@@ -129,7 +145,8 @@ export function useTechRider(show: string, date: string) {
     return set.includes(position) ? set.filter(i => i !== position) : [...set, position];
   }
   const editor = <section className="ops-rider" aria-label="One-page tech rider"><h2>Tech rider</h2>
-    <p>Combine an Audio or Input List export, a StagePlotter export and the production needs for this show. The draft stays open for this session. Use the print preview to save a PDF.</p>
+    <p>Combine the saved Audio plan or an Audio or Input List export, a StagePlotter export and the production needs for this show. The draft stays open for this session. Use the print preview to save a PDF.</p>
+    <button type="button" onClick={() => void useSavedAudio()}>Use saved Audio plan</button>
     {fileField("inputs", "Audio inputs JSON")}
     {inputs.length > 0 && <details><summary>{pickedInputs.length} of {inputs.length} inputs · {inputFile}</summary>{inputs.map((row, i) => <label className="ops-check-choice" key={i}><input type="checkbox" checked={pickedInputs.includes(i)} onChange={() => setPickedInputs(current => include(current, i))} />{row.channel} · {row.source || "Unnamed source"}</label>)}</details>}
     {fileField("plot", "StagePlotter JSON")}

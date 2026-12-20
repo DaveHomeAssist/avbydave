@@ -58,7 +58,11 @@ function assertSourceChecks(registry) {
   Object.keys(registry.recommended || {}).forEach((phase) => {
     (registry.recommended[phase] || []).forEach((id) => {
       if (!ids.has(id)) fail(`Recommended phase ${phase} references missing tool id: ${id}`);
+      const tool = registry.tools.find((entry) => entry.id === id);
+      if (tool && tool.retired) fail(`Recommended phase ${phase} references retired tool id: ${id}`);
+      if (tool && !(tool.phases || []).includes(phase)) fail(`Recommended phase ${phase} lists ${id}, which does not declare that phase`);
     });
+    if (!(registry.recommended[phase] || []).length) fail(`Recommended phase ${phase} is empty`);
   });
 
   (registry.navDepartments || []).forEach((group) => {
@@ -207,7 +211,7 @@ function assertRailRegistryContracts(registry) {
     if (!registry.baseAssets.includes(asset)) fail(`Rail asset is missing from baseAssets: ${asset}.`);
     if (!registry.offlineAssets().includes(asset)) fail(`Rail asset is missing from offlineAssets: ${asset}.`);
   });
-  if (registry.version !== 'v20261220-show-board') fail(`AV cache generation is not current: ${registry.version}.`);
+  if (registry.version !== 'v20261220-phase-tools') fail(`AV cache generation is not current: ${registry.version}.`);
   if (registry.offlineAssets().some((asset) => /^https?:/i.test(asset))) fail('Offline assets include an external host.');
 
   const storageKeyCount = registry.tools.flatMap((tool) => tool.storageKeys || []).length;
