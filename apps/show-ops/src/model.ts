@@ -8,6 +8,8 @@ export const LIBRARY: PanelDef[] = [
   { type: "rooms", name: "Rooms", group: "Common", description: "Room readiness, owners and blockers.", minW: 3, minH: 3, lit: true },
   { type: "crew", name: "Crew", group: "Common", description: "Crew calls, details and attendance recorded by the operator.", minW: 3, minH: 3 },
   { type: "tasks", name: "Tasks", group: "Common", description: "Open work, owners and next actions.", minW: 3, minH: 3 },
+  { type: "timeline", name: "Timeline", group: "Planning", description: "Show board: rooms by time for every show day, with sessions, turns, pinch windows and the live clock.", minW: 6, minH: 4 },
+  { type: "turns", name: "Turns", group: "Planning", description: "Show board turn stack, pinch windows, live now and next turns for the selected day.", minW: 3, minH: 3 },
   { type: "handoff", name: "Handoff", group: "Planning", description: "Live summary of outstanding rooms, crew and tasks.", minW: 3, minH: 3 },
   { type: "document", name: "Project", group: "Utilities", description: "Show identity, notes, Save, export, restore and reviewed copies from Room Check, Task Board or Crew Call.", minW: 4, minH: 4 },
 ];
@@ -16,6 +18,10 @@ export const DEFAULT_VIEWS: View[] = [
     { id: "rooms", type: "rooms", x: 0, y: 0, w: 4, h: 8 },
     { id: "crew", type: "crew", x: 4, y: 0, w: 4, h: 8 },
     { id: "tasks", type: "tasks", x: 8, y: 0, w: 4, h: 8 },
+  ] },
+  { id: "board", name: "Show board", panels: [
+    { id: "timeline", type: "timeline", x: 0, y: 0, w: 8, h: 8 },
+    { id: "turns", type: "turns", x: 8, y: 0, w: 4, h: 8 },
   ] },
   { id: "briefing", name: "Briefing", panels: [
     { id: "document", type: "document", x: 0, y: 0, w: 6, h: 8 },

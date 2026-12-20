@@ -1,3 +1,4 @@
+import { validateSchedule } from './timeline.mjs';
 export const SCHEMA = 'system-by-dave.show-ops.v1';
 export const KEY = 'sbd.showOps.document.v1';
 export const ROOM_CHECK_SCHEMA = 'system-by-dave.room-check.v1';
@@ -172,6 +173,8 @@ export function validate(value) {
       return normalized;
     });
   }
+  // Optional Show Board timeline (show-ops/timeline.mjs). Older documents omit it and load unchanged.
+  if (value.schedule !== undefined) result.schedule = validateSchedule(value.schedule);
   return result;
 }
 

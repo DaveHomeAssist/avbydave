@@ -332,6 +332,7 @@
     './show-ops/index.html',
     './show-ops/app.mjs',
     './show-ops/model.mjs',
+    './show-ops/timeline.mjs',
     './show-ops/style.css',
     './show-ops/assets/show-ops.js',
     './show-ops/assets/index.css',
@@ -547,7 +548,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261215-department-order',
+    version:'v20261220-show-board',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

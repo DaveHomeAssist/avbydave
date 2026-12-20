@@ -7,6 +7,8 @@ import { useTechRider } from "./TechRider";
 import { GigChecklist } from "./GigChecklist";
 import { GigTemplatePicker } from "./GigTemplatePicker";
 import { useRecovery } from "./recovery";
+import { ScheduleImport, TimelinePanel, TurnsPanel, scheduleOf } from "./Timeline";
+import type { Schedule } from "../../../show-ops/timeline.mjs";
 
 /* Show Ops panel pack (docs/av-suite-shell.md): rooms, crew, tasks, the live
    handoff and the Show Ops document with its reviewed copies. */
@@ -75,6 +77,11 @@ export function useShowOpsPack(host: PackHost): Pack {
   const views = useMemo(() => doc.workspace?.views.length ? doc.workspace.views : DEFAULT_VIEWS, [doc.workspace]);
   const open = handoff(doc);
   function notify(text: string, error = false) { setMessage(text); setProblem(error); host.notify(text, error); }
+  function editSchedule(fn: (schedule: Schedule) => Schedule, done?: string) {
+    const next = { ...currentDoc.current, schedule: fn(scheduleOf(currentDoc.current)) };
+    currentDoc.current = next; setDoc(next);
+    if (done) notify(done);
+  }
   function recoverDocument(next: ShowDocument) { rider.clear(); setDoc(next); setCopy(null); setPending(null); host.resetLayout(); }
 
   async function store() {
@@ -142,6 +149,8 @@ export function useShowOpsPack(host: PackHost): Pack {
       const kind = type;
       return { context: `${doc[kind].length} records`, body: <Records kind={kind} rows={doc[kind]} add={(name, detail) => setDoc(d => preserveWorkspace(d, addRecord(d, kind, name, detail)))} edit={(id, field, value) => setDoc(d => preserveWorkspace(d, updateRecord(d, kind, id, field, value)))} remove={id => setDoc(d => ({ ...d, [kind]: d[kind].filter(row => row.id !== id) }))} /> };
     }
+    if (type === "timeline") return { context: scheduleOf(doc).days.find(day => day.id === scheduleOf(doc).activeDay)?.label || "No days", body: <TimelinePanel doc={doc} edit={editSchedule} notify={notify} /> };
+    if (type === "turns") return { body: <TurnsPanel doc={doc} notify={notify} /> };
     if (type === "handoff") return { body: <div className="ops-scroll" data-web2-scroll role="region" aria-label="Current show handoff" tabIndex={0}>
       <h2>{doc.show || "Untitled show"}</h2><p>{doc.date || "Date not set"}</p><p className="ops-note">{doc.notes || "No operating notes yet."}</p>
       {(["rooms", "crew", "tasks"] as Kind[]).map(kind => <section key={kind}><h3>{kind === "rooms" ? "Rooms needing attention" : kind === "crew" ? "Crew not released" : "Tasks not done or blocked"} <span>{open[kind].length}</span></h3>{open[kind].length ? <ul>{open[kind].map(row => <li key={row.id}><strong>{row.name}</strong><span>{row.status}{kind === "tasks" && taskBlocker(row) && ` · Unresolved blocker: ${taskBlocker(row)}`}{row.detail && ` · ${row.detail}`}</span></li>)}</ul> : <p className="ops-empty">Clear</p>}</section>)}
@@ -156,6 +165,7 @@ export function useShowOpsPack(host: PackHost): Pack {
         }}
         toggle={row => setDoc(current => preserveWorkspace(current, updateRecord(current, "tasks", row.id, "status", row.status === "Done" ? "Open" : "Done")))} />
       {rider.editor}
+      <ScheduleImport doc={doc} edit={(fn, done) => { try { editSchedule(fn, done); } catch (error) { notify(errorText(error, fallback), true); } }} notify={notify} />
       <section><h2>Restore a Show Ops backup</h2>{fileInput("import", "JSON backup")}<div id="preview">{pending && <div className="ops-preview"><strong>{pending.doc.show || "Untitled show"}</strong><p>{pending.doc.date || "No date"} · {pending.doc.rooms.length} rooms · {pending.doc.crew.length} crew · {pending.doc.tasks.length} tasks</p><button id="confirm-import" className="primary" onClick={confirmRestore}>Replace current show</button><button id="cancel-import" onClick={() => { reading.current++; setPending(null); notify("Import cancelled. Nothing saved."); }}>Cancel</button></div>}</div></section>
       <section className="ops-form"><h2>Show</h2><label>Show name<input id="name" maxLength={200} value={doc.show} onChange={e => setDoc(d => ({ ...d, show: e.target.value }))} placeholder="e.g. Fall gala" /></label><label>Show date<input id="date" type="date" value={doc.date} onChange={e => setDoc(d => ({ ...d, date: e.target.value }))} /></label><label className="ops-notes">Operating notes<textarea id="notes" maxLength={10000} value={doc.notes} onChange={e => setDoc(d => ({ ...d, notes: e.target.value }))} placeholder="Venue, contacts, briefing…" /></label></section>
       <section><h2>Save and backup</h2><p>Export current edits, views and exact source text. Copies may contain crew phone numbers; keep backups private.</p><button id="saveDocBtn" className="primary" disabled={blocked} onClick={() => void store()}>Save show</button><button id="export" onClick={() => download("show-ops-backup.json", JSON.stringify(doc, null, 2))}>Export JSON</button>{initial.raw !== null && blocked && <button onClick={() => download("show-ops-original.txt", initial.raw!)}>Download original saved bytes</button>}</section>
