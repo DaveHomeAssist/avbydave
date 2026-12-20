@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { empty, KEY, validate } from '../show-ops/model.mjs';
+import { parseShowAdvance } from '../front-office/model.mjs';
 import { openBrowserFixture } from './av-family-probe.mjs';
+import { recallPanel } from './av-menu-journey.mjs';
 
 test('homepage and console open the gig picker without overwriting an active show', async t => {
   const { site, browser } = await openBrowserFixture(t);
@@ -98,6 +100,38 @@ test('broadcast checklist persists by show across six phases and prints the sele
   assert.match(questions, /Friday studio bulletin/);
   assert.match(questions, /transmission desk join a line test/);
   assert.doesNotMatch(questions, /qualified rigging lead/);
+  // The same questions leave as a Show Advance file, and Front Office takes it as a job.
+  const downloadAdvance = page.waitForEvent('download');
+  await builder.getByRole('button', { name: 'Download as Show Advance' }).click();
+  const advanceRaw = await readFile(await (await downloadAdvance).path(), 'utf8');
+  const advance = parseShowAdvance(advanceRaw);
+  assert.equal(advance.meta.showName, 'Friday studio bulletin');
+  assert.deepEqual({ ...advance.statusCounts }, { needed: 5 });
+  assert.ok(advance.items.some(row => row.section === 'venue' && /dock appointment/.test(row.ask)), 'Access questions go to the venue section');
+  assert.ok(!advance.items.some(row => /qualified rigging lead/.test(row.ask)));
+  const office = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  office.setDefaultTimeout(9000);
+  office.on('pageerror', error => errors.push(error.message));
+  await office.goto(site.base + '/av/?app=front-office');
+  await office.locator('.suite-app[data-active-app="front-office"]').waitFor();
+  const importAdvance = async () => {
+    await recallPanel(office, 'Project');
+    await office.getByRole('button', { name: 'Import Show Advance', exact: true }).click();
+    await office.locator('dialog.office-dialog #importFile').setInputFiles({ name: 'show-advance-broadcast.json', mimeType: 'application/json', buffer: Buffer.from(advanceRaw) });
+  };
+  await importAdvance();
+  const review = office.locator('dialog.office-dialog');
+  await review.locator('#confirmImport:enabled').waitFor();
+  await review.getByLabel('Bind client').selectOption('');
+  await review.getByLabel('New client name').fill('Synthetic client');
+  await review.getByLabel('Bind venue').selectOption('');
+  await review.getByLabel('New venue name').fill('Synthetic studio');
+  await review.locator('#confirmImport').click();
+  await office.getByText('Copied Show Advance').first().waitFor();
+  await importAdvance();
+  await office.getByText(/already copied/).first().waitFor();
+  await office.close();
   for (const name of ['Power', 'Network', 'Access', 'Labor']) await topics.getByLabel(name, { exact: true }).uncheck();
   assert.ok(await builder.getByRole('button', { name: 'Download selected questions' }).isDisabled());
+  assert.ok(await builder.getByRole('button', { name: 'Download as Show Advance' }).isDisabled());
 });

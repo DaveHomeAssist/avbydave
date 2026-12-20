@@ -181,3 +181,5 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   .ops-nav, .sbd-rail-host, .console-strip, .console-quick, .console-bar-actions, .ops-actions, .ops-add, .ops-status, .ops-remove, .board-form, .board-days { display: none !important; }
   .board-scroller { max-height: none !important; overflow: visible !important; }
 }
+.ops-advance-questions button + button { margin-left: 6px; }
+.ops-advance-note { font-size: 12px; color: var(--av-muted); }
