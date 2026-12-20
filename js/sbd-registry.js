@@ -199,7 +199,6 @@
     './av-search/catalog.json',
     './js/av-glossary.mjs',
     './css/av-glossary.css',
-    './js/sbd-handoff.js',
     './js/responsive-tables.js',
     './js/av-calculator.js',
     './js/av-native-results.js',
@@ -539,7 +538,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261220-sheet-removal',
+    version:'v20261220-handoff-removal',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

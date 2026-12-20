@@ -24,6 +24,7 @@ importScripts('./js/sbd-registry.js');
 // December 20: cache the console bundle with the Show Board timeline and its model.
 // December 20: refresh the phase recommendations for the context dock (live tools only).
 // December 20: remove eleven sheet routes that had no home in the console.
+// December 20: drop the unused sheet handoff script from the cache.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();
