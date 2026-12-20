@@ -65,6 +65,7 @@
     "test:av-job-links-browser": "node scripts/probe_av_job_links.mjs",
     "test:av-planner-imports-browser": "node scripts/probe_av_planner_imports.mjs",
     "test:av-cue-links-browser": "node scripts/probe_av_cue_links.mjs",
+    "test:infrastructure-pull-browser": "node scripts/probe_infrastructure_pull.mjs",
     "test:av-issues-panel-browser": "node scripts/probe_av_issues_panel.mjs",
     "test:device-links-browser": "node scripts/probe_device_links.mjs",
     "test:av-routes-browser": "AV_FAMILY_REDIRECTS=1 node scripts/probe_av_routes.mjs",

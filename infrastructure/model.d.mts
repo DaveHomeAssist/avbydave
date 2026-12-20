@@ -1,9 +1,12 @@
 export type Kind = 'power' | 'network' | 'cable';
+export type PullPack = 'video' | 'audio' | 'lighting';
+export type PullSummary = { pack: PullPack; title: string; state: 'none' | 'unreadable' | 'read'; added?: number; updated?: number; unchanged?: number; removed?: number };
 export type RecordRow = {
   id: string; type: Kind; name: string; status: string;
   location?: string; issue?: string; capacity?: string; draw?: string;
   ip?: string; vlan?: string; source?: string; destination?: string;
   sourceRecord?: Record<string, unknown>;
+  pulled?: { pack: PullPack; id: string; removed?: true };
   [field: string]: unknown;
 };
 export type InfrastructurePlan = { schema: string; name: string; records: RecordRow[]; legacySources: unknown[]; [field: string]: unknown };
@@ -16,3 +19,5 @@ export function legacyPreview(value: unknown): {kind: Kind; records: RecordRow[]
 export function mergeLegacy(plan: InfrastructurePlan, preview: ReturnType<typeof legacyPreview>): InfrastructurePlan;
 export function issueFor(row: RecordRow, records?: RecordRow[]): string;
 export function counts(rows: RecordRow[]): {total: number; issues: number; ready: number};
+export const PULL_SOURCES: Record<PullPack, { title: string; key: string; schema: string }>;
+export function pullFromPlans(plan: InfrastructurePlan, sources: Partial<Record<PullPack, string | null>>): { plan: InfrastructurePlan; summary: PullSummary[]; changes: number };

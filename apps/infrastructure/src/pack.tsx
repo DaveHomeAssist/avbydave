@@ -3,7 +3,7 @@ import { infrastructureIssueSource } from './issues';
 import { unlinked, unnamed, type JobRef } from '../../shared/av-console/job';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
-import { KEY, SCHEMA, TYPES, legacyPreview, mergeLegacy, counts, issueFor, type Kind, type RecordRow } from '../../../infrastructure/model.mjs';
+import { KEY, SCHEMA, TYPES, legacyPreview, mergeLegacy, counts, issueFor, pullFromPlans, PULL_SOURCES, type Kind, type RecordRow, type PullPack, type PullSummary } from '../../../infrastructure/model.mjs';
 import { DEFAULT_VIEWS, LIBRARY, fieldValue, loadPlan, newRecord, parsePlan, savePlan, updateRecord, type Plan } from './model';
 import { useRecovery } from './recovery';
 
@@ -30,6 +30,7 @@ export function useInfrastructurePack(host: PackHost): Pack {
   const [previewMessage, setPreviewMessage] = useState('Select a JSON file to preview.');
   const [purpose, setPurpose] = useState<'source' | 'backup'>('source');
   const reading = useRef(0);
+  const [pull, setPull] = useState<{ plan: Plan; before: Plan; summary: PullSummary[]; changes: number } | null>(null);
   const modal = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const recovery = useRecovery(plan, dirty, baseline.current, initial.plan, recoverPlan, text => notify(text), () => true);
@@ -79,6 +80,19 @@ export function useInfrastructurePack(host: PackHost): Pack {
     download(preserve ? 'infrastructure-unreadable-original.json' : 'infrastructure-plan.json', preserve && baseline.current !== null ? baseline.current : JSON.stringify(plan, null, 2));
     notify('JSON backup downloaded.');
   }
+  // Reads the saved Video, Audio and Lighting plans (never drafts) and previews the rows they describe.
+  function previewPull() {
+    const sources: Partial<Record<PullPack, string | null>> = {};
+    for (const pack of Object.keys(PULL_SOURCES) as PullPack[]) { try { sources[pack] = localStorage.getItem(PULL_SOURCES[pack].key); } catch { sources[pack] = null; } }
+    try { const result = pullFromPlans(current.current, sources); setPull({ plan: parsePlan(result.plan), before: current.current, summary: result.summary, changes: result.changes }); }
+    catch (error) { setPull(null); notify(`Pull rejected: ${errorText(error)}`, true); }
+  }
+  function applyPull() {
+    if (!pull) return;
+    if (pull.before !== current.current) { setPull(null); notify('The working plan changed after the preview. Pull again; current work was kept.', true); return; }
+    setPlan(pull.plan); setPull(null); notify(`${pull.changes} ${pull.changes === 1 ? 'row' : 'rows'} pulled into the unsaved working plan. Review, then Save.`);
+  }
+  const pullLine = (row: PullSummary) => row.state === 'none' ? `${row.title}: no saved plan in this browser.` : row.state === 'unreadable' ? `${row.title}: saved plan could not be read, so it was skipped.` : `${row.title}: ${row.added} new · ${row.updated} updated · ${row.removed} source removed · ${row.unchanged} unchanged.`;
   function closeImport() { reading.current++; setPending(null); modal.current?.close(); trigger.current?.focus(); }
   function openImport(next: 'source' | 'backup') {
     trigger.current = document.activeElement as HTMLElement; setPurpose(next); setPending(null); setPreviewMessage('Select a JSON file to preview.'); reading.current++; modal.current?.showModal();
@@ -122,7 +136,7 @@ export function useInfrastructurePack(host: PackHost): Pack {
       return { context: `${entries.length} records`, body: <div className="infra-records" data-web2-scroll tabIndex={0} role="region" aria-label={`${spec.title} records`}>
         <div className="infra-record-actions"><button disabled={!editable} onClick={() => add(type)}>Add {spec.label}</button>{row && <button disabled={!editable} onClick={() => remove(index)}>Remove record</button>}</div>
         {row ? <><label>{spec.title} record<select value={index} onChange={e => setSelection(v => ({ ...v, [type]: Number(e.target.value) }))}>{entries.map(({ row, index }) => <option key={index} value={index}>{row.name.trim() || `Unnamed ${spec.label}`} · {row.status}</option>)}</select></label>
-          <fieldset disabled={!editable}><legend>{row.sourceRecord ? 'Imported copy · original retained' : 'Independent planning record'}</legend><div className="infra-record-fields">
+          <fieldset disabled={!editable}><legend>{row.pulled ? (row.pulled.removed ? `Pulled from ${PULL_SOURCES[row.pulled.pack].title} · source removed` : `Pulled from ${PULL_SOURCES[row.pulled.pack].title} · name and ends refresh on the next pull`) : row.sourceRecord ? 'Imported copy · original retained' : 'Independent planning record'}</legend><div className="infra-record-fields">
             {recordField(row, index, 'name', spec.label[0].toUpperCase() + spec.label.slice(1))}{recordField(row, index, 'location', 'Location / zone / path')}
             <label>Status<select name="status" value={row.status} onChange={e => edit(index, 'status', e.target.value)}>{Array.from(new Set([...spec.status, row.status])).map(status => <option key={status} value={status}>{status}</option>)}</select></label>
             {recordField(row, index, 'issue', 'Issue / blocker')}
@@ -140,6 +154,8 @@ export function useInfrastructurePack(host: PackHost): Pack {
       <section><h3>Plan</h3><label>Plan name<input id="planName" disabled={!editable} value={plan.name} onChange={e => setPlan(p => ({ ...p, name: e.target.value }))} /></label>{context && <p aria-label="Read-only show context">{context}</p>}<p>Planning assistance only. No electrical safety approval, network test or equipment control.</p></section>
       <section><h3>Save and backup</h3><button id="saveDocBtn" className="primary" onClick={() => void store()}>Save plan</button><button onClick={() => exportPlan()}>Export JSON</button><button onClick={() => openImport('backup')}>Restore backup</button>{blocked && baseline.current !== null && <button onClick={() => exportPlan(true)}>Download unreadable original</button>}<p>{dirty ? 'Unsaved changes. Save affects only Infrastructure.' : 'The working plan matches this tab’s saved baseline.'} Drafts are device-local recovery; export a backup before clearing browser data.</p></section>
       <section><h3>Import</h3><button id="importBtn" onClick={() => openImport('source')}>Import source</button><p>Review Power Plan, Network Plan or Cable Plan JSON exports. Original source objects remain in this plan; other tools are never changed.</p></section>
+      <section className="infra-pull"><h3>Pull from saved plans</h3><button id="pullBtn" disabled={!editable} onClick={previewPull}>Pull from saved plans</button><p>Cable rows from Video routes and Audio signal flow connections, and one network row per Lighting universe in use. Those plans are only read. A later pull refreshes the rows it made and leaves hand made rows alone.</p>
+        {pull && <div id="pullPreview" role="status"><ul>{pull.summary.map(row => <li key={row.pack}>{pullLine(row)}</li>)}</ul><p>{pull.changes ? 'Nothing is written until you apply. Save is still required.' : 'Nothing to change.'}</p><button className="primary" disabled={!pull.changes} onClick={applyPull}>Apply pull</button><button onClick={() => setPull(null)}>Cancel</button></div>}</section>
     </div> };
   }
   const dialogs = <dialog ref={modal} className="infra-dialog" aria-label="Import source" onCancel={event => { event.preventDefault(); closeImport(); }}><header><h2>{purpose === 'backup' ? 'Restore backup' : 'Review source'}</h2><button aria-label="Close import" onClick={closeImport}>Close</button></header><div className="infra-import-body" data-web2-scroll><p>{purpose === 'backup' ? 'Choose an Infrastructure JSON backup. Preview before replacing working records.' : 'Choose a Power Plan, Network Plan or Cable Plan JSON export.'}</p><label>Import JSON<input id="importFile" type="file" accept=".json,application/json" onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void readFile(file); }} /></label><div id="importPreview" role="status"><p>{previewMessage}</p>{pending && <ul>{pending.plan.records.slice(pending.replacement ? 0 : plan.records.length).map((row, index) => <li key={index}><strong>{row.name.trim() || 'Unnamed record'}</strong><span>{TYPES[row.type].title} · {row.status}</span></li>)}</ul>}</div></div><button id="confirmImport" className="primary" disabled={!pending} onClick={confirmImport}>Apply preview</button></dialog>;
