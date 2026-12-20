@@ -440,6 +440,7 @@ jobs:
           npm run test:av-families-browser
           npm run probe:import-xss
           npm run test:av-audio-flow-browser
+          npm run test:av-audio-drafts-browser
           node scripts/probe_show_ops_crew.mjs
 
       - name: Verify Learn in a browser

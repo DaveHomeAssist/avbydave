@@ -61,6 +61,7 @@
     "sync:av-workspace": "node scripts/sync_av_workspace.js",
     "test:av-workspace": "node scripts/probe_av_workspace.mjs",
     "test:av-audio-flow-browser": "node scripts/probe_av_audio_flow.mjs",
+    "test:av-audio-drafts-browser": "node scripts/probe_av_audio_drafts.mjs",
     "test:av-routes-browser": "AV_FAMILY_REDIRECTS=1 node scripts/probe_av_routes.mjs",
     "test:av-retained-browser": "node scripts/probe_av_retained.mjs",
     "test:av-canvas-menus-browser": "node scripts/probe_av_canvas_menus.mjs",

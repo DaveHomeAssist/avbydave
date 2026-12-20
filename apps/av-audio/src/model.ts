@@ -18,6 +18,9 @@ const speakerFields = ["zone","speaker","type","processor","output","amp","cable
 const row = z.object({ id: z.string(), origin: z.string(), legacy: z.record(z.string(), z.unknown()) }).and(z.record(z.string(), z.unknown()));
 const docSchema = z.object({ schema: z.literal(SCHEMA), title: z.string(), channels: z.array(row), speakers: z.array(row), imports: z.array(z.object({ id: z.string(), name: z.string(), raw: z.string(), count: z.number() })), signalFlow: flowSchema.optional(), workspace: workspaceSchema.optional() });
 export type AudioDoc = z.infer<typeof docSchema>;
+export const DRAFT_KEY = "sbd.avAudio.draft.v1";
+export const LAYOUT_KEY = "sbd.avAudio.layout.v1";
+export const parseDoc = (value: unknown): AudioDoc => docSchema.parse(value);
 export const blank = (): AudioDoc => ({ schema: SCHEMA, title: "Untitled audio plan", channels: [], speakers: [], imports: [] });
 export function load(storage: Pick<Storage,"getItem">) { const raw = storage.getItem(STORE); try { return { raw, doc: raw ? docSchema.parse(JSON.parse(raw)) : blank(), error: "" }; } catch { return { raw, doc: blank(), error: "Saved plan is unreadable. Saving is blocked; download the original bytes before recovery." }; } }
 export function save(storage: Pick<Storage,"getItem"|"setItem">, doc: AudioDoc, baseline: string | null) { if (storage.getItem(STORE) !== baseline) throw new Error("Plan changed in another tab. Export this copy and reload."); const raw = JSON.stringify(docSchema.parse(doc)); storage.setItem(STORE, raw); if (storage.getItem(STORE) !== raw) throw new Error("Save readback failed. Export this copy."); return raw; }

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { SignalFlow } from "./SignalFlow";
 import type { Panel, PanelDef, View } from "../../shared/av-console/layout";
 import { download, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
+import { useRecovery } from "./recovery";
 import { apply, blank, channelStatus, editChannel, fieldsFor, statusConflicts, INPUT_STATUSES, LEGACY, LINE_CHECK_STATUSES, load, newRow, PATCH_STATUSES, preview, save, SPEAKER_STATUSES, type AudioDoc } from "./model";
 
 /* Audio panel pack (docs/av-suite-shell.md): inputs, patch, line check,
@@ -56,9 +57,11 @@ export function useAudioPack(host: PackHost): Pack {
   const [views,setViews] = useState<View[]>(() => availableViews(initial.doc.workspace?.views).map(view => ({ ...view, panels: view.panels.map(panel => ({ ...panel, type: panelType(panel.type) })) })));
   const dirty = JSON.stringify(doc) !== saved;
   function notify(text:string, error=false) { setMessage(text); setProblem(error); host.notify(text, error); }
+  function recoverDoc(next: AudioDoc) { setDoc(next); setViews(availableViews(next.workspace?.views).map(view => ({ ...view, panels: view.panels.map(panel => ({ ...panel, type: panelType(panel.type) })) }))); host.resetLayout(); }
+  const recovery = useRecovery(doc, dirty, baseline.current, initial.doc, recoverDoc, text => notify(text));
   function edit(rowId:string, speaker:boolean, key:string, value:string) { setDoc(d=>({ ...d, [speaker?"speakers":"channels"]: d[speaker?"speakers":"channels"].map(r=>r.id!==rowId?r:speaker?{...r,[key]:value,...(key==="lineCheckStatus"?{status:value}:{})}:editChannel(r,key,value)) })); }
   function add(speaker:boolean) { const row=newRow(speaker); setDoc(d=>({ ...d,[speaker?"speakers":"channels"]:[...d[speaker?"speakers":"channels"],row] })); setSelected(String(row.id)); }
-  function store() { try { if(blocked) throw new Error("Saved data is unreadable; export this copy before attempting a save."); const raw=save(localStorage,doc,baseline.current); baseline.current=raw; setSaved(JSON.stringify(doc)); notify("Saved and verified in this browser."); } catch(e) { notify((e as Error).message, true); } }
+  function store() { try { if(blocked) throw new Error("Saved data is unreadable; export this copy before attempting a save."); const raw=save(localStorage,doc,baseline.current); baseline.current=raw; setSaved(JSON.stringify(doc)); void recovery.saved(doc, raw); notify("Saved and verified in this browser."); } catch(e) { notify((e as Error).message, true); } }
   function exportFile() { download("av-audio.json", JSON.stringify(doc,null,2)); notify("Audio plan exported."); }
   function exportRaw(raw:string) { download("av-audio-unreadable-backup.txt", raw, "application/octet-stream"); }
   async function readBrowser() { try { if (!source) return; const raw=localStorage.getItem(source.key); if (!raw) throw new Error(`No saved ${source.name} sheet in this browser.`); const result=await preview(raw,`${source.name} browser sheet`,source); setPending(result); notify(`Preview: ${result.channels.length} channels, ${result.speakers.length} speaker zones. Confirm to add; original source stays unchanged.`); } catch(e) { setPending(null); notify((e as Error).message, true); } }
@@ -73,7 +76,8 @@ export function useAudioPack(host: PackHost): Pack {
   return {
     id:"audio", label:"Audio", title: doc.title, summary:`${doc.channels.length} channels · ${doc.speakers.length} speaker zones`,
     dirty, blocked, save: store, exportDoc: exportFile, status: message, problem, notify,
-    recovery: { offer: null, restore: () => undefined, discard: () => undefined, errors: [] },
+    recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
+    layout: recovery.layout,
     render, quick: LIBRARY.map(x=>({type:x.type,label:x.name})), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { setViews(next); setDoc((d: AudioDoc)=>({...d,workspace:{version:1,views:next}})); notify(text); },
   };
