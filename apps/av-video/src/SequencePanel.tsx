@@ -2,11 +2,12 @@ import { useState } from "react";
 import { PresetSelect } from "./PresetSelect";
 import { moveSequence, SequenceRecord, sequenceCsv } from "./sequences";
 import type { VideoDocument } from "./model";
+import { CueRef, cueText } from "./cueLinks";
 
 const labels: Record<string, string> = { number: "Shot number", cue: "Cue", camera: "Camera", type: "Type", subject: "Subject", framing: "Framing", movement: "Movement", preset: "Preset", status: "Status", notes: "Notes", file: "File", duration: "Duration", aspect: "Aspect ratio", audio: "Audio", destination: "Destination", backup: "Backup" };
-export function SequencePanel<T extends SequenceRecord>({ family, rows, fields, statuses, create, name, summary, gaps, doc, selected, onSelect, onChange, onFinish, onRoute, onImport, notify }: {
+export function SequencePanel<T extends SequenceRecord>({ family, rows, fields, statuses, create, name, summary, gaps, cues, doc, selected, onSelect, onChange, onFinish, onRoute, onImport, notify }: {
   family: "cameras" | "playback"; rows: T[]; fields: readonly (keyof T & string)[]; statuses: string[];
-  create: () => T; name: (row: T) => string; summary: (row: T) => string; gaps: (row: T, routes: VideoDocument["routes"]) => string[];
+  create: () => T; name: (row: T) => string; summary: (row: T) => string; gaps: (row: T, routes: VideoDocument["routes"]) => string[]; cues: CueRef[] | null;
   doc: VideoDocument; selected: string; onSelect: (id: string) => void; onChange: (rows: T[], group?: string) => void;
   onFinish: () => void; onRoute: (id: string) => void; onImport: () => void; notify: (message: string, error?: boolean) => void;
 }) {
@@ -20,6 +21,12 @@ export function SequencePanel<T extends SequenceRecord>({ family, rows, fields, 
   const next = rows.find(row => camera ? row.status !== "taken" : row.status === "ready");
   const linked = doc.routes.find(route => route.id === item?.routeId);
   const setField = (key: keyof T & string, value: string, typing = false) => onChange(rows.map(row => row.id === selected ? { ...row, [key]: value } : row), typing ? `${family}:${selected}:${key}` : undefined);
+  const linkedCue = cues?.find(cue => cue.id === item?.cueId);
+  // Picking a cue stores its id and copies its number into the cue text; unlinking keeps the text.
+  function linkCue(id: string) {
+    const cue = cues?.find(entry => entry.id === id);
+    onChange(rows.map(row => { if (row.id !== selected) return row; const { cueId: _old, ...rest } = row; return (cue ? { ...rest, cueId: cue.id, cue: cue.number || cue.label } : rest) as T; }));
+  }
   function add(duplicate = false) {
     const row = duplicate && item ? { ...item, id: crypto.randomUUID() } : create();
     const index = item ? rows.indexOf(item) + 1 : rows.length;
@@ -54,6 +61,7 @@ export function SequencePanel<T extends SequenceRecord>({ family, rows, fields, 
         <div className="field-grid">{fields.filter(key => doc.modules.backups || key !== "backup").map(key => <label key={key} className={key === "notes" ? "wide" : ""}>{labels[key] || key}
           {key === "status" ? <PresetSelect label={`${camera ? "Shot" : "Cue"} status`} value={item.status} onChange={value => setField(key, value)} options={Array.from(new Set([...statuses, item.status])).map(value => ({ value, label: value || "Unspecified" }))} /> : key === "notes" ? <textarea aria-label={`${camera ? "Shot" : "Cue"} notes`} rows={4} value={String(item[key])} onBlur={onFinish} onChange={e => setField(key, e.target.value, true)} /> : <input aria-label={`${camera ? "Shot" : "Playback"} ${labels[key] || key}`} value={String(item[key])} onBlur={onFinish} onChange={e => setField(key, e.target.value, true)} />}
         </label>)}</div>
+        {(Boolean(cues?.length) || Boolean(item.cueId)) && <fieldset className="route-link sequence-cue"><legend>Show Control cue</legend><PresetSelect label={`${title} linked cue`} value={item.cueId ?? ""} onChange={linkCue} options={[{ value: "", label: "Not linked" }, ...(item.cueId && !linkedCue ? [{ value: item.cueId, label: cues ? "Removed cue. Choose a replacement" : "Linked cue (no saved run in this browser)" }] : []), ...(cues ?? []).map(cue => ({ value: cue.id, label: cueText(cue) }))]} /><p>{linkedCue ? `Linked to ${cueText(linkedCue)}. ` : ""}Show Control owns the cue list; this link is read only and never changes the run.</p></fieldset>}
         <fieldset className="route-link sequence-route"><legend>Optional signal route</legend><PresetSelect label={`${title} linked route`} value={item.routeId} onChange={value => setField("routeId", value)} options={[{ value: "", label: "Not linked" }, ...(item.routeId && !linked ? [{ value: item.routeId, label: "Removed route — choose a replacement" }] : []), ...doc.routes.map(route => ({ value: route.id, label: route.route || `${route.source || "Source needed"} → ${route.destination || "Destination needed"}` }))]} />{linked && <button type="button" onClick={() => onRoute(linked.id)}>Trace linked route</button>}<p>Link explicitly; labels never merge devices automatically.</p></fieldset>
         {doc.modules.checks && <div className="route-checks"><h3>{camera ? "Shot" : "Cue"} checks</h3>{gaps(item, doc.routes).length ? <ul>{gaps(item, doc.routes).map(gap => <li key={gap}>{gap}</li>)}</ul> : <p>No required field gaps. Confirm the physical source and operator readiness separately.</p>}</div>}
         {item.origin && <p className="provenance">Imported from {doc.imports.find(source => source.id === item.origin)?.name || "an original sheet"}. Metadata, original IDs and extra fields remain in Export original.</p>}

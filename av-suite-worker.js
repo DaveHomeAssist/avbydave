@@ -32,6 +32,7 @@ importScripts('./js/sbd-registry.js');
 // December 20: cache data/gear/device-links.json and the pages that cross link Gear Reference and Equipment Lab.
 // December 20: cache the console bundle with Throwline and LED Wall imports in Displays & Projection, and Throwline's job summary.
 // December 20: cache the console bundle with Download as Show Advance in Show Ops.
+// December 20: cache the console bundle with Show Control cue links in Video Cameras and Playback.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

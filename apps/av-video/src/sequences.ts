@@ -1,15 +1,17 @@
 import { z } from "zod";
 import type { Route } from "./model";
+import { CueRef, cueGaps } from "./cueLinks";
 
 export const shotFields = ["number", "cue", "camera", "type", "subject", "framing", "movement", "preset", "status", "notes"] as const;
 export const playbackFields = ["cue", "file", "type", "duration", "aspect", "audio", "destination", "status", "backup", "notes"] as const;
 const text = z.string();
-const common = { id: text, origin: text, routeId: text, status: text, notes: text };
+// cueId is optional: plans saved before cue links load unchanged, and free text in cue stays valid.
+const common = { id: text, origin: text, routeId: text, status: text, notes: text, cueId: text.optional() };
 export const shotSchema = z.object({ ...common, number: text, cue: text, camera: text, type: text, subject: text, framing: text, movement: text, preset: text }).strict();
 export const playbackSchema = z.object({ ...common, cue: text, file: text, type: text, duration: text, aspect: text, audio: text, destination: text, backup: text }).strict();
 export type CameraShot = z.infer<typeof shotSchema>;
 export type PlaybackCue = z.infer<typeof playbackSchema>;
-export type SequenceRecord = { id: string; origin: string; routeId: string; status: string; notes: string };
+export type SequenceRecord = { id: string; origin: string; routeId: string; status: string; notes: string; cueId?: string };
 export function newShot(): CameraShot {
   return { id: crypto.randomUUID(), origin: "", routeId: "", number: "", cue: "", camera: "", type: "", subject: "", framing: "", movement: "", preset: "", status: "hold", notes: "" };
 }
@@ -21,13 +23,13 @@ export const playbackName = (row: PlaybackCue) => [row.cue, row.file].filter(Boo
 function linkGaps(row: SequenceRecord, routes: Route[]): string[] {
   return row.routeId && !routes.some(route => route.id === row.routeId) ? ["Linked route was removed"] : [];
 }
-export function shotGaps(row: CameraShot, routes: Route[]): string[] {
-  return [...(!row.camera.trim() ? ["Camera missing"] : []), ...(!row.subject.trim() ? ["Subject missing"] : []), ...(row.status === "problem" ? ["Reported problem"] : []), ...linkGaps(row, routes)];
+export function shotGaps(row: CameraShot, routes: Route[], cues: CueRef[] | null = null): string[] {
+  return [...(!row.camera.trim() ? ["Camera missing"] : []), ...(!row.subject.trim() ? ["Subject missing"] : []), ...(row.status === "problem" ? ["Reported problem"] : []), ...linkGaps(row, routes), ...cueGaps(row, cues)];
 }
-export function playbackGaps(row: PlaybackCue, routes: Route[]): string[] {
+export function playbackGaps(row: PlaybackCue, routes: Route[], cues: CueRef[] | null = null): string[] {
   // A cue marked ready must name the signal route it plays out on.
   const unrouted = row.status === "ready" && !row.routeId ? ["Ready with no route assigned"] : [];
-  return [...(!row.file.trim() ? ["File missing"] : []), ...(!row.destination.trim() ? ["Destination missing"] : []), ...(row.status === "issue" ? ["Reported issue"] : []), ...unrouted, ...linkGaps(row, routes)];
+  return [...(!row.file.trim() ? ["File missing"] : []), ...(!row.destination.trim() ? ["Destination missing"] : []), ...(row.status === "issue" ? ["Reported issue"] : []), ...unrouted, ...linkGaps(row, routes), ...cueGaps(row, cues)];
 }
 export function moveSequence<T extends SequenceRecord>(rows: T[], id: string, direction: -1 | 1): T[] {
   const from = rows.findIndex(row => row.id === id), to = from + direction;
