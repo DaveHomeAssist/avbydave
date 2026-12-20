@@ -117,9 +117,9 @@ try {
   assert.equal(await read(page, key), saved, 'storing a view still needs Save');
   await page.locator('#save').click();
   const stored = JSON.parse(await read(page, key));
-  assert.equal(stored.workspace.views.length, 3);
+  assert.equal(stored.workspace.views.length, 4);
   await page.reload();
-  assert.equal(await page.getByRole('tab', { name: 'Operations 3', exact: true }).count(), 1);
+  assert.equal(await page.getByRole('tab', { name: 'Operations 4', exact: true }).count(), 1);
   assert.equal(JSON.parse(await read(page, key)).crew[0].name, 'Crew lead');
 
   for (const type of ['room', 'task', 'crew']) {
@@ -148,7 +148,7 @@ try {
     const [collection, status, history] = target[type];
     assert.equal(next[collection].at(-1).status, status);
     assert.equal(next[history][0].raw, raw);
-    assert.equal(next.workspace.views.length, 3, 'copy retains stored views');
+    assert.equal(next.workspace.views.length, 4, 'copy retains stored views');
     assert.equal(await read(page, sourceKey), raw, 'copy leaves original byte-identical');
     await quick(page, 'Project'); await page.locator(`#${type}-saved`).click();
     assert.match(await notice(), /already copied|No new active/);
