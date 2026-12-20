@@ -7,3 +7,5 @@ export function imageWidth(distance: number, ratio: number): number;
 export function ledWallLayout(input: LedWallInput): LedWallLayout;
 export function ledViewingRule(pitchMm: number): { minimumM: number; optimalM: number };
 export function acuityMaxPitchMm(distanceM: number): number;
+export function closestAcceptableMaxPitchMm(distanceM: number): number;
+export function pixelBlendDistanceM(pitchMm: number): number;

@@ -1,5 +1,5 @@
 export { readLength, showLength } from '../../js/av-length.mjs';
-import { acuityMaxPitchMm } from '../../js/av-formulas.mjs';
+import { acuityMaxPitchMm, closestAcceptableMaxPitchMm } from '../../js/av-formulas.mjs';
 const positive = value => Number.isFinite(value) && value > 0;
 export function frameWidth(sensorMm, focalMm, distanceM) {
   if (![sensorMm, focalMm, distanceM].every(positive)) throw Error('Enter a positive active sensor width, focal length and distance.');
@@ -22,7 +22,8 @@ export function pitchChoice(distanceM, pitches, budget, camera) {
   if (!['economy','balanced','detail'].includes(budget) || !['none','background','close'].includes(camera)) throw Error('Choose a budget and a camera use.');
   const maxPitch = acuityMaxPitchMm(distanceM);
   const usable = [...new Set(pitches.filter(pitch => positive(pitch) && pitch <= maxPitch + 1e-9))].sort((a,b) => b-a);
-  // A repeatable shortlist policy. The acuity limit itself never changes with budget or shot.
+  // A repeatable shortlist policy. The pixel blend limit itself never changes with budget or shot.
   const steps = Math.max(['economy','balanced','detail'].indexOf(budget), ['none','background','close'].indexOf(camera));
-  return { maxPitch, pick: usable[Math.min(steps, usable.length - 1)] ?? null, usable };
+  // floorPitch is guidance only (1 m per mm closest acceptable); it never widens the shortlist.
+  return { maxPitch, floorPitch: closestAcceptableMaxPitchMm(distanceM), pick: usable[Math.min(steps, usable.length - 1)] ?? null, usable };
 }

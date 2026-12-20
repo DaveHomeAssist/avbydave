@@ -15,7 +15,7 @@ test('maker geometry, published seating bands and selectable catalog pitch', () 
   assert.throws(() => screenDetail(60, 5, 1080, 33), /outside/);
   assert.throws(() => screenDetail(60, 10, 1080, 1081), /inside/);
   const pitches = [1.5, 2.5, 2.5, 2, 4];
-  assert.deepEqual(pitchChoice(8.595, pitches, 'economy', 'none'), { maxPitch: 2.5, pick: 2.5, usable: [2.5, 2, 1.5] });
+  assert.deepEqual(pitchChoice(8.595, pitches, 'economy', 'none'), { maxPitch: 2.5, floorPitch: 8.595, pick: 2.5, usable: [2.5, 2, 1.5] });
   assert.equal(pitchChoice(8.595, pitches, 'balanced', 'none').pick, 2);
   assert.equal(pitchChoice(8.595, pitches, 'economy', 'close').pick, 1.5);
   assert.equal(pitchChoice(1, pitches, 'detail', 'close').pick, null);
@@ -49,7 +49,7 @@ test('a crew member can open the tool, change units, fix an invalid field and re
     assert.match(await page.locator('#screen-result').innerText(), /meets this band/);
     await showPanel(page,'pitch-result');
     await page.getByLabel('Nearest viewer').fill('1');
-    assert.match(await output.innerText(), /no pitch fine enough/);
+    assert.match(await output.innerText(), /No catalog pitch blends at this distance.*pitches up to 1 mm are still closest acceptable/);
     await page.getByLabel('Distance units').selectOption('ftin');
     await showPanel(page,'subject');
     await page.getByLabel('Lens to subject plane').fill("10' 6 1/2\"");

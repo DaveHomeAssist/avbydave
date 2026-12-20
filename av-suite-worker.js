@@ -38,6 +38,7 @@ importScripts('./js/sbd-registry.js');
 // December 20: cache the console bundle with the shared flow router drawing Audio signal flow wires.
 // December 20: cache the console bundle with Show Control cue ids kept across a rebuild from the same source.
 // December 20: cache the console bundle with the shared flow canvas under Video and Audio signal flow.
+// December 20: cache the LED Wall Calculator and Field Kit viewing pages with the shared viewing distance terms.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

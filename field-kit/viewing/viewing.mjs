@@ -21,10 +21,10 @@ function report(id, calculate) {
 }
 function refresh() {
   report('pitch-result', () => {
-    const { maxPitch, pick } = pitchChoice(lengths.get('nearest'), (cabinets || []).map(record => record.cabinet.pitchMm), field('budget').value, field('camera').value);
-    const limit = 'Acuity limit: ' + format(maxPitch, 3) + ' mm. ';
+    const { maxPitch, floorPitch, pick } = pitchChoice(lengths.get('nearest'), (cabinets || []).map(record => record.cabinet.pitchMm), field('budget').value, field('camera').value);
+    const limit = 'Pixel blend limit: ' + format(maxPitch, 3) + ' mm (20/20 eye, 1 arcminute). ';
     if (!cabinets) return limit + (catalogError ? 'The cabinet catalog could not be loaded. Compare the limit against the supplier’s pitch list.' : 'Loading the cabinet catalog…');
-    if (pick === null) return limit + 'The catalog has no pitch fine enough for this criterion.';
+    if (pick === null) return limit + 'No catalog pitch blends at this distance, so the nearest viewer may see pixels. By the 1 m per mm floor, pitches up to ' + format(floorPitch, 1) + ' mm are still closest acceptable.';
     const names = cabinets.filter(record => record.cabinet.pitchMm === pick).map(record => record.name);
     return limit + 'Shortlist ' + pick + ' mm: ' + names.join(', ') + '.';
   });

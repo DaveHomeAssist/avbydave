@@ -43,11 +43,21 @@
   }
   /* Two different published LED viewing rules. They answer different questions
      and are kept apart on purpose:
-     - ledViewingRule: the trade rule of thumb, 1 m per mm of pitch as the
-       minimum and 3 m per mm as the comfortable distance.
+     - ledViewingRule: the trade rules of thumb, 1 m per mm of pitch as the
+       closest acceptable distance and 3 m per mm (the 10x rule) as the
+       distance where pixels blend.
      - acuityMaxPitchMm: the coarsest pitch a viewer with 1 arcminute acuity
        cannot resolve at a distance (distance in mm ÷ 3438). */
   function ledViewingRule(pitchMm) { return { minimumM: pitchMm, optimalM: pitchMm * 3 }; }
   function acuityMaxPitchMm(distanceM) { return distanceM * 1000 / 3438; }
-  globalThis.AVFormulas = Object.freeze({ loadAmps, throwDistance, throwRatio, imageWidth, ledWallLayout, ledViewingRule, acuityMaxPitchMm });
+  /* The shared words for those numbers (2026-12-20). Two questions, not one:
+     - Closest acceptable distance: the trade floor of 1 m per mm of pitch
+       (ledViewingRule minimumM). closestAcceptableMaxPitchMm is its inverse.
+     - Pixel blend: where a 20/20 eye (1 arcminute) no longer separates pixels.
+       The exact distance is pitch × 3438 (pixelBlendDistanceM, the inverse of
+       acuityMaxPitchMm). ledViewingRule optimalM is the 10x rule shorthand for
+       it, 3 m per mm, which the LED Wall Calculator still shows. */
+  function closestAcceptableMaxPitchMm(distanceM) { return distanceM; }
+  function pixelBlendDistanceM(pitchMm) { return pitchMm * 3438 / 1000; }
+  globalThis.AVFormulas = Object.freeze({ loadAmps, throwDistance, throwRatio, imageWidth, ledWallLayout, ledViewingRule, acuityMaxPitchMm, closestAcceptableMaxPitchMm, pixelBlendDistanceM });
 })();
