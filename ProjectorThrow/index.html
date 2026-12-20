@@ -3063,7 +3063,7 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
   });
 })();
 
-window.AVWorkspaceVersion="v20261220-device-links";
+window.AVWorkspaceVersion="v20261220-planner-imports";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';
@@ -5114,6 +5114,13 @@ window.AVWorkspaceVersion="v20261220-device-links";
         solverNear: c.solverNear, solverFar: c.solverFar, solverScope: c.solverScope, drawingView, stageCamera
       };
     }
+    // Readable labels for other planners (Video displays import). Additive; the state stays the source of truth.
+    function jobSummary(c = readState()) {
+      const sel = c.catalogSelection || {}, projector = el.projectorModel.value.trim() || sel.projector?.model_number || [c.family?.brand, c.family?.label].filter(Boolean).join(" ") || "";
+      const lensModel = sel.lens?.lens_model_number || c.lens?.model || "", ratio = finite(c.trA) && finite(c.trB) ? (c.trA === c.trB ? `${cleanNum(c.trA, 3)}:1` : `${cleanNum(c.trA, 3)} to ${cleanNum(c.trB, 3)}:1`) : "";
+      return { screen: c.job || "", size: finite(c.w) && finite(c.h) ? `${fmtLen(c.w)} × ${fmtLen(c.h)}` : "", aspect: finite(c.w) && finite(c.h) && c.h > 0 ? `${cleanNum(c.w / c.h, 2)}:1` : "",
+        projector, lens: [lensModel, ratio].filter(Boolean).join(" · "), throwDistance: finite(c.shown) ? fmtLen(c.shown) : finite(c.dist) ? fmtLen(c.dist) : "" };
+    }
     function applyState(data, { renderNow = true } = {}) {
       if (!data || typeof data !== "object") return false;
       const nextUnit = ["ftin", "ft", "m"].includes(data.unit) ? data.unit : "ftin"; unit = nextUnit;
@@ -5224,7 +5231,7 @@ window.AVWorkspaceVersion="v20261220-device-links";
     }
     function saveCurrentJob() {
       const c = readState(), name = c.job || `Untitled throw · ${new Date().toLocaleDateString()}`;
-      const entry = { id: uid("job"), name, savedAt: new Date().toISOString(), state: stateObject(c) }; savedJobs.unshift(entry); savedJobs = savedJobs.slice(0, 30); saveJobsStorage(); renderSavedJobs(); toast("Job saved locally");
+      const entry = { id: uid("job"), name, savedAt: new Date().toISOString(), state: stateObject(c), summary: jobSummary(c) }; savedJobs.unshift(entry); savedJobs = savedJobs.slice(0, 30); saveJobsStorage(); renderSavedJobs(); toast("Job saved locally");
     }
     function copyText(text, message) {
       const ok = () => toast(message);
@@ -5304,7 +5311,7 @@ window.AVWorkspaceVersion="v20261220-device-links";
     $("copyLink").addEventListener("click", () => { writeHash(readState()); copyText(location.href, "Share link copied"); });
     $("reset").addEventListener("click", () => { applyDefaults(); render(); toast("Reset to show defaults"); });
     $("saveJob").addEventListener("click", saveCurrentJob);
-    $("exportJob").addEventListener("click", () => { const c = readState(), name = (c.job || "throwline-job").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "throwline-job"; downloadJson(`${name}.json`, { type: "throwline-job", version: 2, exportedAt: new Date().toISOString(), state: stateObject(c) }); });
+    $("exportJob").addEventListener("click", () => { const c = readState(), name = (c.job || "throwline-job").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "throwline-job"; downloadJson(`${name}.json`, { type: "throwline-job", version: 2, exportedAt: new Date().toISOString(), state: stateObject(c), summary: jobSummary(c) }); });
     $("importJob").addEventListener("click", () => $("jobFile").click());
     $("jobFile").addEventListener("change", ev => { const file = ev.target.files?.[0]; if (!file) return; readJsonFile(file, (err, data) => { if (err || !data?.state) { toast("That job file couldn’t be read"); return; } applyState(data.state); toast("Job imported"); }); ev.target.value = ""; });
     $("showFile").addEventListener("change", ev => { const file = ev.target.files?.[0]; if (!file) return; readJsonFile(file, (err, data) => { const show = data?.show; if (err || data?.type !== "throwline-show" || !show || !Array.isArray(show.outputs)) { toast("That show file couldn’t be read"); return; } currentShow = { version: 1, id: String(show.id || uid("show")), name: String(show.name || "Imported show").slice(0, 120), outputs: show.outputs.filter(output => output?.state).map(output => ({ ...output, id: String(output.id || uid("output")) })) }; activeOutputId = currentShow.outputs[0]?.id || ""; saveShowStorage(); if (activeOutputId) applyState(currentShow.outputs[0].state); else render(); toast("Show imported"); }); ev.target.value = ""; });

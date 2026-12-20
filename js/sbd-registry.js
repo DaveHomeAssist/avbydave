@@ -539,7 +539,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261220-device-links',
+    version:'v20261220-planner-imports',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

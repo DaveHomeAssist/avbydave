@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { Display, displayFields, displaySchema, newDisplay, projectionFields } from "./displays";
+import { Display, displayFields, displayName, displaySchema, newDisplay, projectionFields } from "./displays";
+import { isLedWallState, isThrowlineJob, ledWallDisplay, plannerSource, throwlineDisplay } from "./plannerImports";
 import { CameraShot, PlaybackCue, newShot, newPlayback, shotSchema, playbackSchema, shotFields, playbackFields } from "./sequences";
 import { workspaceSchema } from "../../shared/av-console/layout";
 
@@ -74,10 +75,18 @@ export function routeChain(route: Route, patch = true): { label: string; value: 
     ...(route.processor ? [{ label: "Processor", value: route.processor }] : []),
     { label: "Destination", value: route.destination || "Destination needed" } ];
 }
+async function sha(text: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+}
 export async function previewImport(raw: string, name: string, browserKey?: string): Promise<Preview> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
-  const fingerprint = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  const fingerprint = await sha(raw);
   const value = z.record(z.string(), z.unknown()).parse(JSON.parse(raw));
+  if (isThrowlineJob(value) || isLedWallState(value)) {
+    const source = plannerSource(value), id = await sha(source), throwline = isThrowlineJob(value);
+    const record = throwline ? throwlineDisplay(value, id) : ledWallDisplay(value, id);
+    return { name: `${throwline ? "Throwline" : "LED Wall Calculator"} · ${displayName(record)}`, raw: source, fingerprint: id, routes: [], displays: [displaySchema.parse(record)], shots: [], cues: [], meta: {} };
+  }
   if (value.schema === SCHEMA) {
     const restore = parseDocument(raw);
     return { name, raw, fingerprint, routes: restore.routes, displays: restore.displays, shots: restore.shots, cues: restore.cues, meta: restore.meta, restore, browserKey };

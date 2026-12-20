@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { PresetSelect } from "./PresetSelect";
 import { Display, displayFields, displayGaps, displayName, displaysCsv, newDisplay, projectionFields, suggestedRoutes } from "./displays";
 import { uid, VideoDocument } from "./model";
+import { LED_WALL_STATE, savedThrowlineJobs, THROWLINE_JOBS } from "./plannerImports";
 
 const labels: Record<string, string> = { display: "Display name", type: "Display type", input: "Destination input", processor: "Display processor", resolution: "Resolution", aspect: "Aspect ratio", refresh: "Refresh rate", route: "Original route reference", backup: "Backup plan", status: "Destination status", notes: "Destination notes", screen: "Screen name", surface: "Surface", size: "Screen size", projector: "Projector", lens: "Lens", throwDistance: "Throw distance", position: "Projector position", blend: "Blend" };
 const statuses = ["planned", "cabled", "routed", "rigged", "focused", "lined", "tested", "ready", "issue", "backup", "spare"];
-export function DisplaysPanel({ doc, selected, onSelect, onChange, onFinish, onRoute, onImport, notify }: {
+export function DisplaysPanel({ doc, selected, onSelect, onChange, onFinish, onRoute, onImport, onPlanner, notify }: {
   doc: VideoDocument; selected: string; onSelect: (id: string) => void;
   onChange: (doc: VideoDocument, group?: string) => void; onFinish: () => void;
-  onRoute: (id: string) => void; onImport: () => void; notify: (message: string, error?: boolean) => void;
+  onRoute: (id: string) => void; onImport: () => void; onPlanner: (raw: string, name: string) => void; notify: (message: string, error?: boolean) => void;
 }) {
   const [detail, setDetail] = useState(Boolean(selected));
   const [query, setQuery] = useState("");
@@ -19,6 +20,20 @@ export function DisplaysPanel({ doc, selected, onSelect, onChange, onFinish, onR
   const add = (kind: Display["kind"]) => { const next = newDisplay(kind); onChange({ ...doc, displays: [...doc.displays, next] }); setQuery(""); setKind("all"); choose(next.id); };
   const edit = (field: keyof Display, value: string, typing = false) => onChange({ ...doc, displays: doc.displays.map(row => row.id === selected ? { ...row, [field]: value } : row) }, typing ? `display:${selected}:${field}` : undefined);
   const visible = doc.displays.filter(row => (kind === "all" || row.kind === kind) && [...(row.kind === "display" ? displayFields : projectionFields)].filter(field => doc.modules.backups || field !== "backup").map(field => row[field]).join(" ").toLowerCase().includes(query.toLowerCase()));
+  const [jobs, setJobs] = useState<{ name: string; raw: string }[]>([]);
+  const [job, setJob] = useState(0);
+  const read = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
+  function fromThrowline() {
+    const found = savedThrowlineJobs(read(THROWLINE_JOBS));
+    if (!found.length) { notify("No saved Throwline jobs in this browser. In the Throwline planner use save current job, or import its job JSON export from Project."); return; }
+    if (found.length === 1) { onPlanner(found[0].raw, found[0].name); return; }
+    setJobs(found); setJob(0);
+  }
+  function fromLedWall() {
+    const raw = read(LED_WALL_STATE);
+    if (raw === null) { notify("No saved LED wall in this browser. Set the wall in LED Wall Calculator first."); return; }
+    onPlanner(raw, "LED Wall Calculator");
+  }
   const linked = doc.routes.find(route => route.id === item?.routeId);
   const suggestions = item ? suggestedRoutes(item, doc.routes) : [];
   function exportCsv() {
@@ -43,7 +58,9 @@ export function DisplaysPanel({ doc, selected, onSelect, onChange, onFinish, onR
           {doc.modules.checks && <span className="route-card-footer">{displayGaps(row, doc.routes).length ? `${displayGaps(row, doc.routes).length} planning ${displayGaps(row, doc.routes).length === 1 ? "check" : "checks"}` : "Required fields filled · physical test still required"}</span>}
         </button>;
       })}{!visible.length && <div className="empty"><h3>{doc.displays.length ? "No matching destinations" : "Plan the destination"}</h3><p>{doc.displays.length ? "Change the search or destination filter." : "Add a display or projection setup, then link it to a route. Existing sheets can be imported with their original notes and statuses."}</p>{doc.displays.length ? <button type="button" onClick={() => { setQuery(""); setKind("all"); }}>Clear destination filters</button> : <button type="button" onClick={onImport}>Import display or projection sheets</button>}</div>}</div>
-      <div className="specialist-links"><a href="/ProjectorThrow/">Open Throwline</a><a href="/led-wall-calculator.html">LED Wall Calculator</a><small>Separate planners; your video plan stays here. Save before leaving.</small></div>
+      <div className="specialist-links"><a href="/ProjectorThrow/">Open Throwline</a><button type="button" onClick={fromThrowline}>Import Throwline job</button><a href="/led-wall-calculator.html">LED Wall Calculator</a><button type="button" onClick={fromLedWall}>Import LED wall</button>
+        {jobs.length > 1 && <div className="planner-jobs"><PresetSelect label="Saved Throwline job" value={String(job)} onChange={value => setJob(Number(value))} options={jobs.map((entry, index) => ({ value: String(index), label: entry.name }))} /><button type="button" className="primary" onClick={() => { const pick = jobs[job]; setJobs([]); if (pick) onPlanner(pick.raw, pick.name); }}>Review job</button><button type="button" onClick={() => setJobs([])}>Cancel</button></div>}
+        <small>Separate planners; your video plan stays here. Imports are previewed first and leave the planner unchanged.</small></div>
     </section>
     <section className="inspector display-inspector" aria-label="Destination editor"><div className="panel-heading"><div><h2>{item?.kind === "projection" ? "Projection details" : "Display details"}</h2><p>Destination status is reported separately from its route.</p></div><button type="button" className="mobile-back" onClick={() => setDetail(false)}>Back to destinations</button></div>
       {item ? <div className="editor-scroll">
