@@ -135,9 +135,11 @@ try {
     }
     const controls = width < 720 ? apps.locator('.sbd-rail-dialog__toggle') : page.locator('.sbd-rail__toggle');
     assert.ok(await controls.count() >= 5);
-    for (const box of await controls.evaluateAll(items => items.map(el => el.getBoundingClientRect().toJSON()))) {
-      assert.ok(box.width >= 44 && box.height >= 44, `usable target at ${width}`);
-    }
+    // The Rail lays out again after a resize; measure once it has settled (up to 2 s), then hold it to the size.
+    const sizes = () => controls.evaluateAll(items => items.map(el => el.getBoundingClientRect().toJSON()));
+    let boxes = await sizes();
+    for (let waited = 0; waited < 2000 && boxes.some(box => box.width < 44 || box.height < 44); waited += 100) { await page.waitForTimeout(100); boxes = await sizes(); }
+    for (const box of boxes) assert.ok(box.width >= 44 && box.height >= 44, `usable target at ${width}: ${Math.round(box.width)} × ${Math.round(box.height)}`);
     assert.ok(await page.evaluate(() => {
       const root = document.documentElement;
       return root.scrollHeight <= root.clientHeight && root.scrollWidth <= root.clientWidth;
