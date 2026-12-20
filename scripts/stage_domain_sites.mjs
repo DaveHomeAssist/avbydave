@@ -491,15 +491,20 @@ function stageEngineeringBlog(dir, origin) {
   const oldOrigin = 'https://systembydave.com';
   const oldRoute = oldOrigin + '/' + archive + '/';
   const blog = origin + '/blog/';
+  const blogImage = origin + '/img/av-by-dave-og.png';
+  // The hash-pinned archive still carries the pre-split systembydave.com addresses.
+  // A later export from sync_engineering_daily.cjs already names the blog and OG image.
   let output = html
     .replaceAll(oldRoute, blog)
+    .replaceAll('https://avbydave.com/blog/', blog)
     .replace('<title>Video Engineering Daily | System by Dave</title>', '<title>AV by Dave Blog</title>')
     .replace('<meta property="og:site_name" content="System by Dave">', '<meta property="og:site_name" content="AV by Dave">')
     .replaceAll('content="Video Engineering Daily"', 'content="AV by Dave Blog"')
     .replace('aria-label="System by Dave home"', 'aria-label="AV by Dave home"')
     .replace('<a href="/demos/" aria-label="AV demos, parent of Video Engineering Daily">Video Engineering</a>', '<a href="/blog/">AV by Dave Blog</a>')
     .replaceAll('href="/demos/"', 'href="' + oldOrigin + '/demos/"')
-    .replaceAll(oldOrigin + '/demos/og/hub.png', origin + '/img/av-by-dave-og.png');
+    .replaceAll(oldOrigin + '/demos/og/hub.png', blogImage)
+    .replaceAll('https://avbydave.com/img/av-by-dave-og.png', blogImage);
   // First visits open dark on avbydave.com (Dave, Dec 15 2026). The daily archive is a
   // hash-pinned release, so its bytes stay as released and the default is set here, the
   // same way the title and canonical are. A theme saved in videoEngineeringTheme still wins.

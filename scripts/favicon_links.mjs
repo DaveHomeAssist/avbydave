@@ -142,9 +142,8 @@ export function stampFavicons(dir, root = ROOT) {
       if (entry.isDirectory()) walk(absolute);
       else       if (entry.isFile() && entry.name.endsWith('.html')) {
         const rel = path.relative(dir, absolute).split(path.sep).join('/');
-        // The package hash covers these files. fmp, NoteForge and cheesesteaks
-        // are stamped here because their source trees cannot be edited.
-        if (rel.startsWith('equipment-lab/data/models/')) continue;
+        // Hash-pinned Equipment Lab model HTML keeps its source bytes. The staged
+        // copy still receives the shared favicon links, like the other managed pages.
         // Republishing must not put root icon links back onto a file:// page.
         if (SELF_CONTAINED.has(rel)) continue;
         const html = fs.readFileSync(absolute, 'utf8');
