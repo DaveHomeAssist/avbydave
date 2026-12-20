@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { frontOfficeIssueSource } from './issues';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
 import { KEY, ADVANCE_KEY, STAGES, emptyDocument, addClient, addVenue, addJob, updateJob, parseShowAdvance, alreadyImportedAdvance, appendShowAdvance, type Advance, type Binding, type Job } from '../../../front-office/model.mjs';
@@ -210,4 +211,4 @@ export function useFrontOfficePack(host: PackHost): Pack {
   };
 }
 
-export const frontOfficePack: PackDef = { id: 'front-office', label: 'Front Office', consoleId: 'front-office', library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useFrontOfficePack };
+export const frontOfficePack: PackDef = { id: 'front-office', label: 'Front Office', consoleId: 'front-office', library: LIBRARY, defaultViews: DEFAULT_VIEWS, issues: frontOfficeIssueSource, use: useFrontOfficePack };

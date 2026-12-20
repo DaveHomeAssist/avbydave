@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { infrastructureIssueSource } from './issues';
 import { unlinked, unnamed, type JobRef } from '../../shared/av-console/job';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
@@ -153,4 +154,4 @@ export function useInfrastructurePack(host: PackHost): Pack {
   };
 }
 
-export const infrastructurePack: PackDef = { id: 'infrastructure', label: 'Power, Network & Cable', consoleId: 'infrastructure', library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useInfrastructurePack };
+export const infrastructurePack: PackDef = { id: 'infrastructure', label: 'Power, Network & Cable', consoleId: 'infrastructure', library: LIBRARY, defaultViews: DEFAULT_VIEWS, issues: infrastructureIssueSource, use: useInfrastructurePack };

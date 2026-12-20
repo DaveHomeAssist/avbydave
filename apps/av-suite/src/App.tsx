@@ -8,6 +8,8 @@ import { readLayout, writeLayout, type LayoutState } from "../../shared/av-conso
 import { overlaps, type Panel, type View } from "../../shared/av-console/layout";
 import { CONTEXT_KEYS, showContext, type Pack, type PackHost } from "../../shared/av-console/pack";
 import { findJob, JOB_STORE, jobLabel, listJobs, cleanJobId } from "../../shared/av-console/job";
+import { collectIssues, type Issue } from "../../shared/av-console/issues";
+import { IssuesPanel } from "./IssuesPanel";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
 import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
@@ -29,6 +31,9 @@ const INTRO_KEY = "sbd.avSuite.intro.v1";
 /* The job the operator is working on (apps/shared/av-console/job.ts): a device preference, like focus.
    Each plan stores its own link; this only chooses which job "Link" offers. */
 const JOB_KEY = "sbd.avSuite.job.v1";
+/* Shell-owned panel: every open problem across saved plans (apps/shared/av-console/issues.ts). */
+const ISSUES_TYPE = `${SUITE_PREFIX}:issues`;
+const ISSUES_PANEL = { type: ISSUES_TYPE, key: "issues", name: "All issues", app: "Show Ops", group: "Common" as const, description: "Every open problem across saved plans, by department, severity and job.", minW: 4, minH: 3, keywords: "issues problems blocked hold watch punch list" };
 const PHONE_INTRO = "(max-width: 719px)";
 // A phone held sideways is tablet width with room for one row of panels. Under this height a view of
 // three or more panels shows one panel with the switcher; one or two stay side by side (PHONE-LANDSCAPE-1).
@@ -108,7 +113,7 @@ export function App() {
   }])));
   // PACKS is a module constant, so this hook order never changes between renders.
   const packs: Pack[] = PACKS.map(def => def.use(hosts[def.id]));
-  const library = useMemo(() => [...PACKS.flatMap(packLibrary), ...specialistLibrary(), ...GEAR_PANELS], []);
+  const library = useMemo(() => [...PACKS.flatMap(packLibrary), ISSUES_PANEL, ...specialistLibrary(), ...GEAR_PANELS], []);
   const chooserIcons = useMemo(() => groupIcons(), []);
   const [initialViews] = useState(() => loadViews(localStorage, defaultViews(PACKS)));
   const [views, setViews] = useState<View[]>(initialViews.views);
@@ -289,6 +294,7 @@ export function App() {
       context: "Private gear viewer · local practice only",
       actions: <a className="suite-app-open" href={gearHref(short)} target="_blank" rel="noopener noreferrer">Open full</a>,
     };
+    if (type === ISSUES_TYPE) return { body: <IssuesPanel index={issueIndex} jobs={jobs} activeJobId={activeJob?.id || ""} open={openIssue} />, context: `${issueIndex.issues.filter(issue => issue.severity === "blocking").length} blocking · saved plans only` };
     if (app === TOOL_PREFIX) {
       const tool = SPECIALISTS.find(entry => entry.id === short);
       if (!tool) return { body: <p className="muted">This tool is not available.</p> };
@@ -380,6 +386,24 @@ export function App() {
     catch { setStatus({ app: "", text: "Active job changed for this visit; browser preferences could not be saved.", error: true }); return; }
     const job = findJob(jobs, id);
     setStatus({ app: "", text: job ? `Active job: ${jobLabel(job)}. Link a plan to it from Menu, Job.` : "No active job.", error: false });
+  }
+  // The combined list reads saved plans, so it is rebuilt when any plan is saved here or in another tab,
+  // and only while its panel is on screen.
+  const issuesOpen = ws.panels.some(panel => panel.type === ISSUES_TYPE);
+  const savedStamp = packs.map(pack => pack.dirty ? "1" : "0").join("");
+  const [storageStamp, setStorageStamp] = useState(0);
+  useEffect(() => {
+    const receive = () => setStorageStamp(stamp => stamp + 1);
+    window.addEventListener("storage", receive); return () => window.removeEventListener("storage", receive);
+  }, []);
+  const issueIndex = useMemo(() => issuesOpen ? collectIssues(localStorage, PACKS) : { issues: [], notices: [] }, [issuesOpen, savedStamp, storageStamp]);
+  function openIssue(issue: Issue) {
+    const type = `${issue.pack}:${issue.panel}`;
+    const name = library.find(def => def.type === type)?.name || issue.label;
+    if (ws.show(type)) { setStatus({ app: issue.label, text: `${name} opened. Find "${issue.title}" there to fix it.`, error: false }); return; }
+    // No room beside the list: recall the application's own view instead.
+    if (openApp(issue.pack)) setStatus({ app: issue.label, text: `${issue.label} opened. Find "${issue.title}" in ${name}.`, error: false });
+    else setStatus({ app: issue.label, text: `No room in this view for ${name}. Close a panel or open ${issue.label} from the Rail.`, error: true });
   }
   const packJob = activePack?.job;
   const linkedJob = findJob(jobs, packJob?.id);

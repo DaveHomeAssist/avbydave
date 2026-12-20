@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { audioIssueSource } from "./issues";
 import { unlinked, unnamed, type JobRef } from "../../shared/av-console/job";
 import { SignalFlow } from "./SignalFlow";
 import type { Panel, PanelDef, View } from "../../shared/av-console/layout";
@@ -85,4 +86,4 @@ export function useAudioPack(host: PackHost): Pack {
   };
 }
 
-export const audioPack: PackDef = { id: "audio", label: "Audio", consoleId: "audio", library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useAudioPack };
+export const audioPack: PackDef = { id: "audio", label: "Audio", consoleId: "audio", library: LIBRARY, defaultViews: DEFAULT_VIEWS, issues: audioIssueSource, use: useAudioPack };

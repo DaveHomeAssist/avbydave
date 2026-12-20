@@ -238,3 +238,14 @@ html[data-av-focus="true"] .suite-intro{display:none}
    switcher bar is hidden while it has no panels to switch between. */
 html[data-av-theme] .shell-nav .sbd-site-return{background:transparent;box-shadow:none;border-color:transparent}
 .console-quick:empty{display:none}
+/* Combined issues panel (reconciliation D). Only the list scrolls. */
+.suite-issues{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0;padding:10px}
+.suite-issues__filters{display:flex;flex-wrap:wrap;gap:8px}
+.suite-issues__filters label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--av-muted);flex:1 1 120px;min-width:0}
+.suite-issues__filters select{width:100%;min-height:36px}
+.suite-issues__count,.suite-issues__foot,.suite-issues__notice{margin:0;font-size:12px;color:var(--av-muted)}
+.suite-issues__notice{color:var(--av-danger,#b42318)}
+.suite-issues__list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px}
+.suite-issue{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;overflow-wrap:anywhere;border-left:4px solid var(--av-muted)}
+.suite-issue[data-severity="blocking"]{border-left-color:var(--av-danger,#b42318)}
+.suite-issue span,.suite-issue small{font-size:12px;color:var(--av-muted)}

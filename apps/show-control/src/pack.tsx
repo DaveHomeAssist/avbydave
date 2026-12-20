@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { showControlIssueSource } from './issues';
 import { unlinked, unnamed, type JobRef } from '../../shared/av-console/job';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
@@ -151,4 +152,4 @@ export function useShowControlPack(host: PackHost): Pack {
   };
 }
 
-export const showControlPack: PackDef = { id: 'show-control', label: 'Show Control', consoleId: 'show-control', library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useShowControlPack };
+export const showControlPack: PackDef = { id: 'show-control', label: 'Show Control', consoleId: 'show-control', library: LIBRARY, defaultViews: DEFAULT_VIEWS, issues: showControlIssueSource, use: useShowControlPack };

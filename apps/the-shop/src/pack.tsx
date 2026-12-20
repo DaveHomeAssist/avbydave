@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { shopIssueSource } from './issues';
 import { unlinked, unnamed, type JobRef } from '../../shared/av-console/job';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
@@ -156,4 +157,4 @@ export function useShopPack(host: PackHost): Pack {
   };
 }
 
-export const shopPack: PackDef = { id: 'shop', label: 'The Shop', consoleId: 'shop', library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useShopPack };
+export const shopPack: PackDef = { id: 'shop', label: 'The Shop', consoleId: 'shop', library: LIBRARY, defaultViews: DEFAULT_VIEWS, issues: shopIssueSource, use: useShopPack };

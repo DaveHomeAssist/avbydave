@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { lightingIssueSource } from './issues';
 import { unlinked, unnamed, type JobRef } from '../../shared/av-console/job';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
@@ -157,4 +158,4 @@ export function useLightingPack(host: PackHost): Pack {
   };
 }
 
-export const lightingPack: PackDef = { id: 'lighting', label: 'Lighting', consoleId: 'lighting', library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useLightingPack };
+export const lightingPack: PackDef = { id: 'lighting', label: 'Lighting', consoleId: 'lighting', library: LIBRARY, defaultViews: DEFAULT_VIEWS, issues: lightingIssueSource, use: useLightingPack };

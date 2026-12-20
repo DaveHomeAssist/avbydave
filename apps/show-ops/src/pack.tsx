@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { showOpsIssueSource } from "./issues";
 import { unlinked, unnamed, type JobRef } from "../../shared/av-console/job";
 import type { Panel, View } from "../../shared/av-console/layout";
 import { download, errorText, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
@@ -192,4 +193,4 @@ export function useShowOpsPack(host: PackHost): Pack {
   };
 }
 
-export const showOpsPack: PackDef = { id: "show-ops", label: "Show Ops", consoleId: "show-ops", library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useShowOpsPack };
+export const showOpsPack: PackDef = { id: "show-ops", label: "Show Ops", consoleId: "show-ops", library: LIBRARY, defaultViews: DEFAULT_VIEWS, issues: showOpsIssueSource, use: useShowOpsPack };

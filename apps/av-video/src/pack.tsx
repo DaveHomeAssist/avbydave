@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { videoIssueSource } from "./issues";
 import { unlinked, unnamed, type JobRef } from "../../shared/av-console/job";
 import { SequencePanel } from "./SequencePanel";
 import { newShot, newPlayback, shotFields, playbackFields, shotName, playbackName, shotGaps, playbackGaps } from "./sequences";
@@ -300,4 +301,4 @@ export function useVideoPack(host: PackHost): Pack {
   };
 }
 
-export const videoPack: PackDef = { id: "video", label: "Video", consoleId: "av-video", library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useVideoPack };
+export const videoPack: PackDef = { id: "video", label: "Video", consoleId: "av-video", library: LIBRARY, defaultViews: DEFAULT_VIEWS, issues: videoIssueSource, use: useVideoPack };
