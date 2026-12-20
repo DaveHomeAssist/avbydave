@@ -30,9 +30,9 @@ const output = process.env.SHOW_CONTROL_OUTPUT || join(tmpdir(), 'show-control-c
 const channel = process.env.CHROME_CHANNEL ? { channel: process.env.CHROME_CHANNEL } : process.env.SHOW_CONTROL_BROWSER ? { executablePath: process.env.SHOW_CONTROL_BROWSER } : {};
 const draftKey = 'sbd.showControl.draft.v1', layoutKey = 'sbd.showControl.layout.v1';
 const source = JSON.stringify({ title: 'Acceptance calling desk', rows: [
-  { number: '001', action: 'Doors open', time: '08:00', owner: 'Caller', notes: 'Stand by house lights', custom: { retained: true } },
-  { number: '002', action: 'Walk on', owner: 'Stage manager', notes: 'Confirm stage clear' },
-  { number: '003', action: 'Presentation', owner: 'Video', notes: 'Caller approval only' },
+  { id: 'row-001', number: '001', action: 'Doors open', time: '08:00', owner: 'Caller', notes: 'Stand by house lights', custom: { retained: true } },
+  { id: 'row-002', number: '002', action: 'Walk on', owner: 'Stage manager', notes: 'Confirm stage clear' },
+  { id: 'row-003', number: '003', action: 'Presentation', owner: 'Video', notes: 'Caller approval only' },
 ] });
 const legacy = logEvent(logEvent(fromCueSheet(source), 'Go', '2026-10-09T12:00:00Z'), 'Hold', '2026-10-09T12:01:00Z');
 const forge = { version: 7, name: 'Synthetic CueForge show', modifiedAt: '2026-10-09T12:00:00Z', settings: { credential: 'must-not-copy' }, cueLists: [
@@ -150,6 +150,18 @@ try {
   await button(page, 'Copy selected cues').click(); assert.equal(await read(page), beforeImport);
   await button(page, 'Save run').click();
   assert.equal(await read(page, CUE_KEY), source + ' '); assert.deepEqual(JSON.parse(await read(page)).workspace, saved.workspace);
+  // Rebuild from the same Cue Sheet after a reorder and an insert: each cue keeps its id (stable links for Video).
+  const firstBuild = JSON.parse(await read(page)).cues.map(cue => [cue.sourceRow.id, cue.id]);
+  const moved = JSON.parse(source); moved.rows = [{ id: 'inserted-row', number: '0', action: 'Inserted preset', owner: '', status: '', notes: '', time: '' }, ...moved.rows.slice().reverse()];
+  await page.evaluate(({ key, raw }) => localStorage.setItem(key, raw), { key: CUE_KEY, raw: JSON.stringify(moved) });
+  await openImport(page, 'sheet'); await button(page, 'Preview local Cue Sheet').click();
+  assert.match(await page.locator('.call-kept').textContent(), new RegExp(`${firstBuild.length} of ${firstBuild.length + 1} cues match`));
+  await button(page, 'Copy selected cues').click(); await button(page, 'Save run').click();
+  const rebuilt = JSON.parse(await read(page)).cues;
+  for (const [sourceId, id] of firstBuild) assert.equal(rebuilt.find(cue => cue.sourceRow.id === sourceId).id, id, `cue ${sourceId} keeps its id after the rebuild`);
+  assert.equal(new Set(rebuilt.map(cue => cue.id)).size, rebuilt.length);
+  assert.equal(firstBuild.some(([, id]) => id === rebuilt[0].id), false, 'the inserted cue gets an unused id');
+  pass('rebuilding a run from the same Cue Sheet keeps cue ids with their cues');
   await openImport(page, 'forge'); await page.getByLabel('CueForge show file', { exact: true }).setInputFiles(jsonFile(forge));
   await page.getByLabel('Cue list', { exact: true }).selectOption('second');
   assert.match(await page.getByRole('region', { name: 'Import preview' }).textContent(), /Second cue/);

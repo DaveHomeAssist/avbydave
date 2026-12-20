@@ -13,11 +13,18 @@ camera shot or playback cue can point at one of its cues.
   was removed" in its checks and in Planning checks. The link is kept until the
   operator picks a replacement or unlinks. With no saved run, links are
   neither offered nor judged.
-- Show Control cue ids are positional (`cue-1`, `cue-2`) when a run is built
-  from a Cue Sheet or CueForge import, so rebuilding a run can move a link to
-  a different cue. Check links after replacing a run.
+- Cue ids follow the cue. When a run is rebuilt from the same Cue Sheet, or the
+  same CueForge cue list, each cue keeps the id it had (matched on the source
+  row's own id), so a reorder, insert or delete in the source does not move a
+  link. New cues get an id no earlier cue used. The import preview says how many
+  cues matched. Code: `keepCueIds` in `show-control/model.mjs`.
+- A link can still report "Linked cue was removed" after a rebuild from a
+  different source, from source rows that carry no id, or after New run, since
+  nothing ties the old cue to a new one. Runs saved before 2026-12-20 load
+  unchanged and keep their ids.
 
 Out of scope: Teleprompter and Show Timer following the live cue.
 
 Code: `apps/av-video/src/cueLinks.ts`. Checks:
-`apps/av-video/src/cueLinks.test.ts` and `npm run test:av-cue-links-browser`.
+`apps/av-video/src/cueLinks.test.ts`, `npm run test:av-cue-links-browser`,
+`show-control/model.test.mjs` and the Show Control retained probe.

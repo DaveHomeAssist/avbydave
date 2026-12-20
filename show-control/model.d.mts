@@ -9,6 +9,7 @@ export function validate(value: unknown): Run;
 export function cueForgeLists(raw: string): CallingSource;
 export function fromCueForge(source: CallingSource, listId: string): Run;
 export function fromCueSheet(raw: string): Run;
+export function keepCueIds<T extends Run>(next: T, previous: Run | null | undefined): { run: T; kept: number };
 export function logEvent(run: Run, action: string, at?: string): Run;
 export type CueState = '' | 'Called' | 'Rehearsed' | 'Skipped';
 export function cueState(run: Run, index: number): CueState;

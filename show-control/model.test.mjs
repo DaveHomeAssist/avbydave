@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STORE, emptyRun, fromCueSheet, cueForgeLists, fromCueForge, logEvent, save, validate , cueState, calledCount } from './model.mjs';
+import { STORE, emptyRun, fromCueSheet, cueForgeLists, fromCueForge, logEvent, save, validate , cueState, calledCount, keepCueIds } from './model.mjs';
 
 test('Cue Sheet copy retains every original row and advances only the private run', () => {
   const original = { title: 'General Session', rows: [{ id: 'a', number: '001', action: 'Doors', custom: { layer: 2 } }, { id: 'b', number: '002', action: 'Walk on' }] };
@@ -88,4 +88,29 @@ test('older call logs without cue ids still mark their cues Called by number', (
   assert.equal(old.events[0].cueId, undefined);
   assert.equal(cueState(old, 0), 'Called');
   assert.equal(cueState(old, 1), '');
+});
+
+test('rebuilding from the same source keeps each cue id with its cue, not its position', () => {
+  const sheet = rows => JSON.stringify({ title: 'Show', rows });
+  const first = keepCueIds(fromCueSheet(sheet([{ id: 'a', number: '1', action: 'Doors' }, { id: 'b', number: '2', action: 'Walk on' }, { id: 'c', number: '3', action: 'Video' }])), emptyRun());
+  assert.deepEqual(first.run.cues.map(cue => cue.id), ['cue-1', 'cue-2', 'cue-3']);
+  assert.equal(first.kept, 0);
+  // A row is inserted at the top, one is removed and the rest are reordered.
+  const rebuilt = keepCueIds(fromCueSheet(sheet([{ id: 'new', number: '0', action: 'Preset' }, { id: 'c', number: '3', action: 'Video' }, { id: 'a', number: '1', action: 'Doors' }])), first.run);
+  assert.deepEqual(rebuilt.run.cues.slice(1).map(cue => [cue.sourceRow.id, cue.id]), [['c', 'cue-3'], ['a', 'cue-1']]);
+  assert.equal(rebuilt.run.cues[0].id, 'cue-4', 'a new cue never reuses the id of the dropped cue');
+  assert.equal(rebuilt.kept, 2);
+  assert.equal(new Set(rebuilt.run.cues.map(cue => cue.id)).size, 3);
+  validate(rebuilt.run);
+  // Duplicate source ids never share one cue id.
+  const twins = keepCueIds(fromCueSheet(sheet([{ id: 'a', number: '1', action: 'Doors' }, { id: 'a', number: '1b', action: 'Doors again' }])), first.run);
+  assert.equal(new Set(twins.run.cues.map(cue => cue.id)).size, 2);
+  // A different source kind or CueForge list never matches by coincidence.
+  const forge = { version: 7, name: 'Show', modifiedAt: '', cueLists: [{ id: 'main', name: 'Main', cues: [{ id: 'a', number: '1', name: 'Doors', type: 'audio', notes: '' }] }, { id: 'alt', name: 'Alt', cues: [{ id: 'a', number: '9', name: 'Other', type: 'audio', notes: '' }] }] };
+  const fromSheet = keepCueIds(fromCueForge(forge, 'main'), { ...first.run, cues: first.run.cues.map(cue => ({ ...cue, id: `sheet-${cue.id}` })) });
+  assert.equal(fromSheet.kept, 0);
+  const main = keepCueIds(fromCueForge(forge, 'main'), emptyRun()).run;
+  const linked = { ...main, cues: [{ ...main.cues[0], id: 'kept-id' }] };
+  assert.equal(keepCueIds(fromCueForge(forge, 'main'), linked).run.cues[0].id, 'kept-id');
+  assert.equal(keepCueIds(fromCueForge(forge, 'alt'), linked).kept, 0);
 });

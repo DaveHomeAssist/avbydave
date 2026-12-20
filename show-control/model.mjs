@@ -75,6 +75,32 @@ export function fromCueSheet(raw) {
   });
   return run;
 }
+// Rebuilding a run from the same source keeps each cue's id, so links held by other
+// packs (Video shots and playback cues) follow the cue and not its position.
+// Cues match on the source row's own id. A CueForge rebuild matches only the same
+// cue list. Unmatched cues get an unused `cue-N` id. Never mutates either run.
+export function keepCueIds(next, previous) {
+  const sourceId = cue => typeof cue?.sourceRow?.id === 'string' && cue.sourceRow.id ? cue.sourceRow.id : '';
+  const sameSource = Boolean(previous) && Array.isArray(previous.cues)
+    && (previous.source?.product || '') === (next.source?.product || '')
+    && (previous.source?.listId || '') === (next.source?.listId || '');
+  const known = new Map();
+  if (sameSource) for (const cue of previous.cues) {
+    const key = sourceId(cue);
+    if (key && typeof cue.id === 'string' && cue.id && !known.has(key)) known.set(key, cue.id);
+  }
+  // Reserve every earlier id, so a new cue can never inherit a link meant for a cue that was dropped.
+  const used = new Set((Array.isArray(previous?.cues) ? previous.cues : []).map(cue => cue?.id).filter(id => typeof id === 'string' && id));
+  let kept = 0, counter = 0;
+  const fresh = () => { let id; do id = `cue-${++counter}`; while (used.has(id)); used.add(id); return id; };
+  const claimed = new Set();
+  const cues = next.cues.map(cue => {
+    const prior = known.get(sourceId(cue));
+    if (prior && !claimed.has(prior)) { claimed.add(prior); kept++; return { ...cue, id: prior }; }
+    return { ...cue, id: fresh() };
+  });
+  return { run: { ...next, cues }, kept };
+}
 export function logEvent(run, action, at = new Date().toISOString()) {
   const copy = structuredClone(run);
   const target = copy.cues[copy.current];
