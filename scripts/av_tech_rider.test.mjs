@@ -19,12 +19,17 @@ test('print one page from an actual StagePlotter export, native Audio and legacy
   const rawPlot = await readFile(await (await download).path());
   const plot = JSON.parse(rawPlot);
   assert.ok(plot.items.some(item => item.rotation !== 0));
+  assert.equal(plot.schema, 'system-by-dave.stageplotter.v1');
   await page.goto(site.base + '/av/?app=show-ops&start=gig');
   const rider = page.getByRole('region', { name: 'One-page tech rider' });
   const button = rider.getByRole('button', { name: 'Preview printable rider' });
   const inputs = rider.getByLabel('Audio inputs JSON');
   const needs = rider.getByLabel('Production needs');
   assert.ok(await button.isDisabled());
+  // An export written before the rename still loads.
+  await rider.getByLabel('StagePlotter JSON').setInputFiles({ name: 'old-stage.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ ...plot, schema: 'system-by-dave.plotforge.v1' })) });
+  await rider.locator('summary').filter({ hasText: 'plot items' }).waitFor();
+  assert.equal(await rider.getByText('Choose a StagePlotter JSON export').count(), 0);
   await rider.getByLabel('StagePlotter JSON').setInputFiles({ name: 'stage.json', mimeType: 'application/json', buffer: rawPlot });
   const localSources = await page.evaluate(() => [localStorage.getItem('sbd.avAudio.v1'),localStorage.getItem('input-list.v1')]);
   function audioFile(data) {

@@ -1067,8 +1067,8 @@
   "use strict";
 
   var STORE = "stage-plot.v1";
-  /* Kept as the legacy public schema so existing exports and integrations stay compatible. */
-  var EXPORT_SCHEMA = "system-by-dave.plotforge.v1";
+  /* Exports written before 2026-12-20 carry system-by-dave.plotforge.v1. Import reads both. */
+  var EXPORT_SCHEMA = "system-by-dave.stageplotter.v1";
   var GRID = 2;
   var MAX_ITEMS = 80;
 

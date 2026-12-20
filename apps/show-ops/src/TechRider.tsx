@@ -6,9 +6,12 @@ type Input = { channel: string; source: string; patch: string };
 type PlotItem = { label: string; x: number; y: number; w: number; h: number; rotation: number };
 type RiderPlot = { name: string; items: PlotItem[] };
 
+// StagePlotter exports written before 2026-12-20 carry the older schema name.
+const PLOT_SCHEMAS = ["system-by-dave.stageplotter.v1", "system-by-dave.plotforge.v1"];
+
 function readPlot(raw: string): RiderPlot {
   const data = JSON.parse(raw);
-  if (data?.schema !== "system-by-dave.plotforge.v1" || !Array.isArray(data.items) || !data.items.length || data.items.length > 80) throw Error("Choose a StagePlotter JSON export with 1 to 80 items.");
+  if (!PLOT_SCHEMAS.includes(data?.schema) || !Array.isArray(data.items) || !data.items.length || data.items.length > 80) throw Error("Choose a StagePlotter JSON export with 1 to 80 items.");
   const items: PlotItem[] = data.items.map((item: PlotItem) => {
     if (!item || typeof item.label !== "string" || !item.label.trim() || item.label.length > 60 ||
         ![item.x, item.y, item.w, item.h, item.rotation].every(Number.isFinite) ||

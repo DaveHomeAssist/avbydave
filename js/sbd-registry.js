@@ -538,7 +538,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261220-audio-drafts',
+    version:'v20261220-stageplotter-schema',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

@@ -211,7 +211,7 @@ function assertRailRegistryContracts(registry) {
     if (!registry.baseAssets.includes(asset)) fail(`Rail asset is missing from baseAssets: ${asset}.`);
     if (!registry.offlineAssets().includes(asset)) fail(`Rail asset is missing from offlineAssets: ${asset}.`);
   });
-  if (registry.version !== 'v20261220-audio-drafts') fail(`AV cache generation is not current: ${registry.version}.`);
+  if (registry.version !== 'v20261220-stageplotter-schema') fail(`AV cache generation is not current: ${registry.version}.`);
   if (registry.offlineAssets().some((asset) => /^https?:/i.test(asset))) fail('Offline assets include an external host.');
 
   const storageKeyCount = registry.tools.flatMap((tool) => tool.storageKeys || []).length;
@@ -401,7 +401,8 @@ function assertPageContracts(registry) {
   if (!/src="js\/vendor\/gsap\.min\.js"/.test(stagePlotterPage) || !/gsap\.matchMedia\(\)/.test(stagePlotterPage) || !/prefers-reduced-motion: reduce/.test(stagePlotterPage)) {
     fail('StagePlotter motion is missing local GSAP or its reduced-motion bypass.');
   }
-  if (!/var STORE = "stage-plot\.v1"/.test(stagePlotterPage) || !/var EXPORT_SCHEMA = "system-by-dave\.plotforge\.v1"/.test(stagePlotterPage)) {
+  if (!/var STORE = "stage-plot\.v1"/.test(stagePlotterPage) || !/var EXPORT_SCHEMA = "system-by-dave\.stageplotter\.v1"/.test(stagePlotterPage) ||
+      !/"system-by-dave\.stageplotter\.v1", "system-by-dave\.plotforge\.v1"/.test(read('apps/show-ops/src/TechRider.tsx'))) {
     fail('StagePlotter does not preserve its existing storage and export contracts.');
   }
   const plotForgeBoundary = read('plotforge.html');
