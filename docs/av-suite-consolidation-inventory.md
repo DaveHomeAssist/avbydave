@@ -1,6 +1,6 @@
 # AV Suite consolidation source inventory
 
-Generated from `js/sbd-registry.js` version `v20261220-phase-tools`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
+Generated from `js/sbd-registry.js` version `v20261220-sheet-removal`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
 
 The feature text and declared keys come from the registry. Export, print, and keyboard columns identify only source-code signals in the route file. “Not found” does not prove absence; “Source signal” does not prove working behavior. Offline means the route is named by the registry manifest, not that every dependency is cached. Each behavior still needs browser and field-parity verification before a legacy route can be retired.
 
@@ -20,20 +20,11 @@ The feature text and declared keys come from the registry. Export, print, and ke
 | **Cue Sheet** — Browser based rundown control with preview, lightweight layered playback, monitor output, capture inputs, print, JSON, and CSV. | `/cue-sheet.html` | https://avbydave.com | cueSheet.v1 | Source signal | Source signal | Source signal | Named |
 | **Playback Check** — retired 2026-10-13; redirect stub into the video panels | `/playback-check.html` → `/av/?app=video` | https://avbydave.com | playback-check.v1 (import once from the console) | — | — | — | not cached |
 | **PixelForge** — Raster, vector, text, and image-editing workspace for show graphics, signage fixes, simple overlays, and PNG export. | `/pixelforge/` | https://avbydave.com | PixelForge.prefs.v1, pf:palettes:v1 | Source signal | Not found | Not found | Named |
-| **Record Log** — retired 2026-10-13; redirect stub into the video panels | `/record-log.html` → `/av/?app=video` | https://avbydave.com | record-log.v1 (import once from the console) | — | — | — | not cached |
-| **Stream Plan** — retired 2026-10-13; redirect stub into the video panels | `/stream-plan.html` → `/av/?app=video` | https://avbydave.com | sbd.streamPlan.v1 (import once from the console) | — | — | — | not cached |
 | **Show Advance** — retired 2026-10-13; redirect stub into the front-office panels | `/show-advance.html` → `/av/?app=front-office` | https://avbydave.com | show-advance.v1 (import once from the console) | — | — | — | not cached |
-| **Site Survey** — retired 2026-10-13; redirect stub into the front-office panels | `/site-survey.html` → `/av/?app=front-office` | https://avbydave.com | site-survey.v1 (import once from the console) | — | — | — | not cached |
 | **Crew Call** — retired 2026-10-13; redirect stub into the show-ops panels | `/crew-call.html` → `/av/?app=show-ops` | https://avbydave.com | crew-call.v1 (import once from the console) | — | — | — | not cached |
-| **Crew Time Log** — retired 2026-10-13; redirect stub into the show-ops panels | `/crew-time-log.html` → `/av/?app=show-ops` | https://avbydave.com | crew-time-log.v1 (import once from the console) | — | — | — | not cached |
 | **Room Check** — retired 2026-10-13; redirect stub into the show-ops panels | `/room-check.html` → `/av/?app=show-ops` | https://avbydave.com | room-check.v1 (import once from the console) | — | — | — | not cached |
-| **Breakout Room Matrix** — retired 2026-10-13; redirect stub into the show-ops panels | `/breakout-room-matrix.html` → `/av/?app=show-ops` | https://avbydave.com | breakout-room-matrix.v1 (import once from the console) | — | — | — | not cached |
 | **Show Board** — retired 2026-10-13; redirect stub into the show-ops panels | `/show-board.html` → `/av/?app=show-ops` | https://avbydave.com | None declared (import once from the console) | — | — | — | not cached |
 | **Show Task Board** — retired 2026-10-13; redirect stub into the show-ops panels | `/show-task-board.html` → `/av/?app=show-ops` | https://avbydave.com | show-task-board.v1 (import once from the console) | — | — | — | not cached |
-| **Show Handoff** — retired 2026-10-13; redirect stub into the show-ops panels | `/show-handoff.html` → `/av/?app=show-ops` | https://avbydave.com | show-handoff.v1 (import once from the console) | — | — | — | not cached |
-| **Show Report** — retired 2026-10-13; redirect stub into the show-ops panels | `/show-report.html` → `/av/?app=show-ops` | https://avbydave.com | show-report.v1 (import once from the console) | — | — | — | not cached |
-| **Change Order** — retired 2026-10-13; redirect stub into the front-office panels | `/change-order.html` → `/av/?app=front-office` | https://avbydave.com | change-order.v1 (import once from the console) | — | — | — | not cached |
-| **Client Sign Off** — retired 2026-10-13; redirect stub into the front-office panels | `/client-signoff.html` → `/av/?app=front-office` | https://avbydave.com | client-signoff.v1 (import once from the console) | — | — | — | not cached |
 | **Input List** — retired 2026-10-13; redirect stub into the audio panels | `/input-list.html` → `/av/?app=audio` | https://avbydave.com | input-list.v1 (import once from the console) | — | — | — | not cached |
 | **Audio Patch** — retired 2026-10-13; redirect stub into the audio panels | `/audio-patch.html` → `/av/?app=audio` | https://avbydave.com | audio-patch.v1 (import once from the console) | — | — | — | not cached |
 | **Line Check** — retired 2026-10-13; redirect stub into the audio panels | `/line-check.html` → `/av/?app=audio` | https://avbydave.com | line-check.v1 (import once from the console) | — | — | — | not cached |
@@ -47,8 +38,6 @@ The feature text and declared keys come from the registry. Export, print, and ke
 | **Throwline** — Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff. | `/ProjectorThrow/` | https://avbydave.com | throwline:lenses:v2, throwline:jobs:v2, throwline:shift-profiles:v1, throwline:inventory:v1, throwline:show:v1, throwline:stage-scene:v1, throwline:stage-scene:v2, throwline:stage-onboarding:v1, throwline:stage-units:v1, av.units.v1, throwline:theme:v1 | Source signal | Source signal | Source signal | Named |
 | **Lighting Patch** — retired 2026-10-13; redirect stub into the lighting panels | `/lighting-patch.html` → `/av/?app=lighting` | https://avbydave.com | lighting-patch.v1 (import once from the console) | — | — | — | not cached |
 | **Cable Plan** — retired 2026-10-13; redirect stub into the infrastructure panels | `/cable-plan.html` → `/av/?app=infrastructure` | https://avbydave.com | cable-plan.v1 (import once from the console) | — | — | — | not cached |
-| **RF Coordination** — retired 2026-10-13; redirect stub into the audio panels | `/rf-coordination.html` → `/av/?app=audio` | https://avbydave.com | rf-coordination.v1 (import once from the console) | — | — | — | not cached |
-| **Comms Check** — retired 2026-10-13; redirect stub into the audio panels | `/comms-check.html` → `/av/?app=audio` | https://avbydave.com | comms-check.v1 (import once from the console) | — | — | — | not cached |
 | **Camera Shot List** — retired 2026-10-13; redirect stub into the video panels | `/camera-shot-list.html` → `/av/?app=video` | https://avbydave.com | camera-shot-list.v1 (import once from the console) | — | — | — | not cached |
 | **StagePlotter** — Offline-capable room layout sketcher with illustrated stages, screens, cameras, speakers, mics, furniture, power, people, and cable paths. | `/stage-plot.html` | https://avbydave.com | stage-plot.v1 | Source signal | Source signal | Source signal | Named |
 | **Gear Prep** — retired 2026-10-13; redirect stub into the shop panels | `/gear-prep.html` → `/av/?app=shop` | https://avbydave.com | gear-prep.v1 (import once from the console) | — | — | — | not cached |
@@ -60,7 +49,7 @@ The feature text and declared keys come from the registry. Export, print, and ke
 | **LED Wall Calculator** — Cabinet-aware wall geometry, native raster, content fit, processor port, viewing, and power planning. | `/led-wall-calculator.html` | https://avbydave.com | avCalculator.ledProfiles.v1; working state in avCalculator.v1 (declared under av-calculator) | Source signal | Not found | Not found | Named |
 | **OnTrack** — DJ set intelligence — rekordbox library import, planned vs played sets, tags, and per-track debrief notes. | `/ontrack.html` | https://avbydave.com | ontrack_v1 | Source signal | Source signal | Source signal | Named |
 
-**Count:** 53 registry tools (19 live, 34 retired redirect stubs); 85 declared local-storage keys.
+**Count:** 42 registry tools (19 live, 23 retired redirect stubs); 74 declared local-storage keys.
 
 ## Unresolved mapping and proof
 

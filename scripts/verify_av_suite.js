@@ -211,22 +211,22 @@ function assertRailRegistryContracts(registry) {
     if (!registry.baseAssets.includes(asset)) fail(`Rail asset is missing from baseAssets: ${asset}.`);
     if (!registry.offlineAssets().includes(asset)) fail(`Rail asset is missing from offlineAssets: ${asset}.`);
   });
-  if (registry.version !== 'v20261220-phase-tools') fail(`AV cache generation is not current: ${registry.version}.`);
+  if (registry.version !== 'v20261220-sheet-removal') fail(`AV cache generation is not current: ${registry.version}.`);
   if (registry.offlineAssets().some((asset) => /^https?:/i.test(asset))) fail('Offline assets include an external host.');
 
   const storageKeyCount = registry.tools.flatMap((tool) => tool.storageKeys || []).length;
   if (!registry.offlineAssets().includes('./front-office/theme-init.js')) fail('Front Office theme initialization is missing from offline assets.');
-  // 34 sheet routes are retired redirect stubs (docs/av-suite-shell.md): they keep their
+  // 23 sheet routes are retired redirect stubs (docs/av-suite-shell.md): they keep their
   // storage keys for data transfer but leave the offline suite; Toolbox assets are gone.
   const retiredTools = registry.tools.filter((tool) => tool.retired);
-  if (retiredTools.length !== 34 || registry.tools.length - retiredTools.length !== 19) fail(`Retired sheet count changed: ${retiredTools.length} retired of ${registry.tools.length}.`);
+  if (retiredTools.length !== 23 || registry.tools.length - retiredTools.length !== 19) fail(`Retired sheet count changed: ${retiredTools.length} retired of ${registry.tools.length}.`);
   retiredTools.forEach((tool) => {
     if (!['video', 'audio', 'show-control', 'show-ops', 'front-office', 'shop', 'infrastructure', 'lighting'].includes(tool.retired)) fail(`Retired tool ${tool.id} names an unknown pack ${tool.retired}.`);
     if (registry.offlineAssets().includes(`./${tool.href}`)) fail(`Retired route ${tool.href} must not be an offline asset.`);
     const stub = read(tool.href);
     if (!/<meta name="robots" content="noindex,follow">/.test(stub) || !stub.includes(`location.replace('/av/?app=${tool.retired}')`) || !/rel="canonical" href="https:\/\/avbydave\.com\/"/.test(stub)) fail(`Retired route ${tool.href} is not a noindex redirect stub into /av/?app=${tool.retired}.`);
   });
-  if (registry.tools.length !== 53 || registry.baseAssets.length !== 272 || registry.offlineAssets().length !== 291 || storageKeyCount !== 85) {
+  if (registry.tools.length !== 42 || registry.baseAssets.length !== 272 || registry.offlineAssets().length !== 291 || storageKeyCount !== 74) {
     fail(`AV application integration changed an inventory count unexpectedly (tools=${registry.tools.length}, baseAssets=${registry.baseAssets.length}, offlineAssets=${registry.offlineAssets().length}, storageKeys=${storageKeyCount}).`);
   }
   (registry.externals || []).forEach((external) => {

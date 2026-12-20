@@ -4,7 +4,7 @@ AV by Dave workspace at `/front-office/`, built from `apps/front-office/` with t
 
 ## Workflow
 
-Add client and venue records, attach jobs, update each stage and next action, record decisions, save, export, and preview imports before replacing the open document. Forms stay unavailable until the application boots; validation failures retain entered values and the current document. The Show Advance, Change Order, Client Sign Off, and Show Handoff links open their existing independent tools.
+Add client and venue records, attach jobs, update each stage and next action, record decisions, save, export, and preview imports before replacing the open document. Forms stay unavailable until the application boots; validation failures retain entered values and the current document. The Show Advance link opens its existing independent tool.
 
 The Advance import panel offers a separate, one-way Show Advance copy. Review the current same-origin `show-advance.v1` document or choose a v1 JSON export, inspect its request count/statuses, choose existing or new client and venue identities, then confirm one new `Advance` job. This does not edit Show Advance or auto-save Front Office. Its exact source JSON stays in the Front Office backup and can be exported from the job; treat backups as containing private show details. Repeated sources are rejected. A changed source creates a separate job, not an update or sync. Other specialist tools do not pass data.
 

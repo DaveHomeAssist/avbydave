@@ -29,7 +29,7 @@ try {
   await page.frameLocator('.console-panel iframe').locator('html[data-sbd-embed="panel"]').waitFor();
   console.log('PASS console entry: empty Workspace, nine original Rail identities, Throwline panel');
   const retired = registry.tools.filter(tool => tool.retired);
-  assert.equal(retired.length, 34);
+  assert.equal(retired.length, 23);
   // Abort shell asset loads here: redirect evidence comes from actual browser
   // navigation, while pack rendering is covered by the shell/family probes.
   await page.route('**/av/assets/**', route => route.abort());

@@ -2,7 +2,7 @@ import { KEY, ADVANCE_KEY, STAGES, emptyDocument, parseDocument, parseShowAdvanc
 const $ = id => document.getElementById(id);
 let doc = emptyDocument(), saved = '', blocked = false, original = null, pending = null, interactive = false;
 let advancePending = null, advanceReturnFocus = null;
-const source = { advance: '../show-advance.html', change: '../change-order.html', signoff: '../client-signoff.html', handoff: '../show-handoff.html' };
+const source = { advance: '../show-advance.html' };
 const tabs = ['clients', 'venues', 'jobs'];
 let activeTab = 'clients';
 function activateTab(name, focus = false) {
@@ -108,7 +108,7 @@ function render() {
     if (job.nextAction) card.append(node('p', `Next: ${job.nextAction}`, 'next-action'));
     if (job.updates.length) { const log = node('details'); const summary = node('summary', `${job.updates.length} update${job.updates.length === 1 ? '' : 's'}`); log.append(summary); const list = node('ol'); job.updates.forEach(update => { const item = node('li'); item.append(node('time', update.date), node('p', update.body)); list.append(item); }); log.append(list); card.append(log); }
     if (job.sourceAdvance) { const advance = parseShowAdvance(job.sourceAdvance.raw); card.append(node('p', `Show Advance copy · ${advance.items.length} original requests retained in backup.`, 'source-note')); const sourceButton = node('button', 'Export original Show Advance'); sourceButton.type = 'button'; sourceButton.dataset.exportAdvance = job.id; card.append(sourceButton); }
-    const links = node('div', null, 'tool-links'); for (const [key, label] of [['advance', 'Show Advance'], ['change', 'Change Order'], ['signoff', 'Client Sign Off'], ['handoff', 'Show Handoff']]) { const a = node('a', label); a.href = source[key]; links.append(a); } card.append(links); jobs.append(card); });
+    const links = node('div', null, 'tool-links'); for (const [key, label] of [['advance', 'Show Advance']]) { const a = node('a', label); a.href = source[key]; links.append(a); } card.append(links); jobs.append(card); });
   if (!visible.length) jobs.append(node('p', selected === 'all' ? 'No jobs yet. Start with a client and venue.' : `No ${selected.toLowerCase()} jobs.`, 'empty'));
 }
 function activateForms() { document.querySelectorAll('#workspace form').forEach(form => { form.hidden = false; }); }
