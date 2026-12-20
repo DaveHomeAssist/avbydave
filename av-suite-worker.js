@@ -37,6 +37,7 @@ importScripts('./js/sbd-registry.js');
 // December 20: cache js/av-formulas.mjs and js/av-formulas-core.js, the shared formula core, and the pages that load it.
 // December 20: cache the console bundle with the shared flow router drawing Audio signal flow wires.
 // December 20: cache the console bundle with Show Control cue ids kept across a rebuild from the same source.
+// December 20: cache the console bundle with the shared flow canvas under Video and Audio signal flow.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

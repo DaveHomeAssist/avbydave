@@ -85,6 +85,23 @@ try {
   await node.focus(); await page.keyboard.press('Enter');
   assert.equal(await page.getByLabel('Trace device',{exact:true}).inputValue(),'top-l');
   assert.equal(await node.evaluate(e=>getComputedStyle(e).outlineStyle)!=='none',true);
+  // Shared canvas (B3 stage 2): zoom buttons, keyboard connect and port drag reach the one connection editor.
+  const scale=()=>page.locator('.audio-flow-canvas .react-flow__viewport').evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).a);
+  const fitted=await scale();
+  await button('Zoom in').click(); await page.waitForFunction(before=>new DOMMatrix(getComputedStyle(document.querySelector('.audio-flow-canvas .react-flow__viewport')).transform).a>before+0.01,fitted);
+  await button('Zoom out').click(); await button('Zoom out').click(); await page.waitForFunction(before=>new DOMMatrix(getComputedStyle(document.querySelector('.audio-flow-canvas .react-flow__viewport')).transform).a<before-0.01,fitted);
+  await button('Connect from this device').click();
+  assert.equal(await page.getByLabel('From device',{exact:true}).inputValue(),'top-l','keyboard connect starts from the traced device');
+  assert.equal(await page.getByLabel('To device',{exact:true}).inputValue(),'');
+  await button('Cancel edit').click();
+  const port=async(id,side)=>{ const box=await page.locator(`.audio-flow-canvas .react-flow__node[data-id="${id}"] .react-flow__handle.${side}`).boundingBox(); return {x:box.x+box.width/2,y:box.y+box.height/2}; };
+  await page.locator('.audio-flow-canvas').scrollIntoViewIfNeeded();
+  const from=await port('amp','source'), to=await port('subs','target');
+  await page.mouse.move(from.x,from.y); await page.mouse.down(); await page.mouse.move((from.x+to.x)/2,(from.y+to.y)/2,{steps:6}); await page.mouse.move(to.x,to.y,{steps:6}); await page.mouse.up();
+  assert.equal(await page.getByLabel('From device',{exact:true}).inputValue(),'amp','port drag starts the connection at its device');
+  assert.equal(await page.getByLabel('To device',{exact:true}).inputValue(),'subs','port drag ends the connection at its device');
+  await button('Cancel edit').click();
+  assert.deepEqual(await read(),saved,'starting and cancelling a connection saves nothing');
   await page.getByLabel('Trace device',{exact:true}).selectOption('');
   await mkdir(join(ROOT,'artifacts/audio-flow'),{recursive:true});
   for(const theme of ['light','dark','white','black']) {

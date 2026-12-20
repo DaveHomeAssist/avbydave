@@ -1,12 +1,10 @@
 import { TopicMenu } from "../../shared/av-console/TopicMenu";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BaseEdge, Edge, EdgeProps, Background, BackgroundVariant, Controls, ControlButton, Handle, MarkerType, MiniMap, Node, NodeProps, Position, ReactFlow, ReactFlowInstance, useNodesState, useUpdateNodeInternals } from "@xyflow/react";
-import "@xyflow/react/dist/style.css";
+import { Handle, MarkerType, Node, NodeProps, Position, ReactFlowInstance, useNodesState, useUpdateNodeInternals } from "@xyflow/react";
+import { FlowSurface, type CableEdgeType } from "../../shared/av-console/flow/FlowSurface";
 import { DeviceKind, VideoDocument } from "./model";
 import { addDevices, buildGraph, connectDevices, Device, DEVICE_BATCH_LIMIT, deviceHeight, deviceId, deviceNames, diagramSvg, numberedDeviceNames, renameDevice, routeDiagram, Wire } from "./graph";
 import { DEVICE_TYPES, GearChoice, groupChoices, loadGearLibrary, suggestName } from "./gear";
-
-import type { RoutedPath } from "../../shared/av-console/flow/routing";
 
 type DeviceData = { device: Device; incoming: Wire[]; outgoing: Wire[]; active: boolean; dim: boolean };
 type DeviceNodeType = Node<DeviceData, "device">;
@@ -26,28 +24,15 @@ function DeviceNode({ id, data }: NodeProps<DeviceNodeType>) {
     <div className="device-new-ports">{device.kind !== "source" ? <span><Handle type="target" id="new-in" position={Position.Left} style={{ top: "auto", bottom: 11 }} />+ in</span> : <span />}{device.kind !== "destination" && <span>out +<Handle type="source" id="new-out" position={Position.Right} style={{ top: "auto", bottom: 11 }} /></span>}</div>
   </div>;
 }
-type CableEdgeType = Edge<{ routed: RoutedPath; text: string; detail: string }, "cable">;
-function CableEdge({ id, data, markerEnd, style }: EdgeProps<CableEdgeType>) {
-  if (!data) return null;
-  const { routed, text, detail } = data;
-  const label = routed.label;
-  return <g><title>{detail}{routed.blocked ? " · Devices overlap: arrange to show this cable" : ""}</title>
-    <BaseEdge id={id} path={routed.path} markerEnd={routed.blocked ? undefined : markerEnd} style={style} interactionWidth={28} />
-    {label && label.width > text.length * 7 + 20 && <g className="cable-label" transform={`translate(${label.x}, ${label.y})`}><rect x={-text.length * 3.5 - 6} y={-19} width={text.length * 7 + 12} height={16} rx={3} /><text textAnchor="middle" y={-7}>{text}</text></g>}
-    {routed.blocked && <text x={routed.points[0].x + 24} y={routed.points[0].y - 9} className="cable-blocked">Arrange overlapping devices</text>}
-  </g>;
-}
-const edgeTypes = { cable: CableEdge };
 const nodeTypes = { device: DeviceNode };
 type Props = { doc: VideoDocument; selected: string; onChange: (doc: VideoDocument) => void; onSelect: (id: string) => void; onChecks: () => void; onEdit: () => void; onAddRoute: () => void; onSample: () => void; onImport: () => void; notify: (message: string, error?: boolean) => void };
 export function FlowCanvas({ doc, selected, onChange, onSelect, onChecks, onEdit, onAddRoute, onSample, onImport, notify }: Props) {
   const graph = useMemo(() => buildGraph(doc), [doc]);
   const [trace, setTrace] = useState(true);
-  const [overview, setOverview] = useState(false);
   const [picked, setPicked] = useState("");
   const [connectTarget, setConnectTarget] = useState("");
   const [nodes, setNodes, onNodesChange] = useNodesState<DeviceNodeType>([]);
-  const flow = useRef<ReactFlowInstance<DeviceNodeType> | null>(null);
+  const flow = useRef<ReactFlowInstance<DeviceNodeType, CableEdgeType> | null>(null);
   const previousCount = useRef(0);
   const arrangePending = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -194,24 +179,15 @@ export function FlowCanvas({ doc, selected, onChange, onSelect, onChecks, onEdit
     {routeControls}
     {routeContext}</>}
     {selectedRoute?.status === "issue" && doc.modules.checks && <button type="button" className="flow-issue" onClick={onChecks}>Reported route issue · {active.size} devices on path · failed step unconfirmed. Open Checks →</button>}
-    <div className="flow-canvas">
-      <ReactFlow<DeviceNodeType> proOptions={{ hideAttribution: true }} nodes={nodes} edges={edges} edgeTypes={edgeTypes} nodeTypes={nodeTypes} onInit={instance => { flow.current = instance; }} fitView={window.innerWidth > 680} fitViewOptions={{ padding: .15, maxZoom: 1 }} minZoom={.15} maxZoom={2} deleteKeyCode={null} nodesConnectable edgesReconnectable={false} onNodesChange={changes => {
+    <FlowSurface<DeviceNodeType> className="flow-canvas" overviewColor={n => n.data.device.kind === "processor" ? "#396b83" : "#a99584"} nodes={nodes} edges={edges} nodeTypes={nodeTypes} onInit={instance => { flow.current = instance; }} fitView={window.innerWidth > 680} nodesConnectable onNodesChange={changes => {
         onNodesChange(changes);
         const moved = changes.filter(c => c.type === "position" && !c.dragging && c.position);
         if (moved.length) { const positions = Object.fromEntries(nodes.map(n => [n.id, n.position])); moved.forEach(c => { if (c.type === "position" && c.position) positions[c.id] = c.position; }); onChange({ ...doc, graphPositions: positions }); }
-      }} onNodeClick={(_, n) => { setPicked(n.id); setConnectTarget(""); }} onNodeDoubleClick={(_, n) => openDevice(n.data.device)} onPaneClick={() => setPicked("")} onEdgeClick={(_, e) => { const wire = graph.wires.find(w => w.id === e.id); if (wire) { onSelect(wire.routes[0]); setTrace(true); setPicked(""); } }} onConnect={c => connect(c.source, c.target, c.sourceHandle, c.targetHandle)} isValidConnection={c => c.source !== c.target} aria-label="Signal flow diagram">
-        <Background variant={BackgroundVariant.Dots} gap={24} size={1} color="var(--av-line-strong)" />
-        <Controls showZoom={false} showInteractive={false} fitViewOptions={{ padding: .15, maxZoom: 1 }}>
-          <ControlButton title="Zoom in" aria-label="Zoom in" onClick={() => void flow.current?.zoomIn({ duration: 120 })}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5M10.5 7.5v6m-3-3h6" /></svg></ControlButton>
-          <ControlButton title="Zoom out" aria-label="Zoom out" onClick={() => void flow.current?.zoomOut({ duration: 120 })}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5m-8-10h-6" /></svg></ControlButton>
-          <ControlButton title="Toggle overview" aria-label="Toggle overview" aria-pressed={overview} onClick={() => setOverview(!overview)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="3" width="20" height="18" rx="2" /><path d="m8 3 1 18m7-18-1 18" /></svg></ControlButton>
-        </Controls>
-        {overview && <MiniMap<DeviceNodeType> pannable zoomable nodeColor={n => n.data.device.kind === "processor" ? "#396b83" : "#a99584"} maskColor="var(--av-overlay)" />}
-      </ReactFlow>
+      }} onNodeClick={(_, n) => { setPicked(n.id); setConnectTarget(""); }} onNodeDoubleClick={(_, n) => openDevice(n.data.device)} onPaneClick={() => setPicked("")} onEdgeClick={(_, e) => { const wire = graph.wires.find(w => w.id === e.id); if (wire) { onSelect(wire.routes[0]); setTrace(true); setPicked(""); } }} onConnect={c => connect(c.source, c.target, c.sourceHandle, c.targetHandle)} aria-label="Signal flow diagram">
       {!graph.devices.length && <div className="flow-empty"><span aria-hidden="true" className="flow-empty-symbol">↗ → ▣</span><h3>Design the signal path</h3><p>Add sources, processors and destinations. Connect their ports, then trace the path from camera to screen.</p><button type="button" className="primary" onClick={() => openDevice()}>Add your first device</button><button type="button" onClick={onSample}>Try a sample plan</button><button type="button" onClick={onImport}>Import existing sheets</button></div>}
       {device && <div className="device-selection"><div><small>Selected device</small><strong>{device.label}</strong><span>{device.routes.length} connected routes</span></div><button type="button" onClick={() => openDevice(device)}>Rename device</button>{!device.id.startsWith("empty:") && <button type="button" onClick={() => openDevice(device, true)}>Duplicate device</button>}{device.kind !== "destination" && <form onSubmit={e => { e.preventDefault(); if (connectTarget) connect(device.id, connectTarget); }}><label>Connect to<select aria-label="Connect to device" value={connectTarget} onChange={e => setConnectTarget(e.target.value)}><option value="">Choose destination</option>{graph.devices.filter(d => d.id !== device.id && d.kind !== "source").map(d => <option key={d.id} value={d.id}>{d.label}</option>)}</select></label><button type="submit" disabled={!connectTarget}>Connect</button></form>}{device.routes.length === 0 && <button type="button" className="danger" onClick={() => { const positions = { ...doc.graphPositions }; delete positions[device.id]; onChange({ ...doc, graphDevices: doc.graphDevices.filter(d => d.label !== device.label), graphPositions: positions }); setPicked(""); notify("Unused device removed."); }}>Remove unused device</button>}<button type="button" className="device-close" aria-label="Close device details" onClick={() => setPicked("")}>×</button></div>}
       {graph.devices.length > 0 && <div className="diagram-hint">Drag to arrange · connect ports · HDMI dashed / SDI solid · ? unspecified output</div>}
-    </div>
+    </FlowSurface>
     <dialog ref={dialog} aria-labelledby="device-dialog-title">
       <form noValidate onSubmit={e => { e.preventDefault(); commitDevice(); }}>
         <header className="flow-dialog-bar">

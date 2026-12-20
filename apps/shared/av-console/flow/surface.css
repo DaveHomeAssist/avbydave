@@ -1,0 +1,21 @@
+/* Shared canvas chrome for signal diagrams (FlowSurface). Pack styles own their device cards and wire colours. */
+.flow-surface { position: relative; min-height: 0; min-width: 0; overflow: hidden; background: var(--av-bg); }
+.flow-surface .react-flow { --xy-background-color: var(--av-bg); --xy-edge-stroke: var(--av-line-strong); --xy-edge-stroke-selected: var(--av-accent); --xy-edge-label-color: var(--av-text-2); --xy-edge-label-background-color: var(--av-surface); --xy-controls-button-background-color: var(--av-surface); --xy-controls-button-color: var(--av-text); --xy-controls-button-background-color-hover: var(--av-raised); --xy-controls-button-border-color: var(--av-line); --xy-minimap-background-color: var(--av-surface); --xy-attribution-background-color: var(--av-surface); }
+.flow-surface .react-flow__controls { display: flex; margin: 16px; border: 1px solid var(--av-line); border-radius: 6px; box-shadow: var(--av-shadow); overflow: hidden; }
+.flow-surface .react-flow__controls button { width: 44px; height: 44px; min-height: 44px; border-radius: 0; padding: 12px; }
+.flow-surface .react-flow__controls button svg { width: 16px; height: 16px; max-width: none; max-height: none; }
+.flow-surface .react-flow__minimap { margin: 16px 16px 32px; border: 1px solid var(--av-line); border-radius: 6px; overflow: hidden; }
+.flow-surface .react-flow__attribution { font-size: 9px; }
+.flow-surface .react-flow__attribution a { color: var(--av-muted); }
+.flow-surface .react-flow__handle::before { content: ''; position: absolute; inset: -14px; }
+.flow-surface .react-flow__handle:hover { background: var(--av-text); outline: 3px solid var(--av-focus); }
+@media(min-width:2000px) { .flow-surface .react-flow__minimap { width: 240px; height: 150px; } }
+.cable-label { pointer-events: none; }
+.cable-label rect { fill: var(--av-bg); }
+.cable-label text { fill: var(--av-text-2); font: 10px ui-monospace, monospace; }
+.cable-blocked { fill: var(--av-danger); font-size: 10px; }
+.flow-surface .react-flow__controls { flex-direction: row; }
+@media(max-width:680px) {
+  .flow-surface .react-flow__minimap { display: none; }
+  .flow-surface .react-flow__controls { margin: 8px 8px 18px; }
+}

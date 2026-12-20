@@ -13,13 +13,6 @@
 .flow-route-bar button[aria-pressed=true] { color: var(--av-primary-ink); background: var(--av-accent)!important; border-color: var(--av-accent); }
 .flow-route-format { margin-left: auto; font: 11px ui-monospace, monospace; color: var(--av-muted); }
 .flow-canvas { position: relative; flex: 1; min-height: 0; min-width: 0; background: var(--av-bg); }
-.flow-canvas .react-flow { --xy-background-color: var(--av-bg); --xy-edge-stroke: var(--av-line-strong); --xy-edge-stroke-selected: var(--av-accent); --xy-edge-label-color: var(--av-text-2); --xy-edge-label-background-color: var(--av-surface); --xy-controls-button-background-color: var(--av-surface); --xy-controls-button-color: var(--av-text); --xy-controls-button-background-color-hover: var(--av-raised); --xy-controls-button-border-color: var(--av-line); --xy-minimap-background-color: var(--av-surface); --xy-attribution-background-color: var(--av-surface); }
-.flow-canvas .react-flow__controls { display: flex; margin: 16px; border: 1px solid var(--av-line); border-radius: 6px; box-shadow: var(--av-shadow); overflow: hidden; }
-.flow-canvas .react-flow__controls button { width: 44px; height: 44px; min-height: 44px; border-radius: 0; padding: 12px; }
-.flow-canvas .react-flow__controls button svg { width: 16px; height: 16px; max-width: none; max-height: none; }
-.flow-canvas .react-flow__minimap { margin: 16px 16px 32px; border: 1px solid var(--av-line); border-radius: 6px; overflow: hidden; }
-.flow-canvas .react-flow__attribution { font-size: 9px; }
-.flow-canvas .react-flow__attribution a { color: var(--av-muted); }
 .diagram-device { position: relative; width: 240px; background: var(--av-surface); border: 1px solid var(--av-line-strong); border-radius: 8px; box-shadow: 0 5px 15px -10px var(--av-text-2); color: var(--av-text); --device-color: var(--av-info); border-top: 3px solid var(--device-color); }
 .diagram-device.kind-processor { --device-color: var(--av-accent); }
 .diagram-device.kind-converter { --device-color: var(--av-purple); }
@@ -38,8 +31,6 @@
 .device-port-labels>div:last-child>div { justify-content: flex-end; text-align: right; }
 .device-port-labels span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .flow-canvas .react-flow__handle { width: 9px; height: 9px; border: 2px solid var(--av-surface); background: var(--device-color); box-shadow: 0 0 0 1px var(--device-color); }
-.flow-canvas .react-flow__handle::before { content: ''; position: absolute; inset: -14px; }
-.flow-canvas .react-flow__handle:hover { background: var(--av-text); outline: 3px solid var(--av-focus); }
 .device-new-ports { position: absolute; bottom: 0; left: 0; right: 0; height: 26px; display: flex; justify-content: space-between; align-items: center; padding: 0 13px; border-top: 1px solid var(--av-line); font: 11px ui-monospace, monospace; color: var(--av-muted); }
 .diagram-wire .react-flow__edge-path { stroke: var(--av-text-2); }
 .diagram-wire .react-flow__edge-text { font: 11px ui-monospace, monospace; fill: var(--av-text-2); }
@@ -74,7 +65,6 @@
 .flow-workspace .device-batch-actions { position: sticky; z-index: 1; bottom: 0; padding: 8px 0; background: var(--av-surface); }
 
 
-@media(min-width:2000px) { .flow-canvas .react-flow__minimap { width: 240px; height: 150px; } }
 @container panel (max-width:979px) { .flow-heading { display: block; } .flow-heading span { display: block; margin-top: 5px; } .flow-route-format { display: none; } }
 @media(max-width:680px) {
   .flow-toolbar { padding: 10px; display: block; }
@@ -87,8 +77,6 @@
   .flow-route-bar label { font-size: 0; flex: 1; min-width: 0; gap: 0; }
   .flow-route-bar select { width: 100%; font-size: 11px; }
   .flow-route-bar button { padding: 8px; font-size: 10px; }
-  .flow-canvas .react-flow__minimap { display: none; }
-  .flow-canvas .react-flow__controls { margin: 8px 8px 18px; }
   .diagram-hint { font-size: 8px; left: 7px; top: 7px; max-width: calc(100% - 14px); }
   .flow-empty { inset: 8px 8px 70px; max-height: calc(100% - 78px); padding: 16px; gap: 9px; }
   .flow-empty h3 { font-size: 20px; }
@@ -103,10 +91,6 @@
 .diagram-wire.wire-issue .react-flow__edge-path { stroke: var(--av-danger); stroke-dasharray: none; }
 .diagram-wire.transport-hdmi .react-flow__edge-path { stroke-dasharray: 7 4; }
 .diagram-wire.wire-dimmed { opacity: .35; }
-.cable-label { pointer-events: none; }
-.cable-label rect { fill: var(--av-bg); }
-.cable-label text { fill: var(--av-text-2); font: 10px ui-monospace, monospace; }
-.cable-blocked { fill: var(--av-danger); font-size: 10px; }
 .flow-issue { flex-shrink: 0; text-align: left; padding: 8px 16px; border: 0; border-radius: 0; color: var(--av-danger); background: var(--av-danger-soft)!important; font-size: 12px; }
 .signal-note { font-size: 11px; font-weight: normal; margin-top: 12px; }
 .device-new-ports { opacity: 0; }
@@ -131,4 +115,3 @@
 
 .flow-canvas { overflow: hidden; }
 @container panel (max-width: 640px) { .flow-empty-symbol { display: none; } .flow-empty h3 { font-size: 19px; } }
-.flow-canvas .react-flow__controls { flex-direction: row; }
