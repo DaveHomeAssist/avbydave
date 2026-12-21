@@ -4,9 +4,7 @@
 //   node scripts/verify_published_site.mjs _sites/avbydave
 // - CNAME is avbydave.com and source.json names this repository.
 // - Every sitemap URL is a published file.
-// - Every HTML page links favicon.svg, favicon.ico and apple-touch-icon.png
-//   (the few files listed in FAVICON_EXCEPTIONS were published that way before
-//   the split and are tracked as follow-ups).
+// - Every HTML page links favicon.svg, favicon.ico and apple-touch-icon.png.
 // - The privacy policy and its noindex /privacy/ alias are published.
 // - The home page's "Get behind the console" entry links the console at /av/.
 // - The Field Kit stays at $12 on its Stripe Payment Link; $19 never appears.
@@ -22,10 +20,6 @@ const fail = (message) => problems.push(message);
 const has = (rel) => fs.existsSync(path.join(dir, rel));
 const text = (rel) => fs.readFileSync(path.join(dir, rel), 'utf8');
 
-const FAVICON_EXCEPTIONS = new Set([
-  // Hash-pinned Equipment Lab package file; changing it needs a new package release.
-  'equipment-lab/data/models/cartoni.maxima30.reference/checklist.html',
-]);
 const PRIVATE_EMAIL = ['daverobertson', '9353@gmail.com'].join('');
 
 function walk(rel = '') {
@@ -62,7 +56,7 @@ for (const loc of locs) {
 for (const rel of files.filter((f) => /\.html?$/i.test(f))) {
   const html = text(rel);
   const ok = /href="[^"]*favicon\.svg"/.test(html) && /href="[^"]*favicon\.ico"/.test(html) && /href="[^"]*apple-touch-icon\.png"/.test(html);
-  if (!ok && !FAVICON_EXCEPTIONS.has(rel)) fail('favicon links missing: ' + rel);
+  if (!ok) fail('favicon links missing: ' + rel);
 }
 for (const icon of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) if (!has(icon)) fail(icon + ' is not published.');
 

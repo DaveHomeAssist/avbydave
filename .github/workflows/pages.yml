@@ -406,6 +406,7 @@ jobs:
           CHROME_CHANNEL: chrome
         run: |
           AV_WORKSPACE_BROWSER=webkit npm run test:av-workspace
+          npm run test:equipment-lab-webkit
           npm run test:ontrack-browser
 
       - name: Verify theme readiness, themes and viewports

@@ -55,7 +55,8 @@ stampFavicons(stampDir);
 for (const rel of managedSamples) {
   if (!hasFaviconLinks(fs.readFileSync(path.join(stampDir, rel), 'utf8'))) fail(`stampFavicons left ${rel} without favicon links`);
 }
-if (!fs.readFileSync(lockedTarget).equals(lockedBytes)) fail('stampFavicons rewrote a hashed Equipment Lab checklist');
+if (!hasFaviconLinks(fs.readFileSync(lockedTarget, 'utf8'))) fail('stampFavicons left the hashed Equipment Lab checklist without favicon links');
+if (!fs.readFileSync(path.join(ROOT, lockedRel)).equals(lockedBytes)) fail('the hashed Equipment Lab checklist source changed during the favicon stamp check');
 for (const file of ['scripts/stage_public_site.mjs', 'scripts/stage_domain_sites.mjs']) {
   const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
   if (!source.includes('stampFavicons')) fail(`${file} does not stamp favicon links onto published HTML`);
