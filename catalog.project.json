@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.0",
+  "id": "avbydave",
+  "name": "AV by Dave",
+  "tagline": "Browser-based show console, AV tools and field references for live-show crews.",
+  "shortDescription": "AV by Dave (avbydave.com) is a set of browser tools for live event video, projection and show control. Its console at /av/ puts video, audio, show control, show ops, front office, shop, infrastructure, lighting and specialist tools in one workspace of resizable panels. The site also publishes free guides, including the Lighting Console Spec Guide and Learn explainers, and sells the Sync & Signal Field Kit as a $12 digital download.",
+  "targetAudience": "Live-show AV crews working video, audio, lighting, projection and show control.",
+  "status": "TBD",
+  "version": "TBD",
+  "techStack": [
+    "HTML, CSS and JavaScript",
+    "TypeScript and React (Vite builds for the console panels and Equipment Lab)",
+    "Three.js (Throwline Stage 3D and Equipment Lab models)",
+    "Service worker offline cache",
+    "Web app manifest (installable)",
+    "GitHub Pages hosting"
+  ],
+  "platforms": [
+    "Web browser (desktop and mobile)",
+    "Installable web app"
+  ],
+  "testedEnvironments": [
+    "Node 24 for the repo checks (npm run verify, npm run build)",
+    "Headless Chromium via Playwright in the Deploy Pages browser checks",
+    "WebKit smoke checks for Equipment Lab and bounded workspaces in CI"
+  ],
+  "pricing": {
+    "model": "Free tools, with one paid download",
+    "price": "$12",
+    "details": "The console, tools and guides are free. The Sync & Signal Field Kit is a $12 digital download (three PDFs and the browser tear-test page), sold through Stripe checkout with a 14-day full refund on request."
+  },
+  "license": "All rights reserved (Copyright (c) 2026 Dave Robertson). Not licensed for reuse, modification or redistribution.",
+  "links": {
+    "repo": "https://github.com/DaveHomeAssist/avbydave",
+    "docs": "https://avbydave.com/learn/",
+    "download": "https://avbydave.com/field-kit/",
+    "homepage": "https://avbydave.com",
+    "issues": "https://github.com/DaveHomeAssist/avbydave/issues"
+  },
+  "features": [
+    {
+      "benefit": "One console workspace",
+      "detail": "The console at /av/ opens video, audio, show control, show ops, front office, the shop, infrastructure, lighting and specialist tools as resizable panels; the home page describes it as 19 browser tools in one workspace."
+    },
+    {
+      "benefit": "Video, audio and lighting plans",
+      "detail": "Video covers signal flow, video patch, displays and projection; Audio covers inputs, patch, line checks and speaker zones; Lighting covers fixture, patch, focus and import panels."
+    },
+    {
+      "benefit": "Show running and crew logistics",
+      "detail": "Show Control provides calling, rundown, notes and log panels; Show Ops covers room readiness, crew calls, tasks and show handoff; Front Office, The Shop and Infrastructure handle client and advance work, gear worklists, power, network and cable plans."
+    },
+    {
+      "benefit": "Projection and LED planning",
+      "detail": "Throwline plans projector throw, fit and multi-projector layouts, with a Stage 3D spatial workspace; the LED Wall Calculator handles cabinet-aware wall geometry, native raster, processor ports, viewing and power."
+    },
+    {
+      "benefit": "Equipment Lab",
+      "detail": "A shared equipment library with interactive 3D model inspection, practice and source references (46 entries in the console library)."
+    },
+    {
+      "benefit": "Show graphics and rehearsal review",
+      "detail": "PixelForge is a raster, vector, text and image-editing workspace for show graphics with PNG export; Rehearsal Capture steps through a rehearsal cue by cue with photos, MIDI firings and review notes."
+    },
+    {
+      "benefit": "Timers, cues and scripts",
+      "detail": "Show Timer (countdown, count up, clock and stage view), Cue Sheet (rundown control with print, JSON and CSV) and Teleprompter (saved scripts, cues and remote mode)."
+    },
+    {
+      "benefit": "Works offline, keeps data local",
+      "detail": "A service worker caches the console and tools for offline use; console and tool data is saved in the browser's own storage and is not uploaded."
+    },
+    {
+      "benefit": "Free reference guides",
+      "detail": "The Lighting Console Spec Guide lists maker-published sizes, weights, universes and DMX ports for lighting consoles, with a control protocol matrix; Learn publishes sourced AV explainers; AV Search searches tools, guides and equipment."
+    },
+    {
+      "benefit": "Sync & Signal Field Kit ($12)",
+      "detail": "Four quick references for when a picture tears, drops or won't handshake: a tearing troubleshooting card, an EDID/HDCP decision tree, a genlock checklist and a browser tear-test page, printable and phone-sized."
+    }
+  ],
+  "media": [
+    {
+      "type": "screenshot",
+      "src": "https://avbydave.com/img/av-by-dave-console.webp",
+      "caption": "AV by Dave console with Equipment Lab open: the app rail, the equipment library and the 3D model inspector.",
+      "alt": "AV by Dave console showing Equipment Lab with an equipment list and a 3D model of a Cartoni Maxima 30 head"
+    },
+    {
+      "type": "screenshot",
+      "src": "https://avbydave.com/img/throwline.webp",
+      "caption": "Throwline Stage 3D: projector, beam and screen with dimension labels.",
+      "alt": "Throwline Stage 3D view of a projector throwing onto a screen, labelled with screen size, lens height and offset"
+    },
+    {
+      "type": "screenshot",
+      "src": "https://avbydave.com/img/rehearsal-review-example.webp",
+      "caption": "Rehearsal Capture review: before and after frames for a cue, with firing details and review notes.",
+      "alt": "Rehearsal Capture review screen with before and after cue frames and a note panel"
+    },
+    {
+      "type": "screenshot",
+      "src": "https://avbydave.com/img/pixelforge-640.webp",
+      "caption": "PixelForge home screen.",
+      "alt": "PixelForge home screen with its sidebar and quick-start panel"
+    }
+  ],
+  "systemRequirements": {
+    "minimum": {
+      "os": "TBD",
+      "cpu": "TBD",
+      "ram": "TBD",
+      "storage": "TBD",
+      "dependencies": "A web browser with JavaScript enabled (the console and Equipment Lab require JavaScript)"
+    },
+    "recommended": {
+      "os": "TBD",
+      "cpu": "TBD",
+      "ram": "TBD",
+      "storage": "TBD",
+      "dependencies": "TBD"
+    }
+  },
+  "quickStart": [
+    {
+      "title": "Open the site",
+      "detail": "Start at the AV by Dave home page and choose \"Get behind the console\".",
+      "code": "https://avbydave.com/",
+      "language": "text"
+    },
+    {
+      "title": "Open the console",
+      "detail": "Open a tool directly with the app parameter, for example Show Control.",
+      "code": "https://avbydave.com/av/?app=show-control",
+      "language": "text"
+    },
+    {
+      "title": "Build and check the source",
+      "detail": "From the README: install dependencies, run the site checks, then stage and verify the published site.",
+      "code": "git clone https://github.com/DaveHomeAssist/avbydave.git\ncd avbydave\nnpm ci\nnpm run verify\nnpm run build",
+      "language": "bash"
+    }
+  ],
+  "roadmap": {
+    "now": [
+      {
+        "title": "TBD",
+        "status": "TBD",
+        "note": "TBD"
+      }
+    ],
+    "next": [
+      {
+        "title": "TBD",
+        "status": "TBD",
+        "note": "TBD"
+      }
+    ],
+    "later": [
+      {
+        "title": "TBD",
+        "status": "TBD",
+        "note": "TBD"
+      }
+    ]
+  },
+  "knownIssues": [
+    {
+      "summary": "TBD",
+      "workaround": "TBD",
+      "severity": "TBD"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "TBD",
+      "date": "TBD",
+      "added": [
+        "TBD"
+      ],
+      "changed": [
+        "TBD"
+      ],
+      "fixed": [
+        "TBD"
+      ]
+    }
+  ],
+  "support": {
+    "contact": "avbydave@gmail.com",
+    "docsUrl": "https://avbydave.com/learn/",
+    "issuesUrl": "https://github.com/DaveHomeAssist/avbydave/issues"
+  },
+  "contributing": {
+    "summary": "TBD",
+    "url": "TBD"
+  },
+  "tags": [
+    "AV",
+    "live events",
+    "show control",
+    "video",
+    "projection",
+    "lighting",
+    "web app",
+    "offline"
+  ],
+  "updatedAt": "2026-12-22"
+}
