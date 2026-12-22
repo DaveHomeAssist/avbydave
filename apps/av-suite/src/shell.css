@@ -247,6 +247,14 @@ html[data-av-theme] .shell-nav .sbd-site-return{background:transparent;box-shado
 .suite-issues__count,.suite-issues__foot,.suite-issues__notice{margin:0;font-size:12px;color:var(--av-muted)}
 .suite-issues__notice{color:var(--av-danger,#b42318)}
 .suite-issues__list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px}
+.suite-issues__add{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.suite-issues__add label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--av-muted);flex:1 1 120px;min-width:0}
+.suite-issues__add input,.suite-issues__add select{width:100%;min-height:44px}
+.suite-issues__add button{min-height:44px;min-width:44px}
+.suite-issues__detail{flex:2 1 180px}
 .suite-issue{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;overflow-wrap:anywhere;border-left:4px solid var(--av-muted)}
 .suite-issue[data-severity="blocking"]{border-left-color:var(--av-danger,#b42318)}
 .suite-issue span,.suite-issue small{font-size:12px;color:var(--av-muted)}
+.suite-issue--standalone{padding:8px 10px;border:1px solid var(--av-line);border-left-width:4px;border-radius:8px;background:var(--av-surface)}
+.suite-issue__actions{display:flex;flex-wrap:wrap;gap:6px}
+.suite-issue__actions button{min-height:44px;min-width:44px}

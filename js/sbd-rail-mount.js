@@ -4,6 +4,7 @@
 
   var CONSOLE_SELECT_EVENT='sbd:rail-console-select';
   var CONSOLE_ACTIVE_EVENT='sbd:console-snapshot-active';
+  var ISSUE_COUNTS_EVENT='sbd:rail-issue-counts';
 
   function eventTrigger(event){
     return event&&(event.currentTarget||event.target)||null;
@@ -42,6 +43,7 @@
     var sections=rail.createSections(storage);
     var rendered=null;
     var controller=null;
+    var issueCounts={};
 
     function route(reference){
       return dialogs.resolveRoute(reference,{registry:registry,baseUrl:baseUrl,sourceUrl:sourceUrl});
@@ -148,7 +150,13 @@
         }
       }
       host.setAttribute('data-rail-state','ready');
+      if(typeof rail.applyIssueCounts==='function') rail.applyIssueCounts(documentRef,issueCounts);
       return rendered;
+    }
+
+    function issueCountsChanged(event){
+      issueCounts=event&&event.detail&&event.detail.counts&&typeof event.detail.counts==='object'?event.detail.counts:{};
+      if(typeof rail.applyIssueCounts==='function') rail.applyIssueCounts(documentRef,issueCounts);
     }
 
     try{
@@ -169,6 +177,7 @@
         }
       });
       if(eventTarget&&typeof eventTarget.addEventListener==='function') eventTarget.addEventListener(CONSOLE_ACTIVE_EVENT,activeSnapshot);
+      if(eventTarget&&typeof eventTarget.addEventListener==='function') eventTarget.addEventListener(ISSUE_COUNTS_EVENT,issueCountsChanged);
       renderRail();
       var alive=true;
       var shortQuery=null;
@@ -197,6 +206,7 @@
             else if(shortQuery.removeListener) shortQuery.removeListener(onShortChange);
           }
           if(eventTarget&&typeof eventTarget.removeEventListener==='function') eventTarget.removeEventListener(CONSOLE_ACTIVE_EVENT,activeSnapshot);
+          if(eventTarget&&typeof eventTarget.removeEventListener==='function') eventTarget.removeEventListener(ISSUE_COUNTS_EVENT,issueCountsChanged);
           if(controller) controller.destroy();
           if(rendered) rendered.destroy();
           host.removeAttribute('data-rail-state');
@@ -204,6 +214,7 @@
       };
     }catch(error){
       if(eventTarget&&typeof eventTarget.removeEventListener==='function') eventTarget.removeEventListener(CONSOLE_ACTIVE_EVENT,activeSnapshot);
+      if(eventTarget&&typeof eventTarget.removeEventListener==='function') eventTarget.removeEventListener(ISSUE_COUNTS_EVENT,issueCountsChanged);
       if(controller&&typeof controller.destroy==='function') controller.destroy();
       host.setAttribute('data-rail-state','unavailable');
       if(root.console&&typeof root.console.error==='function') root.console.error('Application Rail unavailable.',error);

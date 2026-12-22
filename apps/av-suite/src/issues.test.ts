@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { collectIssues, severityOf } from "../../shared/av-console/issues";
+import { collectIssues, railIssueCounts, severityOf } from "../../shared/av-console/issues";
+import { addStandalone, mergeIssueLists, parseStandalone, readStandalone, removeStandalone, resolveStandalone, standaloneIssues, STANDALONE_KEY, writeStandalone } from "./standaloneIssues";
 import { videoIssues } from "../../av-video/src/issues";
 import { audioIssues } from "../../av-audio/src/issues";
 import { lightingIssues } from "../../av-lighting/src/issues";
@@ -106,5 +107,39 @@ describe("combined issues", () => {
     expect(index.issues.map(issue => issue.label)).toEqual(["Lighting", "The Shop"]);
     expect(index.notices).toEqual(["The saved Audio plan is unreadable, so its issues are not listed.", "The saved Video plan is unreadable, so its issues are not listed."]);
     expect(collectIssues({ getItem: () => { throw new Error("blocked"); } }, PACKS)).toEqual({ issues: [], notices: ["Browser storage is unavailable, so saved plans cannot be checked."] });
+  });
+  it("Rail counts follow each pack's console identity and ignore standalone rows", () => {
+    const issues = [
+      { pack: "lighting", label: "Lighting", recordId: "f1", title: "Spot", severity: "blocking" as const, status: "issue", panel: "fixtures" },
+      { pack: "lighting", label: "Lighting", recordId: "f2", title: "Wash", severity: "watch" as const, status: "watch", panel: "fixtures" },
+      { pack: "video", label: "Video", recordId: "r1", title: "CAM 1", severity: "blocking" as const, status: "issue", panel: "patch" },
+      { pack: "suite", label: "Standalone", recordId: "s1", title: "Radio", severity: "blocking" as const, status: "issue", panel: "issues" },
+    ];
+    expect(railIssueCounts(issues, [{ id: "lighting", consoleId: "lighting" }, { id: "video", consoleId: "av-video" }])).toEqual({ "console:lighting": 2, "console:av-video": 1 });
+  });
+  it("standalone log: versioned read, add, resolve, remove, and unreadable bytes stay put", () => {
+    expect(parseStandalone(null)).toEqual({ log: { version: 1, items: [] }, raw: null, writable: true });
+    expect(parseStandalone("{broken").writable).toBe(false);
+    expect(parseStandalone("{broken").notice).toMatch(/unreadable/);
+    expect(parseStandalone(JSON.stringify({ version: 2, items: [] })).notice).toMatch(/unsupported version/);
+    const added = addStandalone({ version: 1, items: [] }, { title: "  Radio down  ", severity: "blocking", detail: "Spare pack missing", owner: "Sam", jobId: "j1" });
+    expect(added.items).toHaveLength(1);
+    expect(added.items[0]).toMatchObject({ title: "Radio down", severity: "blocking", status: "issue", owner: "Sam", detail: "Spare pack missing", jobId: "j1" });
+    expect(standaloneIssues(added)[0]).toMatchObject({ pack: "suite", label: "Standalone", title: "Radio down", panel: "issues" });
+    const resolved = resolveStandalone(added, added.items[0].id);
+    expect(standaloneIssues(resolved)).toEqual([]);
+    expect(resolved.items[0].resolved).toBe(true);
+    expect(removeStandalone(resolved, added.items[0].id).items).toEqual([]);
+    const full = { version: 1 as const, items: Array.from({ length: 200 }, (_, index) => ({ id: `r${index}`, title: `Resolved ${index}`, severity: "watch" as const, status: "watch", resolved: true })) };
+    expect(addStandalone(full, { title: "New open issue", severity: "blocking" }).items.filter(item => !item.resolved)).toHaveLength(1);
+    const store: Record<string, string> = {};
+    const raw = writeStandalone({ getItem: key => store[key] ?? null, setItem: (key, value) => { store[key] = value; } }, added, null);
+    expect(store[STANDALONE_KEY]).toBe(raw);
+    expect(readStandalone({ getItem: key => store[key] ?? null }).log.items[0].title).toBe("Radio down");
+    expect(() => writeStandalone({ getItem: () => "other", setItem: () => {} }, added, raw)).toThrow(/another tab/);
+    expect(mergeIssueLists(
+      [{ pack: "lighting", label: "Lighting", recordId: "f", title: "Spot", severity: "watch", status: "watch", panel: "fixtures" }],
+      standaloneIssues(added),
+    ).map(issue => issue.severity)).toEqual(["blocking", "watch"]);
   });
 });

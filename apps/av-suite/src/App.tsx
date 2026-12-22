@@ -8,8 +8,10 @@ import { readLayout, writeLayout, type LayoutState } from "../../shared/av-conso
 import { overlaps, type Panel, type View } from "../../shared/av-console/layout";
 import { CONTEXT_KEYS, showContext, type Pack, type PackHost } from "../../shared/av-console/pack";
 import { findJob, JOB_STORE, jobLabel, listJobs, cleanJobId } from "../../shared/av-console/job";
-import { collectIssues, type Issue } from "../../shared/av-console/issues";
+import { collectIssues, railIssueCounts, type Issue, type Severity } from "../../shared/av-console/issues";
+import { revealIssueRecord } from "../../shared/av-console/issueReveal";
 import { IssuesPanel } from "./IssuesPanel";
+import { addStandalone, mergeIssueLists, readStandalone, removeStandalone, resolveStandalone, STANDALONE_KEY, standaloneIssues, writeStandalone } from "./standaloneIssues";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
 import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
@@ -33,7 +35,8 @@ const INTRO_KEY = "sbd.avSuite.intro.v1";
 const JOB_KEY = "sbd.avSuite.job.v1";
 /* Shell-owned panel: every open problem across saved plans (apps/shared/av-console/issues.ts). */
 const ISSUES_TYPE = `${SUITE_PREFIX}:issues`;
-const ISSUES_PANEL = { type: ISSUES_TYPE, key: "issues", name: "All issues", app: "Show Ops", group: "Common" as const, description: "Every open problem across saved plans, by department, severity and job.", minW: 4, minH: 3, keywords: "issues problems blocked hold watch punch list" };
+const ISSUES_PANEL = { type: ISSUES_TYPE, key: "issues", name: "All issues", app: "Show Ops", group: "Common" as const, description: "Every open problem across saved plans, by department, severity and job.", minW: 4, minH: 4, keywords: "issues problems blocked hold watch punch list standalone" };
+const RAIL_ISSUES_EVENT = "sbd:rail-issue-counts";
 const PHONE_INTRO = "(max-width: 719px)";
 // A phone held sideways is tablet width with room for one row of panels. Under this height a view of
 // three or more panels shows one panel with the switcher; one or two stay side by side (PHONE-LANDSCAPE-1).
@@ -294,7 +297,7 @@ export function App() {
       context: "Private gear viewer · local practice only",
       actions: <a className="suite-app-open" href={gearHref(short)} target="_blank" rel="noopener noreferrer">Open full</a>,
     };
-    if (type === ISSUES_TYPE) return { body: <IssuesPanel index={issueIndex} jobs={jobs} activeJobId={activeJob?.id || ""} open={openIssue} />, context: `${issueIndex.issues.filter(issue => issue.severity === "blocking").length} blocking · saved plans only` };
+    if (type === ISSUES_TYPE) return { body: <IssuesPanel index={issueIndex} jobs={jobs} activeJobId={activeJob?.id || ""} open={openIssue} add={addIssue} resolve={resolveIssue} remove={removeIssue} writable={standalone.writable} />, context: `${issueIndex.issues.filter(issue => issue.severity === "blocking").length} blocking · saved plans and standalone log` };
     if (app === TOOL_PREFIX) {
       const tool = SPECIALISTS.find(entry => entry.id === short);
       if (!tool) return { body: <p className="muted">This tool is not available.</p> };
@@ -387,23 +390,46 @@ export function App() {
     const job = findJob(jobs, id);
     setStatus({ app: "", text: job ? `Active job: ${jobLabel(job)}. Link a plan to it from Menu, Job.` : "No active job.", error: false });
   }
-  // The combined list reads saved plans, so it is rebuilt when any plan is saved here or in another tab,
-  // and only while its panel is on screen.
-  const issuesOpen = ws.panels.some(panel => panel.type === ISSUES_TYPE);
+  // Saved plans and the standalone log are re-read when a plan is saved here or in another tab.
+  // Rail badges use the same index, so counts stay live even while All issues is closed.
   const savedStamp = packs.map(pack => pack.dirty ? "1" : "0").join("");
   const [storageStamp, setStorageStamp] = useState(0);
+  const [standaloneStamp, setStandaloneStamp] = useState(0);
   useEffect(() => {
-    const receive = () => setStorageStamp(stamp => stamp + 1);
+    const receive = (event: StorageEvent) => {
+      setStorageStamp(stamp => stamp + 1);
+      if (event.key === STANDALONE_KEY || event.key === null) setStandaloneStamp(stamp => stamp + 1);
+    };
     window.addEventListener("storage", receive); return () => window.removeEventListener("storage", receive);
   }, []);
-  const issueIndex = useMemo(() => issuesOpen ? collectIssues(localStorage, PACKS) : { issues: [], notices: [] }, [issuesOpen, savedStamp, storageStamp]);
+  const standalone = useMemo(() => readStandalone(localStorage), [standaloneStamp]);
+  const issueIndex = useMemo(() => {
+    const derived = collectIssues(localStorage, PACKS);
+    return { issues: mergeIssueLists(derived.issues, standaloneIssues(standalone.log)), notices: [...derived.notices, ...(standalone.notice ? [standalone.notice] : [])] };
+  }, [savedStamp, storageStamp, standalone]);
+  const railCounts = useMemo(() => railIssueCounts(issueIndex.issues, PACKS), [issueIndex]);
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(RAIL_ISSUES_EVENT, { detail: { counts: railCounts } }));
+  }, [railCounts]);
+  function storeStandalone(next: ReturnType<typeof readStandalone>["log"], text: string) {
+    if (!standalone.writable) { setStatus({ app: "", text: standalone.notice || "The standalone issue log cannot be changed until it is readable.", error: true }); return; }
+    try { writeStandalone(localStorage, next, standalone.raw); setStandaloneStamp(stamp => stamp + 1); setStatus({ app: "", text, error: false }); }
+    catch (error) { setStatus({ app: "", text: error instanceof Error ? error.message : "The standalone issue log could not be saved.", error: true }); }
+  }
+  function addIssue(input: { title: string; severity: Severity; detail: string; owner: string; jobId: string }) {
+    try { storeStandalone(addStandalone(standalone.log, input), "Standalone issue added."); }
+    catch (error) { setStatus({ app: "", text: error instanceof Error ? error.message : "The standalone issue could not be added.", error: true }); }
+  }
+  function resolveIssue(id: string) { storeStandalone(resolveStandalone(standalone.log, id), "Standalone issue resolved."); }
+  function removeIssue(id: string) { storeStandalone(removeStandalone(standalone.log, id), "Standalone issue removed."); }
   function openIssue(issue: Issue) {
     const type = `${issue.pack}:${issue.panel}`;
     const name = library.find(def => def.type === type)?.name || issue.label;
-    if (ws.show(type)) { setStatus({ app: issue.label, text: `${name} opened. Find "${issue.title}" there to fix it.`, error: false }); return; }
+    const reveal = () => revealIssueRecord({ pack: issue.pack, panel: issue.panel, recordId: issue.recordId });
+    if (ws.show(type)) { setStatus({ app: issue.label, text: `${name} opened. "${issue.title}" is selected there.`, error: false }); reveal(); return; }
     // No room beside the list: recall the application's own view instead.
-    if (openApp(issue.pack)) setStatus({ app: issue.label, text: `${issue.label} opened. Find "${issue.title}" in ${name}.`, error: false });
-    else setStatus({ app: issue.label, text: `No room in this view for ${name}. Close a panel or open ${issue.label} from the Rail.`, error: true });
+    if (openApp(issue.pack)) { setStatus({ app: issue.label, text: `${issue.label} opened. "${issue.title}" is selected in ${name}.`, error: false }); requestAnimationFrame(reveal); return; }
+    setStatus({ app: issue.label, text: `No room in this view for ${name}. Close a panel or open ${issue.label} from the Rail.`, error: true });
   }
   const packJob = activePack?.job;
   const linkedJob = findJob(jobs, packJob?.id);

@@ -143,3 +143,5 @@ html[data-av-theme="black"] .console-grid{--av-dot:rgba(255,255,255,.13)}
   .console-choices button{padding:5px 10px;gap:2px}
 }
 @media(prefers-reduced-motion:reduce){.console-shell *{transition:none!important;animation:none!important}}
+/* Source row chosen from All issues. Outline stays inside the 44 px target. */
+.is-issue-source{outline:3px solid var(--av-focus,var(--av-accent));outline-offset:-3px}

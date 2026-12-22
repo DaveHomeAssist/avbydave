@@ -54,3 +54,16 @@ export function collectIssues(storage: Pick<Storage, "getItem">, sources: Source
   const rank = (issue: Issue) => issue.severity === "blocking" ? 0 : 1;
   return { issues: issues.sort((a, b) => rank(a) - rank(b)), notices };
 }
+
+/* Open-issue counts keyed by Rail identity (`console:<id>`). */
+export function railIssueCounts(issues: Issue[], packs: { id: string; consoleId: string }[]): Record<string, number> {
+  const byPack = new Map(packs.map(pack => [pack.id, pack.consoleId]));
+  const counts: Record<string, number> = {};
+  for (const issue of issues) {
+    const consoleId = byPack.get(issue.pack);
+    if (!consoleId) continue;
+    const ref = `console:${consoleId}`;
+    counts[ref] = (counts[ref] || 0) + 1;
+  }
+  return counts;
+}

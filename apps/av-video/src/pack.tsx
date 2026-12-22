@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useIssueReveal } from "../../shared/av-console/issueReveal";
 import { videoIssueSource } from "./issues";
 import { unlinked, unnamed, type JobRef } from "../../shared/av-console/job";
 import { SequencePanel } from "./SequencePanel";
@@ -75,6 +76,12 @@ export function useVideoPack(host: PackHost): Pack {
   const [selectedCue, setSelectedCue] = useState("");
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
+  useIssueReveal("video", detail => {
+    if (detail.panel === "patch" && doc.routes.some(row => row.id === detail.recordId)) { setSearch(""); setStatus("all"); setSelected(detail.recordId); }
+    else if (detail.panel === "displays" && doc.displays.some(row => row.id === detail.recordId)) setSelectedDisplay(detail.recordId);
+    else if (detail.panel === "cameras" && doc.shots.some(row => row.id === detail.recordId)) setSelectedShot(detail.recordId);
+    else if (detail.panel === "playback" && doc.cues.some(row => row.id === detail.recordId)) setSelectedCue(detail.recordId);
+  });
   const [preview, setPreview] = useState<Preview | null>(null);
   const [reading, setReading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -259,7 +266,7 @@ export function useVideoPack(host: PackHost): Pack {
           <div className="panel-heading"><div><h2>Video patch</h2><p>One route list. Every view stays in sync.</p></div>{!flowBeside && <button type="button" className="primary" onClick={add}>Add route</button>}</div>
           <div className="filters"><input aria-label="Search routes" type="search" placeholder="Search routes…" value={search} onChange={e => setSearch(e.target.value)} /><select aria-label="Filter status" value={status} onChange={e => setStatus(e.target.value)}><option value="all">All statuses</option>{Array.from(new Set([...statuses, ...doc.routes.map(r => r.status)])).map(s => <option key={s} value={s}>{s || "Unspecified"}</option>)}</select></div>
           <div className="route-list" role="region" aria-label="Filtered video routes" tabIndex={0}>
-            {!doc.routes.length ? (flowBeside ? <div className="empty compact"><h3>No routes yet</h3><p>Connect devices on Signal Flow, or create a route here. Both views edit the same plan.</p></div> : <div className="empty"><span className="empty-symbol" aria-hidden="true">↗</span><h3>Build your video path</h3><p>Connect sources to destinations, assign inputs, and track checks in one plan.</p><button type="button" className="primary" onClick={add}>Create first route</button><button type="button" onClick={() => replace(sampleDocument())}>Try a sample plan</button><button type="button" onClick={() => show("project")}>Import existing sheets</button></div>) : !visible.length ? <div className="empty"><h3>No matching routes</h3><button type="button" onClick={() => { setSearch(""); setStatus("all"); }}>Clear filters</button></div> : visible.map((r, index) => <button type="button" className={`route-card ${selected === r.id ? "selected" : ""}`} key={r.id} onClick={() => choose(r.id)} aria-pressed={selected === r.id}>
+            {!doc.routes.length ? (flowBeside ? <div className="empty compact"><h3>No routes yet</h3><p>Connect devices on Signal Flow, or create a route here. Both views edit the same plan.</p></div> : <div className="empty"><span className="empty-symbol" aria-hidden="true">↗</span><h3>Build your video path</h3><p>Connect sources to destinations, assign inputs, and track checks in one plan.</p><button type="button" className="primary" onClick={add}>Create first route</button><button type="button" onClick={() => replace(sampleDocument())}>Try a sample plan</button><button type="button" onClick={() => show("project")}>Import existing sheets</button></div>) : !visible.length ? <div className="empty"><h3>No matching routes</h3><button type="button" onClick={() => { setSearch(""); setStatus("all"); }}>Clear filters</button></div> : visible.map((r, index) => <button type="button" className={`route-card ${selected === r.id ? "selected" : ""}`} key={r.id} data-record-id={r.id} onClick={() => choose(r.id)} aria-pressed={selected === r.id}>
               <span className="route-card-title"><span className="route-number">{String(index + 1).padStart(2, "0")}</span><strong>{r.route || r.source || "Untitled route"}</strong><span className={`status status-${r.status === "issue" ? "issue" : "normal"}`}>{r.status || "Unspecified"}</span></span>
               <span className="patch-summary"><span><small>Source</small>{r.source || "—"}</span><span><small>Input</small>{r.input || "—"}</span><span><small>Destination</small>{r.destination || "—"}</span></span>
               <span className="route-card-footer"><span>{[r.format, r.connector].filter(Boolean).join(" · ") || "Format and connector needed"}</span>{doc.modules.checks && routeGaps(r, doc.modules).length > 0 && <span className="gap-count">{routeGaps(r, doc.modules).length} {routeGaps(r, doc.modules).length === 1 ? "check" : "checks"}</span>}</span>

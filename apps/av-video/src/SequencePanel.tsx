@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useIssueReveal } from "../../shared/av-console/issueReveal";
 import { PresetSelect } from "./PresetSelect";
 import { moveSequence, SequenceRecord, sequenceCsv } from "./sequences";
 import type { VideoDocument } from "./model";
@@ -18,6 +19,7 @@ export function SequencePanel<T extends SequenceRecord>({ family, rows, fields, 
   const item = rows.find(row => row.id === selected);
   const choose = (id: string) => { onSelect(id); setDetail(true); };
   const visible = rows.filter(row => (status === "all" || row.status === status) && fields.filter(field => doc.modules.backups || field !== "backup").map(field => row[field]).join(" ").toLowerCase().includes(query.toLowerCase()));
+  useIssueReveal("video", detail => { if (detail.panel === family) { setQuery(""); setStatus("all"); } });
   const next = rows.find(row => camera ? row.status !== "taken" : row.status === "ready");
   const linked = doc.routes.find(route => route.id === item?.routeId);
   const setField = (key: keyof T & string, value: string, typing = false) => onChange(rows.map(row => row.id === selected ? { ...row, [key]: value } : row), typing ? `${family}:${selected}:${key}` : undefined);
@@ -49,7 +51,7 @@ export function SequencePanel<T extends SequenceRecord>({ family, rows, fields, 
       <div className="sequence-actions"><button className="primary" type="button" onClick={() => add()}>Add {noun}</button><button type="button" onClick={markNext} disabled={!next}>{camera ? "Take next" : "Mark next ready played"}</button><button type="button" onClick={exportCsv} disabled={!rows.length}>Export {noun}s CSV</button></div>
       <p className="sequence-next">Next: {next ? name(next) : camera ? "No untaken shots" : "No ready cues"}</p>
       <div className="filters"><input type="search" aria-label={`Search ${title.toLowerCase()}`} placeholder={`Find a ${noun}…`} value={query} onChange={e => setQuery(e.target.value)} /><PresetSelect label={`${title} status filter`} value={status} onChange={setStatus} options={[{ value: "all", label: "All statuses" }, ...Array.from(new Set([...statuses, ...rows.map(row => row.status)])).map(value => ({ value, label: value || "Unspecified" }))]} /></div>
-      <div className="route-list">{visible.map(row => <button type="button" key={row.id} className={`route-card ${row.id === selected ? "selected" : ""}`} aria-pressed={row.id === selected} onClick={() => choose(row.id)}>
+      <div className="route-list">{visible.map(row => <button type="button" key={row.id} data-record-id={row.id} className={`route-card ${row.id === selected ? "selected" : ""}`} aria-pressed={row.id === selected} onClick={() => choose(row.id)}>
         <span className="route-card-title"><strong>{name(row)}</strong><span className={`status status-${["problem", "issue"].includes(row.status) ? "issue" : "normal"}`}>{row.status || "Unspecified"}</span></span>
         <span className="destination-summary">{summary(row)}</span>
         {doc.modules.checks && <span className="route-card-footer">{gaps(row, doc.routes).length} planning checks</span>}

@@ -691,6 +691,49 @@
     };
   }
 
+  function issueCountText(count){
+    return count===1?'1 open issue':count+' open issues';
+  }
+
+  /* Live open-issue counts from the AV Suite shell. Zero hides the badge. */
+  function applyIssueCounts(root,counts){
+    if(!root||typeof root.querySelectorAll!=='function') return;
+    counts=counts&&typeof counts==='object'?counts:{};
+    var entries=root.querySelectorAll('[data-rail-ref]');
+    for(var i=0;i<entries.length;i++){
+      var element=entries[i];
+      var ref=element.getAttribute('data-rail-ref')||'';
+      if(ref.indexOf('console:')!==0) continue;
+      var count=Math.max(0,Math.floor(Number(counts[ref])||0));
+      var existing=typeof element.querySelector==='function'?element.querySelector('.sbd-rail__issue-count'):null;
+      if(existing&&existing.parentNode) existing.parentNode.removeChild(existing);
+      var base=element.getAttribute('data-issue-base');
+      if(base===null){
+        base=element.getAttribute('aria-label')||element.getAttribute('data-label')||element.getAttribute('title')||'';
+        element.setAttribute('data-issue-base',base);
+        element.setAttribute('data-issue-had-aria',element.getAttribute('aria-label')?'1':'0');
+      }
+      if(count>0){
+        var doc=element.ownerDocument||root;
+        if(!doc||typeof doc.createElement!=='function') continue;
+        var mark=doc.createElement('span');
+        mark.className='sbd-rail__issue-count';
+        mark.setAttribute('aria-hidden','true');
+        mark.textContent=count>99?'99+':String(count);
+        element.appendChild(mark);
+        element.setAttribute('data-issue-count',String(count));
+        var label=(base?base+', ':'')+issueCountText(count);
+        element.setAttribute('aria-label',label);
+        element.setAttribute('title',label);
+      }else{
+        element.removeAttribute('data-issue-count');
+        if(element.getAttribute('data-issue-had-aria')==='1') element.setAttribute('aria-label',base);
+        else element.removeAttribute('aria-label');
+        element.setAttribute('title',element.getAttribute('data-label')||base);
+      }
+    }
+  }
+
   root.SBD_RAIL={
     version:'sbd.rail.runtime.v1',
     storageKey:STORAGE_KEY,
@@ -702,6 +745,7 @@
     searchHits:searchHits,
     readRecent:readRecent,
     rememberRecent:rememberRecent,
+    applyIssueCounts:applyIssueCounts,
     render:render
   };
 })(typeof self!=='undefined'?self:this);
