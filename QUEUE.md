@@ -20,10 +20,10 @@
   - `notes:` Sentinel owns this patch; Tally does not duplicate it. Alert #2 still `open` when checked Dec 21 2026, ~11:50 PM ET (main `a8e11c82`).
 
 - [ ] **Q-002** — Live-verify #11 on https://avbydave.com/
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-21T23:48:36-05:00`
+  - `lease_until:` `2026-12-22T01:48:36-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` All three readbacks recorded with the live `sourceCommit` from https://avbydave.com/source.json: (1) https://avbydave.com/blog/ canonical = `https://avbydave.com/blog/`; (2) Equipment Lab list >= 80 px at iPhone 13 landscape (750x342) in `/av/?app=equipment-lab`; (3) published Cartoni checklist carries `favicon.svg`, `favicon.ico`, `apple-touch-icon`.
   - `notes:` #11 merged Dec 21 2026, 5:16 PM ET (`32fc0247`).
