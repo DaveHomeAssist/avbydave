@@ -26,10 +26,18 @@ export function EquipmentLabMount({ host, packRef, onChange }: { host: PackHost;
   return <LiveEquipmentLab host={host} usePack={usePack} packRef={packRef} onChange={onChange} />;
 }
 
+/* choose() writes equipment, component and state into the query string. Those
+   fields change when the operator picks another control on the same device,
+   even when title and status text stay the same. */
+function packStamp(pack: Pack) {
+  const search = typeof location === 'undefined' ? '' : location.search;
+  return `${pack.title}\0${pack.summary}\0${pack.status}\0${pack.problem ? 1 : 0}\0${pack.dirty ? 1 : 0}\0${pack.blocked ? 1 : 0}\0${search}\0${pack.views.map(view => view.id).join(',')}`;
+}
+
 function LiveEquipmentLab({ host, usePack, packRef, onChange }: { host: PackHost; usePack: PackDef['use']; packRef: MutableRefObject<Pack | null>; onChange: (stamp: string) => void }) {
   const pack = usePack(host);
   packRef.current = pack;
-  const stamp = `${pack.title}\0${pack.summary}\0${pack.status}\0${pack.problem ? 1 : 0}\0${pack.dirty ? 1 : 0}\0${pack.blocked ? 1 : 0}`;
+  const stamp = packStamp(pack);
   const last = useRef('');
   useLayoutEffect(() => {
     if (last.current === stamp) return;

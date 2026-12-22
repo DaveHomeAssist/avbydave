@@ -143,7 +143,7 @@ export function App() {
   const activeTool = viewTool(ws.view);
   const labNeeded = labHeld || urlNeedsEquipmentLab() || panelsNeedEquipmentLab(ws.panels, activeApp);
   if (labNeeded && !labHeld) setLabHeld(true);
-  const labPack = labNeeded ? (labPackRef.current || placeholderEquipmentLabPack(hosts["equipment-lab"])) : placeholderEquipmentLabPack(hosts["equipment-lab"]);
+  const labPack = labNeeded && labStamp !== undefined ? (labPackRef.current || placeholderEquipmentLabPack(hosts["equipment-lab"])) : placeholderEquipmentLabPack(hosts["equipment-lab"]);
   const packs: Pack[] = [...otherPacks, labPack];
   const activePack = packs.find(pack => pack.id === activeApp);
   // The view each application or specialist was last on, so the Rail recalls stored arrangements, not defaults.
