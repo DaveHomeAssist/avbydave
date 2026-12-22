@@ -1,27 +1,106 @@
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),{chromium,webkit}=require('playwright');
-(async()=>{
- const browser=await(process.env.VIEWPORT_BROWSER==='webkit'?webkit.launch():chromium.launch({channel:'chrome'}));
- const context=await browser.newContext({viewport:{width:375,height:812},reducedMotion:'reduce',acceptDownloads:true}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
- await page.goto((process.env.VIEWPORT_BASE||'http://localhost:4173/')+'show-board.html');await page.waitForSelector('[data-av-viewport=ready]');
- async function activate(id){await page.evaluate(id=>{const u=new URL(location.href);u.searchParams.set('taskView',id);history.pushState(null,'',u);dispatchEvent(new PopStateEvent('popstate'));},id);}
- async function settle(){await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});}
- async function reveal(selector){await settle();const view=await page.locator(selector).evaluate(n=>n.closest('.av-board-view')?.id);if(view!=='setup'&&view!=='sheet')await activate(view);const card=page.locator('#'+view);const prev=card.getByRole('button',{name:'Previous',exact:true});while(await prev.isEnabled()){await prev.click();await settle();}for(let n=0;n<40&&!await page.locator(selector).isVisible();n++)await card.getByRole('button',{name:'Next',exact:true}).click();assert(await page.locator(selector).isVisible());}
- for(const[id,value]of [['s_name','Viewport fixture'],['s_venue','Test venue'],['s_rooms','Main | Floor 1\nBreakout | Floor 2']]){await reveal('#'+id);await page.locator('#'+id).fill(value);}
- await reveal('#s_create');await page.locator('#s_create').click();await page.waitForFunction(()=>!document.body.classList.contains('setup'));
- await activate('timelineView');assert.equal(await page.locator('.rlabel').count(),2);
- await page.locator('.rlabel').first().click();await page.waitForSelector('#sheet.open .av-items');await reveal('#f_iss');await page.locator('#f_iss').fill('Fixture battery issue');await reveal('#f_add');await page.locator('#f_add').click();await page.waitForFunction(()=>document.getElementById('isslist')?.textContent.includes('Fixture battery issue'));
- await reveal('#f_cancel');await page.locator('#f_cancel').click();await page.waitForTimeout(300);
- await reveal('#editbtn');await page.locator('#editbtn').click();await activate('timelineView');await page.locator('.rlabel').first().click();await page.waitForSelector('#sheet.open .av-items');await reveal('#f_add');await page.locator('#f_add').click();await page.waitForSelector('#f_s',{state:'attached'});
- for(const [id,value] of [['f_s','09:00'],['f_e','10:00'],['f_id','101']]){await reveal('#'+id);await page.locator('#'+id).fill(value);}
- await reveal('#f_save');await page.locator('#f_save').click();await reveal('#editbtn');await page.locator('#editbtn').click();await activate('timelineView');await page.locator('.blk').first().click();assert.equal(await page.locator('.blk').first().getAttribute('aria-pressed'),'true');await page.waitForTimeout(300);
- await reveal('#backupbtn');let download=page.waitForEvent('download');await page.locator('#backupbtn').click();const payload=JSON.parse(await fs.readFile(await(await download).path(),'utf8'));assert.equal(payload.name,'Viewport fixture');assert.equal(payload.days[0].rooms.length,2);assert(JSON.stringify(payload).includes('Fixture battery issue'));
- await reveal('#backupsbtn');await page.locator('#backupsbtn').click();await page.waitForSelector('#snapshotlist',{state:'attached'});await reveal('#snapshotlist');assert(await page.locator('#snapshotlist').textContent());await page.keyboard.press('Escape');
- await page.locator('#s_file').setInputFiles({name:'roundtrip.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});await page.waitForTimeout(600);
- await reveal('#backupbtn');download=page.waitForEvent('download');await page.locator('#backupbtn').click();const repeated=JSON.parse(await fs.readFile(await(await download).path(),'utf8'));assert.deepEqual(repeated.days,payload.days);assert.deepEqual(repeated.zones,payload.zones);
- await page.locator('#viewportTheme').click();await page.reload();await page.waitForSelector('[data-av-viewport=ready]');assert.equal(await page.locator('html').getAttribute('data-av-theme'),'light');assert(!(await page.locator('body').evaluate(n=>n.classList.contains('dark'))),'board follows the light choice');
- await activate('timelineView');assert.equal(await page.locator('.rlabel').count(),2);
- const other=await context.newPage();await other.goto((process.env.VIEWPORT_BASE||'http://localhost:4173/')+'show-board.html');
- await other.evaluate(()=>{const index=JSON.parse(localStorage.getItem('sbd.showboard.index'));const key='sbd.showboard.show.'+index.active;const data=JSON.parse(localStorage.getItem(key));data.revision+=1;data.writeToken='controlled-conflict-fixture';data.name='Newer fixture';localStorage.setItem(key,JSON.stringify(data));});
- await page.waitForFunction(()=>!document.getElementById('keepminebtn').hidden);assert(await page.locator('#recoveryView').isVisible());await reveal('#reloadbtn');await page.locator('#reloadbtn').click();await page.waitForFunction(()=>document.getElementById('showname').textContent.includes('Newer fixture'));await other.close();
- await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));await page.emulateMedia({media:'print'});await settle();for(const node of await page.locator('#app>.av-board-view').all())assert(await node.isVisible(),await node.evaluate(n=>JSON.stringify({id:n.id,display:getComputedStyle(n).display,height:n.offsetHeight,parent:getComputedStyle(n.parentNode).display}))); assert.deepEqual(errors,[]);await browser.close();console.log('PASS Show Board create, room operations, issue, snapshots, conflict recovery, export/import identity and geometry, theme/reload, print');
-})().catch(e=>{console.error(e);process.exit(1)});
+// Show Board now lives in the Show Ops console. /show-board.html is a redirect
+// stub; this probe follows it and checks the current board at a phone viewport.
+const assert = require('node:assert/strict');
+const { createServer } = require('node:http');
+const { readFile, stat } = require('node:fs/promises');
+const { resolve, join, extname, sep } = require('node:path');
+const { chromium, webkit } = require('playwright');
+
+const root = resolve(__dirname, '..');
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
+
+async function serve() {
+  if (process.env.VIEWPORT_BASE) return { base: process.env.VIEWPORT_BASE, close() {} };
+  const server = createServer(async (req, res) => {
+    let file = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://probe').pathname));
+    if (!file.startsWith(root + sep)) return res.writeHead(403).end();
+    try {
+      if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+      res.writeHead(200, { 'content-type': mime[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(await readFile(file));
+    } catch { res.writeHead(404).end(); }
+  });
+  await new Promise(ready => server.listen(0, '127.0.0.1', ready));
+  return { base: `http://127.0.0.1:${server.address().port}/`, close: () => server.close() };
+}
+
+(async () => {
+  const { selectView, recallPanel, viewNames, savePack } = await import('./av-menu-journey.mjs');
+  const host = await serve();
+  const browser = await (process.env.VIEWPORT_BROWSER === 'webkit' ? webkit.launch() : chromium.launch(process.env.CHROME_CHANNEL ? { channel: process.env.CHROME_CHANNEL } : { channel: 'chrome' }));
+  const context = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('dialog', d => d.accept());
+  try {
+    await page.goto(host.base + 'show-board.html');
+    await page.waitForURL(/\/av\/\?app=show-ops/);
+    await page.locator('.suite-app[data-active-app="show-ops"]').waitFor();
+    assert.equal(await page.locator('html').getAttribute('data-av-viewport'), null, 'retired show-board viewport marker stays unset');
+    assert.equal(await page.locator('html').getAttribute('data-av-theme'), 'dark');
+    assert.ok((await viewNames(page)).includes('Show board'), 'Show Ops offers the Show board view');
+    await selectView(page, 'Show board');
+    const timeline = page.locator('.console-panel[data-panel="timeline"]');
+    await timeline.waitFor();
+    await timeline.getByRole('button', { name: '+ Day' }).click();
+    await timeline.locator('input[name="day-label"]').fill('Viewport fixture');
+    await timeline.locator('input[name="day-date"]').fill('2026-07-31');
+    await timeline.getByRole('button', { name: 'Add day', exact: true }).click();
+    await timeline.locator('input[name="room-name"]').fill('Main');
+    await timeline.locator('input[name="room-group"]').fill('Floor 1');
+    await timeline.getByRole('button', { name: 'Add room', exact: true }).click();
+    await timeline.locator('input[name="room-name"]').fill('Breakout');
+    await timeline.locator('input[name="room-group"]').fill('Floor 2');
+    await timeline.getByRole('button', { name: 'Add room', exact: true }).click();
+    assert.equal(await timeline.locator('.board-room').count(), 2);
+    await timeline.locator('.board-room').first().click();
+    await timeline.locator('input[name="new-start"]').fill('09:00');
+    await timeline.locator('input[name="new-end"]').fill('10:00');
+    await timeline.locator('input[name="new-title"]').fill('Doors');
+    await timeline.getByRole('button', { name: 'Add session', exact: true }).click();
+    await timeline.locator('.board-session').first().click();
+    await timeline.getByRole('button', { name: 'Mark checked', exact: true }).click();
+    assert.equal(await timeline.locator('.board-session.checked').count(), 1);
+    const geometry = await page.evaluate(() => {
+      const workspace = document.getElementById('workspace').getBoundingClientRect();
+      const board = document.querySelector('.console-panel[data-panel="timeline"]').getBoundingClientRect();
+      const controls = [...document.querySelectorAll('.console-panel[data-panel="timeline"] button:not(.board-session)')].filter(n => n.getBoundingClientRect().height > 0).map(n => {
+        const box = n.getBoundingClientRect();
+        return { text: n.textContent.trim().slice(0, 32), w: box.width, h: box.height };
+      });
+      return {
+        sideways: document.documentElement.scrollWidth > innerWidth + 1,
+        pageScroll: document.documentElement.scrollHeight > innerHeight + 1,
+        workspaceH: workspace.height,
+        boardH: board.height,
+        short: controls.filter(c => c.h < 44 || c.w < 44),
+      };
+    });
+    assert.equal(geometry.sideways, false, 'show board does not scroll sideways at 375x812');
+    assert.equal(geometry.pageScroll, false, 'show board page itself does not scroll at 375x812');
+    assert.ok(geometry.workspaceH >= 812 * 0.3, `workspace squeezed to ${Math.round(geometry.workspaceH)}px`);
+    assert.ok(geometry.boardH > 200, `timeline panel height ${Math.round(geometry.boardH)}px`);
+    assert.deepEqual(geometry.short, [], `timeline controls below 44px: ${JSON.stringify(geometry.short)}`);
+    await recallPanel(page, 'Turns');
+    const turns = page.locator('.console-panel[data-panel="turns"]');
+    await turns.waitFor();
+    assert.match(await turns.innerText(), /Main last out/);
+    await savePack(page);
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('sbd.showOps.document.v1') || '{}').schedule?.days?.[0]?.rooms?.length === 2);
+    await page.getByRole('button', { name: 'Switch to light mode' }).click();
+    await page.reload();
+    await page.locator('.suite-app[data-active-app="show-ops"]').waitFor();
+    assert.equal(await page.locator('html').getAttribute('data-av-theme'), 'light');
+    await selectView(page, 'Show board');
+    assert.equal(await page.locator('.console-panel[data-panel="timeline"] .board-room').count(), 2);
+    assert.equal(await page.locator('.console-panel[data-panel="timeline"] .board-session.checked').count(), 1, 'checked session survives Save and reload');
+    await page.emulateMedia({ media: 'print' });
+    assert.ok(await page.locator('.suite-app').isVisible());
+    assert.deepEqual(errors, []);
+    console.log('PASS Show Board redirect, phone viewport board, rooms, session, turns, Save/reload, theme and print');
+  } finally {
+    await browser.close();
+    host.close();
+  }
+})().catch(e => { console.error(e); process.exit(1); });
