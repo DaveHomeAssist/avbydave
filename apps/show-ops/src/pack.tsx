@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { useIssueReveal } from "../../shared/av-console/issueReveal";
 import { showOpsIssueSource } from "./issues";
 import { unlinked, unnamed, type JobRef } from "../../shared/av-console/job";
 import type { Panel, View } from "../../shared/av-console/layout";
@@ -45,7 +46,7 @@ function Records({ kind, rows, add, edit, remove }: { kind: Kind; rows: RecordRo
     </form>
     <div className="ops-records">
       {!rows.length && <p className="ops-empty">No {kind} yet. Add the first {singular[kind]} above.</p>}
-      {rows.map((row, index) => <article key={row.id} className="ops-record record" data-id={row.id}>
+      {rows.map((row, index) => <article key={row.id} className="ops-record record" data-id={row.id} data-record-id={row.id} tabIndex={-1}>
         <div className="ops-record-heading"><strong>{String(index + 1).padStart(2, "0")}</strong><span>{row.status}{kind === "tasks" && taskBlocker(row) ? " · Blocked" : ""}</span></div>
         <label>Name<input data-field="name" value={row.name} maxLength={500} onChange={e => edit(row.id, "name", e.target.value)} /></label>
         <label>Details<input data-field="detail" value={row.detail} maxLength={2000} onChange={e => edit(row.id, "detail", e.target.value)} /></label>
@@ -78,6 +79,7 @@ export function useShowOpsPack(host: PackHost): Pack {
   const recovery = useRecovery(doc, dirty, baseline.current, initial.doc, recoverDocument, text => notify(text));
   const views = useMemo(() => doc.workspace?.views.length ? doc.workspace.views : DEFAULT_VIEWS, [doc.workspace]);
   const open = handoff(doc);
+  useIssueReveal("show-ops", () => { /* The matching record is focused from data-record-id. */ });
   function notify(text: string, error = false) { setMessage(text); setProblem(error); host.notify(text, error); }
   function editSchedule(fn: (schedule: Schedule) => Schedule, done?: string) {
     const next = { ...currentDoc.current, schedule: fn(scheduleOf(currentDoc.current)) };

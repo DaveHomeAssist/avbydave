@@ -20,6 +20,7 @@ export function DisplaysPanel({ doc, selected, onSelect, onChange, onFinish, onR
   const add = (kind: Display["kind"]) => { const next = newDisplay(kind); onChange({ ...doc, displays: [...doc.displays, next] }); setQuery(""); setKind("all"); choose(next.id); };
   const edit = (field: keyof Display, value: string, typing = false) => onChange({ ...doc, displays: doc.displays.map(row => row.id === selected ? { ...row, [field]: value } : row) }, typing ? `display:${selected}:${field}` : undefined);
   const visible = doc.displays.filter(row => (kind === "all" || row.kind === kind) && [...(row.kind === "display" ? displayFields : projectionFields)].filter(field => doc.modules.backups || field !== "backup").map(field => row[field]).join(" ").toLowerCase().includes(query.toLowerCase()));
+  useEffect(() => { if (selected && item && !visible.some(row => row.id === selected)) { setQuery(""); setKind("all"); } }, [selected, item, visible]);
   const [jobs, setJobs] = useState<{ name: string; raw: string }[]>([]);
   const [job, setJob] = useState(0);
   const read = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -51,7 +52,7 @@ export function DisplaysPanel({ doc, selected, onSelect, onChange, onFinish, onR
       <div className="filters"><input type="search" aria-label="Search destinations" placeholder="Find a destination…" value={query} onChange={e => setQuery(e.target.value)} /><PresetSelect label="Destination kind" value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, { value: "display", label: "Displays" }, { value: "projection", label: "Projection" }]} /></div>
       <div className="route-list">{visible.map(row => {
         const route = doc.routes.find(route => route.id === row.routeId);
-        return <button type="button" key={row.id} className={`route-card ${selected === row.id ? "selected" : ""}`} aria-pressed={selected === row.id} onClick={() => choose(row.id)}>
+        return <button type="button" key={row.id} data-record-id={row.id} className={`route-card ${selected === row.id ? "selected" : ""}`} aria-pressed={selected === row.id} onClick={() => choose(row.id)}>
           <span className="route-card-title"><strong>{displayName(row)}</strong><span className={`status status-${row.status === "issue" ? "issue" : "normal"}`}>{row.status || "Unspecified"}</span></span>
           <span className="destination-summary">{row.kind === "projection" ? ["Projection", row.projector, row.size].filter(Boolean).join(" · ") : ["Display", row.type, row.resolution].filter(Boolean).join(" · ")}</span>
           <span className="destination-route">{route ? `${route.source || "Source needed"} → ${route.destination || "Destination needed"}` : row.routeId ? "Linked route removed" : "Route not linked"}</span>

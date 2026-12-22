@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useIssueReveal } from '../../shared/av-console/issueReveal';
 import { frontOfficeIssueSource } from './issues';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
@@ -37,6 +38,11 @@ export function useFrontOfficePack(host: PackHost): Pack {
   const pendingForms = [...Object.values(clientForm), ...Object.values(venueForm), ...Object.values(jobForm)].some(Boolean) || plan.jobs.some(job => updates[job.id] && JSON.stringify(updates[job.id]) !== JSON.stringify(updateFor(job)));
   const pendingRef = useRef(pendingForms); pendingRef.current = pendingForms;
   const [selected, setSelected] = useState('');
+  useIssueReveal('front-office', detail => {
+    const jobId = detail.recordId.split(':')[0];
+    if (!plan.jobs.some(row => row.id === jobId)) return;
+    setFilter('all'); setSelected(jobId);
+  });
   const [filter, setFilter] = useState('all');
   const [preview, setPreview] = useState<Preview | null>(null);
   const [previewMessage, setPreviewMessage] = useState('Choose a source to preview.');
@@ -165,7 +171,7 @@ export function useFrontOfficePack(host: PackHost): Pack {
     </div> };
     if (type === 'jobs') return { context: `${plan.jobs.length} jobs`, body: <div className="office-scroll" data-web2-scroll tabIndex={0} role="region" aria-label="Job records">
       <label>Filter jobs by stage<select value={filter} onChange={e => setFilter(e.target.value)}><option value="all">All stages</option>{STAGES.map(stage => <option key={stage}>{stage}</option>)}</select></label>
-      {plan.jobs.filter(row => filter === 'all' || row.stage === filter).map(row => <button className="office-job" key={row.id} aria-pressed={job?.id === row.id} onClick={() => { setSelected(row.id); host.show('updates'); }}><strong>{row.name}</strong><span>{row.stage} · {plan.clients.find(c => c.id === row.clientId)?.name} · {plan.venues.find(v => v.id === row.venueId)?.name}</span><small>{row.nextAction || 'No next action'}</small></button>)}
+      {plan.jobs.filter(row => filter === 'all' || row.stage === filter).map(row => <button className="office-job" key={row.id} data-record-id={row.id} aria-pressed={job?.id === row.id} onClick={() => { setSelected(row.id); host.show('updates'); }}><strong>{row.name}</strong><span>{row.stage} · {plan.clients.find(c => c.id === row.clientId)?.name} · {plan.venues.find(v => v.id === row.venueId)?.name}</span><small>{row.nextAction || 'No next action'}</small></button>)}
       {!plan.jobs.length && <p>Create a client and venue, then connect them to a job.</p>}
       <form data-kind={type} onSubmit={event => apply(event, () => addJob(current.current, jobForm.name, jobForm.clientId, jobForm.venueId, jobForm.nextAction), () => setJobForm(blankJob))}><fieldset disabled={!editable}><legend>New job</legend>
         <label>Job name<input required maxLength={500} value={jobForm.name} onChange={e => setJobForm(v => ({ ...v, name: e.target.value }))} /></label>

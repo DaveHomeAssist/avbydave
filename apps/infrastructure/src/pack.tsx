@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useIssueReveal } from '../../shared/av-console/issueReveal';
 import { infrastructureIssueSource } from './issues';
 import { unlinked, unnamed, type JobRef } from '../../shared/av-console/job';
 import type { Panel, View } from '../../shared/av-console/layout';
@@ -26,6 +27,10 @@ export function useInfrastructurePack(host: PackHost): Pack {
   const [problem, setProblem] = useState(Boolean(initial.error));
   // Positions avoid conflating two legacy records that happen to share an ID.
   const [selection, setSelection] = useState<Partial<Record<Kind, number>>>({});
+  useIssueReveal('infrastructure', detail => {
+    const index = plan.records.findIndex(row => row.id === detail.recordId && row.type === detail.panel);
+    if (index >= 0) setSelection(value => ({ ...value, [detail.panel]: index }));
+  });
   const [pending, setPending] = useState<Preview | null>(null);
   const [previewMessage, setPreviewMessage] = useState('Select a JSON file to preview.');
   const [purpose, setPurpose] = useState<'source' | 'backup'>('source');
@@ -133,7 +138,7 @@ export function useInfrastructurePack(host: PackHost): Pack {
       const entries = plan.records.map((row, index) => ({ row, index })).filter(entry => entry.row.type === type);
       const chosen = entries.find(entry => entry.index === selection[type]) || entries[0];
       const row = chosen?.row; const index = chosen?.index ?? -1;
-      return { context: `${entries.length} records`, body: <div className="infra-records" data-web2-scroll tabIndex={0} role="region" aria-label={`${spec.title} records`}>
+      return { context: `${entries.length} records`, body: <div className="infra-records" data-web2-scroll tabIndex={0} role="region" aria-label={`${spec.title} records`} data-record-id={row?.id}>
         <div className="infra-record-actions"><button disabled={!editable} onClick={() => add(type)}>Add {spec.label}</button>{row && <button disabled={!editable} onClick={() => remove(index)}>Remove record</button>}</div>
         {row ? <><label>{spec.title} record<select value={index} onChange={e => setSelection(v => ({ ...v, [type]: Number(e.target.value) }))}>{entries.map(({ row, index }) => <option key={index} value={index}>{row.name.trim() || `Unnamed ${spec.label}`} · {row.status}</option>)}</select></label>
           <fieldset disabled={!editable}><legend>{row.pulled ? (row.pulled.removed ? `Pulled from ${PULL_SOURCES[row.pulled.pack].title} · source removed` : `Pulled from ${PULL_SOURCES[row.pulled.pack].title} · name and ends refresh on the next pull`) : row.sourceRecord ? 'Imported copy · original retained' : 'Independent planning record'}</legend><div className="infra-record-fields">

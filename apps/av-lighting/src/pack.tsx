@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useIssueReveal } from '../../shared/av-console/issueReveal';
 import { lightingIssueSource } from './issues';
 import { unlinked, unnamed, type JobRef } from '../../shared/av-console/job';
 import type { Panel, View } from '../../shared/av-console/layout';
@@ -29,6 +30,10 @@ export function useLightingPack(host: PackHost): Pack {
   const [selection, setSelection] = useState('');
   const selected = plan.items.find(row => row.id === selection) || plan.items[0];
   const [query, setQuery] = useState('');
+  useIssueReveal('lighting', detail => {
+    if (!plan.items.some(row => row.id === detail.recordId)) return;
+    setQuery(''); setSelection(detail.recordId);
+  });
   const [pending, setPending] = useState<Preview | null>(null);
   const [previewMessage, setPreviewMessage] = useState('Select a JSON file to preview.');
   const [purpose, setPurpose] = useState<'source' | 'backup'>('source');
@@ -126,7 +131,7 @@ export function useLightingPack(host: PackHost): Pack {
   function render(type: string, _panel: Panel) {
     if (type === 'fixtures') return { context: `${plan.items.length} fixtures`, body: <div className="lighting-menu" data-web2-scroll role="region" aria-label="Fixture list" tabIndex={0}>
       <button id="addBtn" disabled={!editable} onClick={add}>Add fixture</button><label>Search fixtures<input id="search" value={query} onChange={e => setQuery(e.target.value)} /></label>
-      {plan.items.filter(row => !query.trim() || FIELDS.some(field => row[field].toLowerCase().includes(query.trim().toLowerCase()))).map(row => <button className="lighting-fixture" key={row.id} aria-pressed={selected?.id === row.id} onClick={() => { setSelection(row.id); host.show('details'); }}><strong>{row.unit || 'No unit'} · {row.fixture || 'Unnamed fixture'}</strong><span>{row.position || 'No position'} · U{row.universe || '—'} / {row.address || '—'}</span><small className={hasConflict(row, conflictMap) || row.status === 'issue' ? 'error' : ''}>{hasConflict(row, conflictMap) ? 'Patch conflict' : row.status}</small></button>)}
+      {plan.items.filter(row => !query.trim() || FIELDS.some(field => row[field].toLowerCase().includes(query.trim().toLowerCase()))).map(row => <button className="lighting-fixture" key={row.id} data-record-id={row.id} aria-pressed={selected?.id === row.id} onClick={() => { setSelection(row.id); host.show('details'); }}><strong>{row.unit || 'No unit'} · {row.fixture || 'Unnamed fixture'}</strong><span>{row.position || 'No position'} · U{row.universe || '—'} / {row.address || '—'}</span><small className={hasConflict(row, conflictMap) || row.status === 'issue' ? 'error' : ''}>{hasConflict(row, conflictMap) ? 'Patch conflict' : row.status}</small></button>)}
       {!plan.items.length && <p>No fixtures yet. Add one or review a Lighting Patch or PlotForge import.</p>}
     </div> };
     if (type === 'details') return { context: selected?.unit || 'Select a fixture', body: <div className="lighting-menu" data-web2-scroll role="region" aria-label="Fixture details" tabIndex={0}>{selected ? <>

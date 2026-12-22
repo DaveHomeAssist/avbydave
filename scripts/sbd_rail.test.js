@@ -72,8 +72,19 @@ class FakeElement {
     return this.attributes.has(name);
   }
 
+  removeAttribute(name) {
+    this.attributes.delete(name);
+  }
+
   appendChild(child) {
+    child.parentNode = this;
     this.children.push(child);
+    return child;
+  }
+
+  removeChild(child) {
+    this.children = this.children.filter(item => item !== child);
+    child.parentNode = null;
     return child;
   }
 
@@ -516,6 +527,26 @@ test('default rail gives every entry its own icon and puts badges in the tooltip
   assert.equal(frameSync.getAttribute('title'), 'Frame-sync demo');
   const calculator = entries.find((entry) => entry.getAttribute('data-rail-ref') === 'console:av-calculator');
   assert.equal(iconPaths(calculator), registry.consoles.find((item) => item.id === 'av-calculator').icon.join('|'));
+});
+
+test('issue count badges stay on the Rail entry and name the open count', () => {
+  const { rail, registry } = loadRuntime();
+  const document = new FakeDocument();
+  document.querySelectorAll = function (selector) {
+    return selector === '[data-rail-ref]' ? descendants(this.shell).filter(element => element.getAttribute('data-rail-ref')) : [];
+  };
+  const rendered = rail.render(new FakeElement('div', document), { registry });
+  document.shell = rendered.shell;
+  const lighting = descendants(rendered.shell).find(element => element.getAttribute('data-rail-ref') === 'console:lighting');
+  lighting.querySelector = function (selector) { return descendants(this).find(element => hasClass(element, selector.replace('.', ''))) || null; };
+  lighting.ownerDocument = document;
+  rail.applyIssueCounts(document, { 'console:lighting': 2 });
+  assert.equal(lighting.getAttribute('data-issue-count'), '2');
+  assert.equal(lighting.getAttribute('aria-label'), 'Lighting, 2 open issues');
+  assert.equal(elementsByClass(lighting, 'sbd-rail__issue-count')[0].textContent, '2');
+  rail.applyIssueCounts(document, {});
+  assert.equal(lighting.getAttribute('data-issue-count'), null);
+  assert.equal(elementsByClass(lighting, 'sbd-rail__issue-count').length, 0);
 });
 
 test('section choices survive a new render without touching pins or show data', () => {
