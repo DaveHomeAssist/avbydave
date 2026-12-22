@@ -1,6 +1,8 @@
-import { GEAR_PANELS, GearViewerPanel, gearHref } from './gear-panel/GearViewerPanel';
+import { GEAR_PANELS, gearHref, isGear } from './gear-panel/meta';
 import { carryGearState as carryGear } from './gear-panel/state';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { EquipmentLabMount, panelsNeedEquipmentLab, urlNeedsEquipmentLab } from "./EquipmentLabMount";
+import { placeholderEquipmentLabPack } from "./equipmentLabStub";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { TopicMenu } from "../../shared/av-console/TopicMenu";
 import { ConsoleWorkspace, useConsoleWorkspace } from "../../shared/av-console/Workspace";
@@ -103,6 +105,7 @@ function contextHref(href: string, embed: boolean) {
   return `${target.pathname}${target.search}${target.hash}`;
 }
 const embedHref = (href: string) => contextHref(href, true);
+const GearViewerPanel = lazy(() => import("./gear-panel/GearViewerPanel").then(mod => ({ default: mod.GearViewerPanel })));
 
 export function App() {
   const workspace = useRef<ReturnType<typeof useConsoleWorkspace> | null>(null);
@@ -114,8 +117,13 @@ export function App() {
     panels: () => (workspace.current?.panels || []).filter(panel => appOf(panel.type) === def.id).map(panel => shortOf(panel.type)),
     mode: () => workspace.current?.mode || "desktop",
   }])));
-  // PACKS is a module constant, so this hook order never changes between renders.
-  const packs: Pack[] = PACKS.map(def => def.use(hosts[def.id]));
+  // Other packs stay mounted for the shell lifetime. Equipment Lab loads on demand
+  // so its catalog JSON is not part of the /av/ entry bundle. Hook order stays
+  // stable because the lab pack hook lives in EquipmentLabMount, not this map.
+  const otherPacks: Pack[] = PACKS.filter(def => def.id !== "equipment-lab").map(def => def.use(hosts[def.id]));
+  const labPackRef = useRef<Pack | null>(null);
+  const [labStamp, setLabStamp] = useState("");
+  const [labHeld, setLabHeld] = useState(() => urlNeedsEquipmentLab());
   const library = useMemo(() => [...PACKS.flatMap(packLibrary), ISSUES_PANEL, ...specialistLibrary(), ...GEAR_PANELS], []);
   const chooserIcons = useMemo(() => groupIcons(), []);
   const [initialViews] = useState(() => loadViews(localStorage, defaultViews(PACKS)));
@@ -133,6 +141,10 @@ export function App() {
   workspace.current = ws;
   const activeApp = viewApp(ws.view);
   const activeTool = viewTool(ws.view);
+  const labNeeded = labHeld || urlNeedsEquipmentLab() || panelsNeedEquipmentLab(ws.panels, activeApp);
+  if (labNeeded && !labHeld) setLabHeld(true);
+  const labPack = labNeeded ? (labPackRef.current || placeholderEquipmentLabPack(hosts["equipment-lab"])) : placeholderEquipmentLabPack(hosts["equipment-lab"]);
+  const packs: Pack[] = [...otherPacks, labPack];
   const activePack = packs.find(pack => pack.id === activeApp);
   // The view each application or specialist was last on, so the Rail recalls stored arrangements, not defaults.
   const lastView = useRef<Record<string, string>>({});
@@ -292,8 +304,8 @@ export function App() {
   }
   function renderPanel(type: string, panel: Panel) {
     const app = appOf(type), short = shortOf(type);
-    if (app === "gear" && (short === "ion" || short === "wing" || short === "smartfade1248" || short === "smartfade1248-second")) return {
-      body: <GearViewerPanel viewId={ws.viewId} panelId={panel.id} gear={short} theme={theme === "system" ? systemPalette : theme} />,
+    if (app === "gear" && isGear(short)) return {
+      body: <Suspense fallback={<p className="muted" role="status">Opening 3D viewer…</p>}><GearViewerPanel viewId={ws.viewId} panelId={panel.id} gear={short} theme={theme === "system" ? systemPalette : theme} /></Suspense>,
       context: "Private gear viewer · local practice only",
       actions: <a className="suite-app-open" href={gearHref(short)} target="_blank" rel="noopener noreferrer">Open full</a>,
     };
@@ -508,6 +520,7 @@ export function App() {
       <ConsoleWorkspace compact ws={panelWorkspace} label="AV Suite" quick={quick} render={render} onViewsChange={storeViews} notify={text => setStatus({ app: "", text, error: false })} viewTabs={viewTabs} defaultGroup={activePack?.label || (activeApp === TOOL_PREFIX ? "Show tools" : undefined)} groupIcons={chooserIcons} />
     </main>
     <footer role="status" className={`message ${status.error || activePack?.problem ? "error" : ""}`}>{[offlineLabel, storageLabel, ...(activePack?.recovery.errors || []), status.app ? `${status.app}: ${status.text}` : status.text].join(" ")}</footer>
-    {packs.map(pack => <div key={pack.id} data-pack-dialogs={pack.id}>{pack.dialogs}</div>)}
+    {packs.map(pack => pack.id === "equipment-lab" ? null : <div key={pack.id} data-pack-dialogs={pack.id}>{pack.dialogs}</div>)}
+    {labNeeded && <div data-pack-dialogs="equipment-lab"><EquipmentLabMount host={hosts["equipment-lab"]} packRef={labPackRef} onChange={setLabStamp} /></div>}
   </div>;
 }

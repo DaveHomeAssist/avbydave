@@ -126,6 +126,9 @@
     './equipment-lab/assets/equipment-lab-Viewer.js',
     './equipment-lab/assets/index.css',
     './av/assets/av-suite-Viewer.js',
+    './av/assets/av-suite-loadEquipmentLab.js',
+    './av/assets/av-suite-equipment-lab-data.js',
+    './av/assets/av-suite-GearViewerPanel.js',
     './equipment-lab/runtime/catalog.json',
     './equipment-lab/previews/broadcast-camera-assembly.jpg',
     './equipment-lab/data/models/cartoni.maxima30.reference/cartoni.maxima30.manifest.json',
@@ -541,7 +544,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261222-import-ids',
+    version:'v20261222-lab-lazy',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

@@ -1,4 +1,4 @@
-import { equipmentLabPack } from '../../equipment-lab/src/pack';
+import { equipmentLabPackStub as equipmentLabPack } from './equipmentLabStub';
 import type { PackDef } from "../../shared/av-console/pack";
 import { videoPack } from "../../av-video/src/pack";
 import { audioPack } from "../../av-audio/src/pack";
