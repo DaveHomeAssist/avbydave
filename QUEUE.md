@@ -1,0 +1,165 @@
+# AV by Dave — Queue (Dec 21, 2026 – Jan 4, 2027)
+
+## How to Claim
+- **Sync first:** `git fetch origin && git pull --rebase origin main`, then read this file.
+- **Claim atomically:** pick the highest-priority `open` task whose dependencies are `done`; set `status: claimed`, `claimed_by` (`<agent>:<host-or-bot>`, e.g. `grokbot:tally`, `codex:mickey`, `claude:duncan`), `claimed_at`, `lease_until` (+2h, ET `-05:00`); commit `queue: claim Q-XXX (<agent>)` and push to `main`. One active claim per agent unless tasks are independent.
+- **On push conflict:** `git pull --rebase`; if another agent claimed it, abort and pick the next `open` task. Never force-push or overwrite an active claim. Reclaim only if `lease_until` expired >15 min and the branch/PR has no commits in 30 min.
+- **Finish:** done → `[x]`, `status: done`, proof in `notes:`, commit `queue: complete Q-XXX (<agent>)`. Blocked → `status: blocked`, `claimed_by: none`, blocker in `notes:`. Handoff → push WIP branch, `status: open`, `claimed_by: none`, resume notes + branch.
+- **Guardrails:** merges and deploys are autonomous when green (Dave, Dec 15). Park as `blocked` (never run autonomously): spending money, destructive deletions (incl. leftover branch deletions), external sends, and Notion writes (paused per Dave's Dec 20 security rule). Never remove analytics.
+- Full protocol: `/home/box/Dave/queues/CLAIM-PROTOCOL.md` (Grok Bot box). Source plan: Tally's 2-week queue refresh, Dec 21 2026 (~11:30 PM ET). Canonical live queue is this file.
+
+## Phase 1 — Land and confirm what others depend on (Dec 22 – Dec 23)
+
+- [ ] **Q-001** — Confirm Vite Dependabot alert #2 fix (Owner: Sentinel)
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dependabot alert #2 (critical, GHSA-p4f5-76q4-ffq7, dev dependency) is closed/fixed, resolved Vite in `package-lock.json` is >= 6.4.6 (`package.json` had `"vite": "^6.4.5"`), `npm run verify` and `npm run build` pass, and Deploy Pages on main is green.
+  - `notes:` Sentinel owns this patch; Tally does not duplicate it. Alert #2 still `open` when checked Dec 21 2026, ~11:50 PM ET (main `a8e11c82`).
+
+- [ ] **Q-002** — Live-verify #11 on https://avbydave.com/
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` All three readbacks recorded with the live `sourceCommit` from https://avbydave.com/source.json: (1) https://avbydave.com/blog/ canonical = `https://avbydave.com/blog/`; (2) Equipment Lab list >= 80 px at iPhone 13 landscape (750x342) in `/av/?app=equipment-lab`; (3) published Cartoni checklist carries `favicon.svg`, `favicon.ico`, `apple-touch-icon`.
+  - `notes:` #11 merged Dec 21 2026, 5:16 PM ET (`32fc0247`).
+
+- [ ] **Q-003** — Field Notes single-repo repoint
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave's decision recorded; if retiring: the outside Codex publisher task is identified and targets only `DaveHomeAssist/avbydave`; Matrix updates/removes dual-publish steps in `system-by-dave/docs/engineering-daily.md`; Notion `REF | AV by Dave | Video Engineering Daily` updated once Notion writes resume.
+  - `notes:` needs Dave: retire systembydave.com/demos/engineering-daily/ or keep dual-publishing, and identify outside Codex publisher task. 057 and 058 landed in both repos; both `release.json` identical (latest 058). Legacy files stay in place.
+
+- [ ] **Q-004** — Notion status catch-up on `PRJ | AV by Dave` and `DB | AV by Dave | Issues`
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` `PRJ | AV by Dave` roadmap line (46/50) and Issues rows still marked "Awaiting deploy confirmation" reflect the current state.
+  - `notes:` Notion writes paused per Dave's Dec 20 security rule.
+
+## Phase 2 — Verify the Field Notes publisher on one repo (after Q-003; ~Dec 23 – Dec 29)
+
+- [ ] **Q-005** — Verify Field Note 059 single-repo run + `system-by-dave` clean check + Matrix cleanup handoff
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Field Note 059 lands only in `DaveHomeAssist/avbydave`, checks green, live at `avbydave.com/blog/`, `av-search/catalog.json` updated; `system-by-dave` main has no new commit touching `demos/engineering-daily/`, `docs/engineering-daily.md` or `CHANGELOG.md` since the repoint and `av-search/` is still absent there. Cleanup handoff to Matrix only after both pass and Dave approves deletion. If Dave keeps dual-publishing, record that and drop this task.
+  - `notes:` depends on Q-003 and Dave's deletion approval. No deletion without Dave's yes.
+
+## Phase 3 — Roadmap 46/50 → 50/50 (Venue-Neutral plan; needs Dave's device/time)
+
+- [ ] **Q-006** — Roadmap 46/50 → 49/50 physical phone + screen-reader walkthrough (#1, #44, #48)
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave (or a person with a physical phone and VoiceOver/TalkBack) runs the walkthrough script for #1 Quick projection, #44 Gig entry and #48 Accessibility; each result is recorded; ledger moves to 49/50 if #43 stays open.
+  - `notes:` needs Dave on physical phone + VoiceOver/TalkBack; script ready (plan, Dec 11).
+
+- [ ] **Q-007** — Roadmap #43 Field Kit card packs
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The two proof PDFs are in the paid kit folder, physical print and operator review done, Field Kit page, download page and Console Guide copy updated with previews.
+  - `notes:` held with Field Kit $12 launch pending signed-out Drive access. Price stays $12.
+
+## Phase 4 — Recorded follow-ups from reconciliation and CI (unblocked code work, after Phase 1)
+
+- [ ] **Q-008** — Build fresh `probe_av_offline_transition` fixture pair from `avbydave` history
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The AV offline-update test runs against a new fixture pair taken from `avbydave` history (not the two October commits lost in the split), and passes; `docs/ci-checks.md` "Needs work" entry updated. Adding it to required CI is a separate decision.
+  - `notes:` Source: `docs/ci-checks.md` ("the AV offline-update test (probe_av_offline_transition) was pinned to two October commits that do not exist after the history split and needs a fresh fixture pair"). The probe script is not in `DaveHomeAssist/avbydave` (absent from main tree and code search, Dec 21 2026); it was added in `system-by-dave` commit `80589d53` (Oct 7 2026) as `scripts/probe_av_offline_transition.mjs`. Matrix keeps `system-by-dave`: read only, copy the probe into `avbydave` rather than editing there. Target fixture files: `js/av-offline.js`, `av-suite-worker.js`.
+
+- [ ] **Q-009** — Fix show-board viewport probe (`data-av-viewport`) and first-visit explainer probe (320 px Hide button 44 px target)
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` `scripts/probe_show_board_viewport.cjs` no longer waits on a `data-av-viewport` marker the page does not set (probe updated or marker restored) and passes; `scripts/launch/probe_home_explainer.mjs` (`npm run probe:home-explainer`) passes on hosted Chrome with the 320 px Hide button a visible 44 px target; `docs/ci-checks.md` updated.
+  - `notes:` Both listed "needs work" in `docs/ci-checks.md`.
+
+- [ ] **Q-010** — "All issues" panel follow-ups
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` In the order listed in `docs/all-issues.md` "Not built yet": (1) selecting the exact source row after opening its panel; (2) a count badge on each Rail entry; (3) a standalone log for problems with no source row. Each covered by `apps/av-suite/src/issues.test.ts` / `npm run test:av-issues-panel-browser`, checks green, deployed.
+  - `notes:` Reconciliation D leftovers.
+
+- [ ] **Q-011** — `/av/` load speed: lazy-load Equipment Lab gear JSON and re-measure PSI mobile
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Equipment Lab data is lazy-loaded out of the ~1.57 MB `/av/` entry bundle (~40% Equipment Lab gear JSON), checks green, deployed, and PSI mobile for `/av/` re-measured with before/after recorded.
+  - `notes:` Issue Backlog row "In progress" (Dec 18). /av/ LCP is the status footer waiting on the entry bundle.
+
+- [ ] **Q-012** — C5 Console Guide → Equipment Lab link
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave's decision recorded; if linking, Console Guide links to Equipment Lab and the link is verified live.
+  - `notes:` needs Dave: Ion Xe vs classic Ion (Console Guide desk list has Ion Xe; Lab models the classic Ion). Whether to link the family or leave it.
+
+- [ ] **Q-013** — Job relink rename behavior
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave's decision recorded in `docs/job-links.md`; code only after that.
+  - `notes:` needs Dave: offer rename on relink to second job or keep current name.
+
+## Phase 5 — Backlog hygiene and lower-priority items (if capacity remains)
+
+- [ ] **Q-014** — Re-verify pre-split `DB | AvByDave | Issue Backlog` rows against live `avbydave.com`
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` A read-only verification report lists each open pre-split row (e.g. demos hub overflow, `storage.persist()`, accessibility re-check, LED Wall TBT, tablet 720–1099 px drag/resize) as done / still-open / not applicable on live `avbydave.com`, with evidence.
+  - `notes:` Proposed in the refresh. Read-only verification report; Notion write-back held (Dec 20 Notion hold).
+
+- [ ] **Q-015** — Held-for-Dave backlog rows
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave decides each row: PixelForge domain ownership (GitHub PixelForge #92), production error collection (DIAG-1), beehiiv subscribe URL, DMARC/CAA/security.txt (registrar access), rollback runbook/required checks on main (branch protection approval).
+  - `notes:` No action until Dave decides. Analytics row stays as is (never remove analytics; analytics decisions are Dave's).
+
+## Held / later (not in this window unless Dave lifts the hold)
+- Signal Path course (hold).
+- Field Kit $12 launch (hold, pending signed-out Drive access).
+- Deleting leftover branches `verify/avbd-field-note-056/057/058`, `fix/equipment-lab-landscape-list` (needs Dave's yes).
+- `system-by-dave` Field Notes file deletion (Matrix; needs Dave's deletion approval, see Q-005).
+
+## Conflicts and notes
+- LED viewing rule (B4): the Issues row says Dave must pick between the LED Wall Calculator rule and the Field Kit acuity rule, but `c56e7a09` (Dec 21, 8:58 PM ET, Claude) moved the LED Wall Calculator to the Field Kit acuity figure (pitch × 3438 mm). Not confirmed whether Dave chose that; flag, don't re-ask until checked.
+- Out of Tally's lane, listed only: systembydave.com header/"moved" pages (Matrix), Throwline engine loading (3D bot).
+- Capacity/ownership: no capacity stated in any source; the two-week fit is an estimate. Ownership: Tally for avbydave.com; Sentinel for the Vite patch; Matrix for `system-by-dave` files; the Field Notes publisher is an outside Codex task.
