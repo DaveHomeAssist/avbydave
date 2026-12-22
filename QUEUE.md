@@ -93,9 +93,9 @@
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-22T00:02:00-05:00`
   - `lease_until:` `2026-12-22T02:02:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/14`
   - `done_when:` `scripts/probe_show_board_viewport.cjs` no longer waits on a `data-av-viewport` marker the page does not set (probe updated or marker restored) and passes; `scripts/launch/probe_home_explainer.mjs` (`npm run probe:home-explainer`) passes on hosted Chrome with the 320 px Hide button a visible 44 px target; `docs/ci-checks.md` updated.
-  - `notes:` Both listed "needs work" in `docs/ci-checks.md`. Claimed for cloud agent execution by grokbot:tally.
+  - `notes:` PR #14 open (`94eb5f09`), Codex review clean (0 findings), local probes + verify + build + browser tests passed; waiting on hosted `contract` CI run `50978478429` queued behind PR #13's main deploy.
 
 - [ ] **Q-010** — "All issues" panel follow-ups
   - `status:` `open`
@@ -136,13 +136,13 @@
 ## Phase 5 — Backlog hygiene and lower-priority items (if capacity remains)
 
 - [ ] **Q-014** — Re-verify pre-split `DB | AvByDave | Issue Backlog` rows against live `avbydave.com`
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-22T00:13:00-05:00`
+  - `lease_until:` `2026-12-22T02:13:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` A read-only verification report lists each open pre-split row (e.g. demos hub overflow, `storage.persist()`, accessibility re-check, LED Wall TBT, tablet 720–1099 px drag/resize) as done / still-open / not applicable on live `avbydave.com`, with evidence.
-  - `notes:` Proposed in the refresh. Read-only verification report; Notion write-back held (Dec 20 Notion hold).
+  - `notes:` Claimed by grokbot:tally (independent read-only audit while PR #14 CI clears). Notion write-back remains held (Dec 20 Notion hold).
 
 - [ ] **Q-015** — Held-for-Dave backlog rows
   - `status:` `blocked`
