@@ -128,26 +128,26 @@ try {
   const legacyKeys=['power-plan.v1','network-plan.v1','cable-plan.v1'];
   for(let i=0;i<sources.length;i++){
     const raw=JSON.stringify(sources[i]); await imports.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key:legacyKeys[i],raw});
-    await quick(imports,'Project'); await button(imports,'Import source').click(); await imports.locator('#importFile').setInputFiles(jsonFile(sources[i]));
-    await imports.locator('#confirmImport:enabled').waitFor();
-    if(i===0){await button(imports,'Close import').click(); assert.equal(await read(imports),null); await button(imports,'Import source').click(); await imports.locator('#importFile').setInputFiles(jsonFile(sources[i]));}
-    await imports.locator('#confirmImport').click(); assert.equal(await read(imports),null); assert.equal(await read(imports,legacyKeys[i]),raw);
+    await quick(imports,'Project'); await button(imports,'Import source').click(); await imports.locator('#infraImportFile').setInputFiles(jsonFile(sources[i]));
+    await imports.locator('#infraConfirmImport:enabled').waitFor();
+    if(i===0){await button(imports,'Close import').click(); assert.equal(await read(imports),null); await button(imports,'Import source').click(); await imports.locator('#infraImportFile').setInputFiles(jsonFile(sources[i]));}
+    await imports.locator('#infraConfirmImport').click(); assert.equal(await read(imports),null); assert.equal(await read(imports,legacyKeys[i]),raw);
   }
   await save(imports); const copied=JSON.parse(await read(imports)); assert.equal(copied.records.length,22); assert.deepEqual(copied.legacySources,sources);
   await quick(imports,'Project'); await button(imports,'Import source').click();
-  await imports.locator('#importFile').setInputFiles(jsonFile({schema:'unknown'})); await imports.getByText(/Import rejected:/).waitFor();
-  assert.equal(await imports.locator('#confirmImport').isDisabled(),true); assert.deepEqual(JSON.parse(await read(imports)),copied);
-  await imports.locator('#importFile').setInputFiles(jsonFile({schema:sources[1].schema,devices:[null]})); await imports.getByText(/Invalid legacy record/).waitFor();
+  await imports.locator('#infraImportFile').setInputFiles(jsonFile({schema:'unknown'})); await imports.getByText(/Import rejected:/).waitFor();
+  assert.equal(await imports.locator('#infraConfirmImport').isDisabled(),true); assert.deepEqual(JSON.parse(await read(imports)),copied);
+  await imports.locator('#infraImportFile').setInputFiles(jsonFile({schema:sources[1].schema,devices:[null]})); await imports.getByText(/Invalid legacy record/).waitFor();
   assert.deepEqual(JSON.parse(await read(imports)),copied); await button(imports,'Close import').click();
   await quick(imports,'Project'); await button(imports,'Restore backup').click();
-  await imports.locator('#importFile').setInputFiles(jsonFile({...copied,records:[{id:'x',type:'power',name:'bad',status:'',issue:{}}]}));
-  await imports.getByText(/Import rejected:/).waitFor(); assert.equal(await imports.locator('#confirmImport').isDisabled(),true);
-  await imports.locator('#importFile').setInputFiles(jsonFile({...copied,records:Array.from({length:2001},(_,i)=>({id:String(i),type:'power',name:'C',status:'planned'}))}));
+  await imports.locator('#infraImportFile').setInputFiles(jsonFile({...copied,records:[{id:'x',type:'power',name:'bad',status:'',issue:{}}]}));
+  await imports.getByText(/Import rejected:/).waitFor(); assert.equal(await imports.locator('#infraConfirmImport').isDisabled(),true);
+  await imports.locator('#infraImportFile').setInputFiles(jsonFile({...copied,records:Array.from({length:2001},(_,i)=>({id:String(i),type:'power',name:'C',status:'planned'}))}));
   await imports.getByText(/supported size/).waitFor(); assert.deepEqual(JSON.parse(await read(imports)),copied);
-  await imports.locator('#importFile').setInputFiles(jsonFile({...copied,workspace:{version:99,views:[]}})); await imports.getByText(/Import rejected:/).waitFor();
-  await imports.locator('#importFile').setInputFiles(jsonFile(copied)); await imports.locator('#confirmImport:enabled').waitFor();
+  await imports.locator('#infraImportFile').setInputFiles(jsonFile({...copied,workspace:{version:99,views:[]}})); await imports.getByText(/Import rejected:/).waitFor();
+  await imports.locator('#infraImportFile').setInputFiles(jsonFile(copied)); await imports.locator('#infraConfirmImport:enabled').waitFor();
   await imports.evaluate(key=>localStorage.setItem(key,'{"changed":"other tab"}'),KEY);
-  await imports.locator('#confirmImport').click(); await imports.getByText(/Plan changed after preview/).waitFor();
+  await imports.locator('#infraConfirmImport').click(); await imports.getByText(/Plan changed after preview/).waitFor();
   assert.equal(await read(imports),'{"changed":"other tab"}'); await button(imports,'Close import').click();
   assert.deepEqual(await exportPlan(imports),copied);
   pass('three legacy imports and originals, cancel, malformed/oversized/unknown-workspace rejection, stale preview and exportable work');
@@ -171,7 +171,7 @@ try {
   const damaged=(await fresh()).page; await damaged.evaluate(key=>localStorage.setItem(key,'{unreadable original'),KEY); await damaged.reload();
   await quick(damaged,'Project'); const originalDownload=damaged.waitForEvent('download'); await button(damaged,'Download unreadable original').click();
   assert.equal(await readFile(await (await originalDownload).path(),'utf8'),'{unreadable original');
-  await button(damaged,'Restore backup').click(); await damaged.locator('#importFile').setInputFiles(jsonFile(fixture)); await damaged.locator('#confirmImport').click();
+  await button(damaged,'Restore backup').click(); await damaged.locator('#infraImportFile').setInputFiles(jsonFile(fixture)); await damaged.locator('#infraConfirmImport').click();
   assert.equal(await read(damaged),'{unreadable original'); await save(damaged);
   assert.equal(await damaged.evaluate(()=>Object.keys(localStorage).filter(key=>key.startsWith('sbd.infrastructure.recovery.')).map(key=>localStorage.getItem(key)).includes('{unreadable original')),true);
   assert.deepEqual(JSON.parse(await read(damaged)),fixture);
@@ -208,7 +208,7 @@ try {
         if(type==='issues')await reachable(area.locator('.infra-issue').last());
         if(type==='document'){await reachable(page.getByLabel('Plan name'));await reachable(button(page,'Import source'));await reachable(button(area,'Export JSON'));await reachable(button(page,'Restore backup'));}
       }
-      await button(page,'Restore backup').click(); await reachable(page.locator('#importFile')); await reachable(page.locator('#confirmImport')); await button(page,'Close import').click();
+      await button(page,'Restore backup').click(); await reachable(page.locator('#infraImportFile')); await reachable(page.locator('#infraConfirmImport')); await button(page,'Close import').click();
       if(size.height<500){await button(page,'Infrastructure controls').click();await reachable(page.locator('#saveBtn'));await reachable(button(page,'Back to panels'));await button(page,'Back to panels').click();}
       await quick(page,'Power'); if([320,375,1024,1440,3840].includes(size.width))await page.screenshot({path:join(output,'infra-'+theme+'-'+size.width+'.png')});
     }

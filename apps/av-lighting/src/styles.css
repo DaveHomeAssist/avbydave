@@ -59,7 +59,7 @@ legend { font-size: 12px; color: var(--av-muted); }
 .lighting-dialog > header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0; }
 .lighting-dialog > header h2 { font-size: 17px; }
 .lighting-dialog > button { flex-shrink: 0; }
-#importPreview { padding: 10px; border: 1px solid var(--av-accent-line); background: var(--av-accent-soft); border-radius: 5px; font-size: 12px; }
+#lightingImportPreview { padding: 10px; border: 1px solid var(--av-accent-line); background: var(--av-accent-soft); border-radius: 5px; font-size: 12px; }
 .lighting-controls { width: min(600px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 8px; color: var(--av-text); background: var(--av-surface); border: 1px solid var(--av-line-strong); border-radius: 8px; }
 .lighting-controls .lighting-header { flex-wrap: wrap; }
 .lighting-controls > button { width: 100%; }
@@ -120,7 +120,7 @@ legend { font-size: 12px; color: var(--av-muted); }
 .lighting-link { display: flex; align-items: center; min-height: 44px; padding: 8px; border: 1px solid var(--av-line); border-radius: 5px; }
 .lighting-import-body { flex: 1; min-height: 0; min-width: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; padding: 10px; }
 .lighting-import-body > * { flex-shrink: 0; }
-#importPreview ul { padding-left: 20px; } #importPreview li { margin-bottom: 10px; overflow-wrap: anywhere; } #importPreview span { display: block; }
+#lightingImportPreview ul { padding-left: 20px; } #lightingImportPreview li { margin-bottom: 10px; overflow-wrap: anywhere; } #lightingImportPreview span { display: block; }
 .error { color: var(--av-danger); }
 @container (max-width: 460px) { .lighting-fields { grid-template-columns: 1fr; } }
 @media (max-height: 500px) { .lighting-fields { grid-template-columns: 1fr; } .lighting-import-body { padding: 4px; } }

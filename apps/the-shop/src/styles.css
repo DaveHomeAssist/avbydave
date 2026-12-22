@@ -64,10 +64,10 @@ legend { font-size: 12px; color: var(--av-muted); }
 .shop-dialog > button { flex-shrink: 0; }
 .shop-import-body { display: flex; flex-direction: column; gap: 12px; }
 .shop-import-body > * { flex-shrink: 0; }
-#importPreview { padding: 10px; border: 1px solid var(--av-accent-line); background: var(--av-accent-soft); border-radius: 5px; font-size: 12px; }
-#importPreview ul { padding-left: 20px; }
-#importPreview li { margin-bottom: 10px; overflow-wrap: anywhere; }
-#importPreview span { display: block; color: var(--av-muted); }
+#shopImportPreview { padding: 10px; border: 1px solid var(--av-accent-line); background: var(--av-accent-soft); border-radius: 5px; font-size: 12px; }
+#shopImportPreview ul { padding-left: 20px; }
+#shopImportPreview li { margin-bottom: 10px; overflow-wrap: anywhere; }
+#shopImportPreview span { display: block; color: var(--av-muted); }
 .shop-controls { width: min(600px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 8px; color: var(--av-text); background: var(--av-surface); border: 1px solid var(--av-line-strong); border-radius: 8px; }
 .shop-controls .shop-header { flex-wrap: wrap; }
 .shop-controls > button { width: 100%; }

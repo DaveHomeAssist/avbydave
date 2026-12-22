@@ -117,16 +117,16 @@ test('broadcast checklist persists by show across six phases and prints the sele
   const importAdvance = async () => {
     await recallPanel(office, 'Project');
     await office.getByRole('button', { name: 'Import Show Advance', exact: true }).click();
-    await office.locator('dialog.office-dialog #importFile').setInputFiles({ name: 'show-advance-broadcast.json', mimeType: 'application/json', buffer: Buffer.from(advanceRaw) });
+    await office.locator('dialog.office-dialog #officeImportFile').setInputFiles({ name: 'show-advance-broadcast.json', mimeType: 'application/json', buffer: Buffer.from(advanceRaw) });
   };
   await importAdvance();
   const review = office.locator('dialog.office-dialog');
-  await review.locator('#confirmImport:enabled').waitFor();
+  await review.locator('#officeConfirmImport:enabled').waitFor();
   await review.getByLabel('Bind client').selectOption('');
   await review.getByLabel('New client name').fill('Synthetic client');
   await review.getByLabel('Bind venue').selectOption('');
   await review.getByLabel('New venue name').fill('Synthetic studio');
-  await review.locator('#confirmImport').click();
+  await review.locator('#officeConfirmImport').click();
   await office.getByText('Copied Show Advance').first().waitFor();
   await importAdvance();
   await office.getByText(/already copied/).first().waitFor();

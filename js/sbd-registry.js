@@ -541,7 +541,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261222-led-acuity',
+    version:'v20261222-import-ids',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

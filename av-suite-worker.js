@@ -39,6 +39,7 @@ importScripts('./js/sbd-registry.js');
 // December 20: cache the console bundle with Show Control cue ids kept across a rebuild from the same source.
 // December 20: cache the console bundle with the shared flow canvas under Video and Audio signal flow.
 // December 22: cache the formula core, LED Wall Calculator and console bundle with the single LED viewing model (1 m per mm minimum, acuity distance).
+// December 22: cache the console bundle with per-pack import control ids (no duplicate importFile).
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

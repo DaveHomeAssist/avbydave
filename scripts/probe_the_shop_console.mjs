@@ -182,7 +182,7 @@ try {
         if (type === 'inspector') { await reachable(page.getByLabel('Packed quantity', { exact: true })); await reachable(button(page, 'Apply changes')); }
         if (type === 'document') { await reachable(page.getByLabel('Plan name')); await reachable(button(page, 'Import source')); await reachable(button(panel(page, type), 'Export JSON')); await reachable(button(page, 'Restore backup')); }
       }
-      await button(page, 'Restore backup').click(); await reachable(page.locator('#sourceKind')); await reachable(page.locator('#importFile')); await reachable(button(page, 'Add previewed rows')); await button(page, 'Close import').click();
+      await button(page, 'Restore backup').click(); await reachable(page.locator('#sourceKind')); await reachable(page.locator('#shopImportFile')); await reachable(button(page, 'Add previewed rows')); await button(page, 'Close import').click();
       if (size.height < 500) { await button(page, 'Shop controls').click(); await reachable(page.locator('#saveBtn')); await reachable(button(page, 'Back to panels')); await button(page, 'Back to panels').click(); }
       await quick(page, 'Worklist'); if ([320, 375, 1024, 1440, 3840].includes(size.width)) await page.screenshot({ path: join(output, `shop-${theme}-${size.width}.png`) });
     }

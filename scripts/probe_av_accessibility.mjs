@@ -29,7 +29,16 @@ try {
         const response = await page.goto(new URL(route, server.base).href, { waitUntil: 'load' });
         assert.ok(response?.ok(), 'Entry must return a successful HTTP response');
         await page.waitForFunction(() => Boolean(document.body?.innerText.trim()));
-        if (route.startsWith('av/?app=')) await page.locator('.console-panel').first().waitFor();
+        if (route.startsWith('av/?app=')) {
+          await page.locator('.console-panel').first().waitFor();
+          // Every pack's dialogs stay mounted in the console, so import controls need pack-specific ids.
+          const repeated = await page.evaluate(() => {
+            const seen = new Map();
+            for (const el of document.querySelectorAll('input[type=file][id], [id$="ImportPreview"], [id$="ConfirmImport"], [id$="ImportBtn"]')) seen.set(el.id, (seen.get(el.id) || 0) + 1);
+            return [...seen].filter(([, count]) => count > 1).map(([id]) => id);
+          });
+          if (repeated.length) failures.push({ route, width, height, error: 'Repeated import control ids: ' + repeated.join(', ') });
+        }
         await page.evaluate(() => document.fonts.ready);
         await page.addScriptTag({ path: axePath });
         const violations = await page.evaluate(async tags => {
