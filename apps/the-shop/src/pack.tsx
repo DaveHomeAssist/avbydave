@@ -52,7 +52,7 @@ export function useShopPack(host: PackHost): Pack {
     if (!row) return;
     setPhase('all'); setStatus('all'); setSearch('');
     if (selected !== row.id && !mayLeaveItem()) return;
-    setSelected(row.id); setEdit(editItem(row)); setCountError('');
+    if (selected !== row.id || !edit) { setSelected(row.id); setEdit(editItem(row)); setCountError(''); }
   });
   const [context] = useState(() => showContext());
   const editable = !blocked || recoveryAuthorized;

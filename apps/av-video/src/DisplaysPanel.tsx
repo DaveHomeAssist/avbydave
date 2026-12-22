@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useIssueReveal } from "../../shared/av-console/issueReveal";
 import { PresetSelect } from "./PresetSelect";
 import { Display, displayFields, displayGaps, displayName, displaysCsv, newDisplay, projectionFields, suggestedRoutes } from "./displays";
 import { uid, VideoDocument } from "./model";
@@ -20,7 +21,7 @@ export function DisplaysPanel({ doc, selected, onSelect, onChange, onFinish, onR
   const add = (kind: Display["kind"]) => { const next = newDisplay(kind); onChange({ ...doc, displays: [...doc.displays, next] }); setQuery(""); setKind("all"); choose(next.id); };
   const edit = (field: keyof Display, value: string, typing = false) => onChange({ ...doc, displays: doc.displays.map(row => row.id === selected ? { ...row, [field]: value } : row) }, typing ? `display:${selected}:${field}` : undefined);
   const visible = doc.displays.filter(row => (kind === "all" || row.kind === kind) && [...(row.kind === "display" ? displayFields : projectionFields)].filter(field => doc.modules.backups || field !== "backup").map(field => row[field]).join(" ").toLowerCase().includes(query.toLowerCase()));
-  useEffect(() => { if (selected && item && !visible.some(row => row.id === selected)) { setQuery(""); setKind("all"); } }, [selected, item, visible]);
+  useIssueReveal("video", detail => { if (detail.panel === "displays") { setQuery(""); setKind("all"); } });
   const [jobs, setJobs] = useState<{ name: string; raw: string }[]>([]);
   const [job, setJob] = useState(0);
   const read = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };

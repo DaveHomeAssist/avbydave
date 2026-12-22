@@ -130,6 +130,8 @@ describe("combined issues", () => {
     expect(standaloneIssues(resolved)).toEqual([]);
     expect(resolved.items[0].resolved).toBe(true);
     expect(removeStandalone(resolved, added.items[0].id).items).toEqual([]);
+    const full = { version: 1 as const, items: Array.from({ length: 200 }, (_, index) => ({ id: `r${index}`, title: `Resolved ${index}`, severity: "watch" as const, status: "watch", resolved: true })) };
+    expect(addStandalone(full, { title: "New open issue", severity: "blocking" }).items.filter(item => !item.resolved)).toHaveLength(1);
     const store: Record<string, string> = {};
     const raw = writeStandalone({ getItem: key => store[key] ?? null, setItem: (key, value) => { store[key] = value; } }, added, null);
     expect(store[STANDALONE_KEY]).toBe(raw);

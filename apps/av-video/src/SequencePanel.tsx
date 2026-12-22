@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useIssueReveal } from "../../shared/av-console/issueReveal";
 import { PresetSelect } from "./PresetSelect";
 import { moveSequence, SequenceRecord, sequenceCsv } from "./sequences";
 import type { VideoDocument } from "./model";
@@ -18,7 +19,7 @@ export function SequencePanel<T extends SequenceRecord>({ family, rows, fields, 
   const item = rows.find(row => row.id === selected);
   const choose = (id: string) => { onSelect(id); setDetail(true); };
   const visible = rows.filter(row => (status === "all" || row.status === status) && fields.filter(field => doc.modules.backups || field !== "backup").map(field => row[field]).join(" ").toLowerCase().includes(query.toLowerCase()));
-  useEffect(() => { if (selected && item && !visible.some(row => row.id === selected)) { setQuery(""); setStatus("all"); } }, [selected, item, visible]);
+  useIssueReveal("video", detail => { if (detail.panel === family) { setQuery(""); setStatus("all"); } });
   const next = rows.find(row => camera ? row.status !== "taken" : row.status === "ready");
   const linked = doc.routes.find(route => route.id === item?.routeId);
   const setField = (key: keyof T & string, value: string, typing = false) => onChange(rows.map(row => row.id === selected ? { ...row, [key]: value } : row), typing ? `${family}:${selected}:${key}` : undefined);

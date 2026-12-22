@@ -81,10 +81,11 @@ export function standaloneIssues(log: StandaloneLog): Issue[] {
 export function addStandalone(log: StandaloneLog, input: { title: string; severity: Severity; owner?: string; detail?: string; jobId?: string }): StandaloneLog {
   const title = word(input.title, 300);
   if (!title) throw new Error("A standalone issue needs a title.");
-  if (log.items.length >= MAX_ITEMS) throw new Error("The standalone issue log already has 200 items. Remove one before adding another.");
+  const kept = log.items.length >= MAX_ITEMS ? log.items.filter(item => !item.resolved) : log.items;
+  if (kept.length >= MAX_ITEMS) throw new Error("The standalone issue log already has 200 open items. Remove one before adding another.");
   const item = cleanItem({ id: crypto.randomUUID(), title, severity: input.severity, status: input.severity === "blocking" ? "issue" : "watch", owner: input.owner, detail: input.detail, jobId: input.jobId });
   if (!item) throw new Error("A standalone issue needs a title.");
-  return { version: VERSION, items: [item, ...log.items] };
+  return { version: VERSION, items: [item, ...kept] };
 }
 
 export function resolveStandalone(log: StandaloneLog, id: string): StandaloneLog {

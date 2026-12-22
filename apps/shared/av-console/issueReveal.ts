@@ -9,9 +9,11 @@ export function revealIssueRecord(detail: IssueRevealDetail) {
   window.dispatchEvent(new CustomEvent<IssueRevealDetail>(ISSUE_REVEAL_EVENT, { detail }));
 }
 
-export function focusIssueRecord(recordId: string, scope: ParentNode = document): boolean {
+export function focusIssueRecord(recordId: string, scope: ParentNode = document, panel?: string): boolean {
   if (!recordId || typeof CSS === "undefined" || typeof CSS.escape !== "function") return false;
-  const match = (id: string) => scope.querySelector<HTMLElement>(`[data-record-id="${CSS.escape(id)}"]`);
+  const root = panel ? scope.querySelector(`[data-panel="${CSS.escape(panel)}"]`) : scope;
+  if (!root) return false;
+  const match = (id: string) => root.querySelector<HTMLElement>(`[data-record-id="${CSS.escape(id)}"]`);
   const node = match(recordId) || (recordId.includes(":") ? match(recordId.slice(0, recordId.indexOf(":"))) : null);
   if (!node) return false;
   for (const previous of Array.from(document.querySelectorAll(".is-issue-source"))) previous.classList.remove("is-issue-source");
@@ -31,7 +33,7 @@ export function useIssueReveal(pack: string, onReveal: (detail: IssueRevealDetai
       if (!detail || detail.pack !== pack || typeof detail.recordId !== "string" || !detail.recordId) return;
       handler.current(detail);
       const attempt = (left: number) => {
-        if (focusIssueRecord(detail.recordId) || left <= 0) return;
+        if (focusIssueRecord(detail.recordId, document, detail.panel) || left <= 0) return;
         requestAnimationFrame(() => attempt(left - 1));
       };
       requestAnimationFrame(() => attempt(12));
