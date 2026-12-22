@@ -97,23 +97,23 @@
   - `done_when:` `scripts/probe_show_board_viewport.cjs` no longer waits on a `data-av-viewport` marker the page does not set (probe updated or marker restored) and passes; `scripts/launch/probe_home_explainer.mjs` (`npm run probe:home-explainer`) passes on hosted Chrome with the 320 px Hide button a visible 44 px target; `docs/ci-checks.md` updated.
   - `notes:` Merged Dec 22 2026, 12:17 AM ET (`ca4bde6360ba4b3c1268d11d8cbe276883a425d7`, PR #14). Updated `scripts/probe_show_board_viewport.cjs` to follow `/show-board.html` → `/av/?app=show-ops` Show board at 375×812 (no retired `data-av-viewport`), updated `apps/av-suite/src/shell.css` + rebuilt `av/assets/av-suite.css` so `.suite-intro__actions` wraps with `min-width: 44px` at 320 px, tightened `probe_home_explainer.mjs` to check width >= 44 px too, and updated `docs/ci-checks.md` + `docs/show-board.md`. Verified: both probes PASS (Chromium + Chrome), `npm run verify`, `npm run build` (846 files), `test:av-home-browser`, `test:show-ops-browser`, hosted `contract` CI green (`50978478429`), Codex review clean (0 findings).
 
-- [ ] **Q-010** — "All issues" panel follow-ups
-  - `status:` `claimed`
+- [x] **Q-010** — "All issues" panel follow-ups
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-22T00:18:00-05:00`
   - `lease_until:` `2026-12-22T02:18:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/15`
   - `done_when:` In the order listed in `docs/all-issues.md` "Not built yet": (1) selecting the exact source row after opening its panel; (2) a count badge on each Rail entry; (3) a standalone log for problems with no source row. Each covered by `apps/av-suite/src/issues.test.ts` / `npm run test:av-issues-panel-browser`, checks green, deployed.
-  - `notes:` Reconciliation D leftovers. Claimed by grokbot:tally for cloud agent execution.
+  - `notes:` Merged Dec 22 2026, 12:32 AM ET (`4cdaaf4142eab7d7d1cb438238dfcd03a17be6b9`, PR #15). Implemented (1) source-row reveal + focus/highlight across panels (preserving pending Shop edits, scoping focus to requested panel, clearing Video filters only on explicit reveal), (2) Rail department open-issue count badges within 44 px target using theme tokens, and (3) versioned standalone log `sbd.avSuite.issues.v1` with resolved-entry pruning at the 200-item cap. Verified: panel typechecks & unit tests, `build:av-suite` + all 8 department builds (`git diff --exit-code` clean), `test:av-issues-panel-browser`, `npm run verify`, `npm run build`, hosted `contract` CI green (`50981443095`), all 4 Codex review findings addressed.
 
 - [ ] **Q-011** — `/av/` load speed: lazy-load Equipment Lab gear JSON and re-measure PSI mobile
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-22T00:32:00-05:00`
+  - `lease_until:` `2026-12-22T02:32:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Equipment Lab data is lazy-loaded out of the ~1.57 MB `/av/` entry bundle (~40% Equipment Lab gear JSON), checks green, deployed, and PSI mobile for `/av/` re-measured with before/after recorded.
-  - `notes:` Issue Backlog row "In progress" (Dec 18). /av/ LCP is the status footer waiting on the entry bundle.
+  - `notes:` Issue Backlog row "In progress" (Dec 18). /av/ LCP is the status footer waiting on the entry bundle. Claimed by grokbot:tally for cloud agent execution.
 
 - [ ] **Q-012** — C5 Console Guide → Equipment Lab link
   - `status:` `blocked`
