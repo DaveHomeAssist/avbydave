@@ -19,14 +19,14 @@
   - `done_when:` Dependabot alert #2 (critical, GHSA-p4f5-76q4-ffq7, dev dependency) is closed/fixed, resolved Vite in `package-lock.json` is >= 6.4.6 (`package.json` had `"vite": "^6.4.5"`), `npm run verify` and `npm run build` pass, and Deploy Pages on main is green.
   - `notes:` Sentinel owns this patch; Tally does not duplicate it. Alert #2 still `open` when checked Dec 21 2026, ~11:50 PM ET (main `a8e11c82`).
 
-- [ ] **Q-002** — Live-verify #11 on https://avbydave.com/
-  - `status:` `claimed`
+- [x] **Q-002** — Live-verify #11 on https://avbydave.com/
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-21T23:48:36-05:00`
   - `lease_until:` `2026-12-22T01:48:36-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` All three readbacks recorded with the live `sourceCommit` from https://avbydave.com/source.json: (1) https://avbydave.com/blog/ canonical = `https://avbydave.com/blog/`; (2) Equipment Lab list >= 80 px at iPhone 13 landscape (750x342) in `/av/?app=equipment-lab`; (3) published Cartoni checklist carries `favicon.svg`, `favicon.ico`, `apple-touch-icon`.
-  - `notes:` #11 merged Dec 21 2026, 5:16 PM ET (`32fc0247`).
+  `notes:` Verified live Dec 21 2026, 11:49 PM ET by grokbot:tally. Live `sourceCommit` `a8e11c82c1fe6c5cc6aa034af0b6f478ca4b8fa5` (https://avbydave.com/source.json). (1) PASS: https://avbydave.com/blog/ has `<link rel="canonical" href="https://avbydave.com/blog/">` and `og:url` `https://avbydave.com/blog/`. (2) PASS: headless Chromium (Playwright) at 750x342, iPhone UA, `/av/?app=equipment-lab`: `.lab-list` height 101 px (clientHeight 101, scrollHeight 2502, 46 cards, 2 visible), visible and fully in viewport; `.lab-library` rows `63px 101px`. (3) PASS: published Cartoni checklists https://avbydave.com/equipment-lab/data/models/cartoni.maxima30.reference/checklist.html and https://avbydave.com/equipment-lab/viewers/ion/camera/assets/cartoni.maxima30.reference/checklist.html both link `/favicon.svg`, `/favicon.ico`, `/apple-touch-icon.png`; all three icons return 200. #11 merged Dec 21 2026, 5:16 PM ET (`32fc0247`).
 
 - [ ] **Q-003** — Field Notes single-repo repoint
   - `status:` `blocked`
