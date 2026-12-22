@@ -135,14 +135,14 @@
 
 ## Phase 5 — Backlog hygiene and lower-priority items (if capacity remains)
 
-- [ ] **Q-014** — Re-verify pre-split `DB | AvByDave | Issue Backlog` rows against live `avbydave.com`
-  - `status:` `claimed`
+- [x] **Q-014** — Re-verify pre-split `DB | AvByDave | Issue Backlog` rows against live `avbydave.com`
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-22T00:13:00-05:00`
   - `lease_until:` `2026-12-22T02:13:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` A read-only verification report lists each open pre-split row (e.g. demos hub overflow, `storage.persist()`, accessibility re-check, LED Wall TBT, tablet 720–1099 px drag/resize) as done / still-open / not applicable on live `avbydave.com`, with evidence.
-  - `notes:` Claimed by grokbot:tally (independent read-only audit while PR #14 CI clears). Notion write-back remains held (Dec 20 Notion hold).
+  - `notes:` Verified Dec 22 2026, 12:13–12:35 AM ET by grokbot:tally (read-only). Report: `/home/box/Dave/tally/issue-backlog-live-verification-2026-12-22.md`. Live `sourceCommit`: `ca4bde6360ba4b3c1268d11d8cbe276883a425d7`. All 16 open rows (4 In progress, 12 Not started) checked: done 0, still-open 7 (rows 3 `/av/` speed [Q-011], 4 `storage.persist()` missing on teleprompter/show timer, 6 draw-panels menu placement at 1440 px, 11 Throwline TBT [3D bot lane], 14 LED Wall TBT, 15 accessibility re-check [238/240 axe runs clean, 2 findings at 320 px + Pause film aria-name + <12 px text + 22×44 teleprompter color inputs], 16 tablet 720–1099 px drag/resize), not-applicable 3 (rows 1 systembydave header [Matrix], 2 demos hub redirect, 5 blank Notion row), held-for-dave 6 (rows 7, 8, 9, 10, 12, 13 — all Q-015). Notion write-back held per Dec 20 security rule.
 
 - [ ] **Q-015** — Held-for-Dave backlog rows
   - `status:` `blocked`
