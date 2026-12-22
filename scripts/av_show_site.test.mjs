@@ -54,17 +54,25 @@ test('a phone can repair the show-site cache, retain it through an interrupted u
   async function update() {
     return page.evaluate(async ()=>{
       const registration=await navigator.serviceWorker.getRegistration();
-      const outcome=new Promise((resolve,reject)=>{
-        const timeout=setTimeout(()=>reject(new Error('worker update timeout')),45000);
-        registration.addEventListener('updatefound',()=>{
-          const next=registration.installing;
-          next.addEventListener('statechange',()=>{
-            if(['redundant','activated'].includes(next.state)){clearTimeout(timeout);resolve(next.state);}
-          });
-        },{once:true});
-      });
-      await registration.update();
-      return outcome;
+      if(!registration) throw new Error('worker update timeout');
+      const deadline=Date.now()+45000;
+      const terminal=state=>state==='redundant'||state==='activated';
+      let worker=registration.installing||registration.waiting;
+      const onFound=()=>{worker=registration.installing||registration.waiting||worker;};
+      registration.addEventListener('updatefound',onFound);
+      try {
+        // A navigation can start the same update before this helper runs. Watch
+        // that worker instead of waiting for a second updatefound event.
+        if(!worker) await registration.update();
+        while(Date.now()<deadline){
+          worker=worker||registration.installing||registration.waiting;
+          if(worker&&terminal(worker.state)) return worker.state;
+          await new Promise(resolve=>setTimeout(resolve,50));
+        }
+        throw new Error('worker update timeout');
+      } finally {
+        registration.removeEventListener('updatefound',onFound);
+      }
     });
   }
   assert.equal(await update(),'redundant');
@@ -82,9 +90,12 @@ test('a phone can repair the show-site cache, retain it through an interrupted u
   assert.equal(await page.locator('#ledProfileSelect option').count()>3,true);
   await context.setOffline(false);fail=false;
   await page.goto(base+'/av/?app=show-ops');
-  await page.waitForFunction(async ()=>(await caches.keys()).includes('sbd-av-suite-test-generation-2') || Boolean(navigator.serviceWorker.controller));
-  if (!(await page.evaluate(()=>caches.keys())).includes('sbd-av-suite-test-generation-2')) assert.equal(await update(),'activated');
-  await page.waitForFunction(async ()=>!(await caches.keys()).includes('sbd-av-suite-test-generation-1'));
+  const upgraded=async()=>{
+    const keys=await caches.keys();
+    return keys.includes('sbd-av-suite-test-generation-2')&&!keys.includes('sbd-av-suite-test-generation-1');
+  };
+  if (!(await page.evaluate(upgraded))) assert.equal(await update(),'activated');
+  await page.waitForFunction(upgraded,null,{timeout:45000});
   await page.reload();
   await suiteTopic(page,'Show-site mode');
   await menu.getByRole('status').filter({hasText:full}).waitFor();

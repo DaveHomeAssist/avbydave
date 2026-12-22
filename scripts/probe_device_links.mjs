@@ -29,9 +29,11 @@ try {
     await page.waitForFunction(() => !document.getElementById('labLink').hidden);
     assert.equal(await toLab.getAttribute('href'), `equipment-lab/?equipment=${row.labId}`);
     assert.match(await toLab.getAttribute('aria-label'), new RegExp(`Inspect the ${sheet.displayName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} 3D model`));
-    // Model to sheet, in the console.
+    // Model to sheet, in the console. Equipment Lab is a lazy pack: the shell
+    // first paints the placeholder title "Equipment Lab" until the chunk loads.
     await page.goto(`${site.base}/av/?app=equipment-lab&equipment=${row.labId}`);
     await page.locator('.suite-app[data-active-app="equipment-lab"]').waitFor();
+    await page.waitForFunction(name => document.querySelector('.suite-plan')?.getAttribute('title') === name, model.name);
     assert.equal(await page.locator('.suite-plan').getAttribute('title'), model.name);
     const toSheet = page.locator('[data-panel="inspector"]').getByRole('link', { name: 'Field sheet' });
     assert.equal(await toSheet.getAttribute('href'), `/gear-reference.html?gear=${row.gearId}`);
@@ -45,7 +47,10 @@ try {
   await page.goto(`${site.base}/gear-reference.html?gear=${unlinked.id}`);
   await page.waitForFunction(() => !document.getElementById('gearSelect').disabled && document.querySelectorAll('#railNav button').length > 0);
   assert.equal(await page.locator('#labLink').isHidden(), true);
+  const unlinkedModel = lab.find(entry => entry.inventoryId === 'C02');
   await page.goto(`${site.base}/av/?app=equipment-lab&equipment=C02`);
+  await page.locator('.suite-app[data-active-app="equipment-lab"]').waitFor();
+  await page.waitForFunction(name => document.querySelector('.suite-plan')?.getAttribute('title') === name, unlinkedModel.name);
   await page.locator('[data-panel="inspector"]').waitFor();
   assert.equal(await page.locator('[data-panel="inspector"]').getByRole('link', { name: 'Field sheet' }).count(), 0);
   for (const [width, height] of [[1440, 900], [390, 844]]) {
