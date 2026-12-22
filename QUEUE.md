@@ -88,23 +88,23 @@
   - `done_when:` The AV offline-update test runs against a new fixture pair taken from `avbydave` history (not the two October commits lost in the split), and passes; `docs/ci-checks.md` "Needs work" entry updated. Adding it to required CI is a separate decision.
   - `notes:` Merged Dec 22 2026, 12:01 AM ET (`d30c6d7f9c6369f8ac4fea3407aae29440c050d9`, PR #13). Restored `scripts/probe_av_offline_transition.mjs` + `npm run test:av-offline-transition` using `avbydave` fixtures `0b40327d` (`v20261017-audio-speaker-status`) → `a437be77` (`v20261018-visibility-compatibility`), updated `docs/ci-checks.md`. Verified: `test:av-offline-transition` PASS, `npm run verify` pass, 15 Python tests OK, `npm run build` pass (846 files), `test:av-home-browser` pass, hosted `contract` CI green, Codex review clean.
 
-- [ ] **Q-009** — Fix show-board viewport probe (`data-av-viewport`) and first-visit explainer probe (320 px Hide button 44 px target)
-  - `status:` `claimed`
+- [x] **Q-009** — Fix show-board viewport probe (`data-av-viewport`) and first-visit explainer probe (320 px Hide button 44 px target)
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-22T00:02:00-05:00`
   - `lease_until:` `2026-12-22T02:02:00-05:00`
   - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/14`
   - `done_when:` `scripts/probe_show_board_viewport.cjs` no longer waits on a `data-av-viewport` marker the page does not set (probe updated or marker restored) and passes; `scripts/launch/probe_home_explainer.mjs` (`npm run probe:home-explainer`) passes on hosted Chrome with the 320 px Hide button a visible 44 px target; `docs/ci-checks.md` updated.
-  - `notes:` PR #14 open (`94eb5f09`), Codex review clean (0 findings), local probes + verify + build + browser tests passed; waiting on hosted `contract` CI run `50978478429` queued behind PR #13's main deploy.
+  - `notes:` Merged Dec 22 2026, 12:17 AM ET (`ca4bde6360ba4b3c1268d11d8cbe276883a425d7`, PR #14). Updated `scripts/probe_show_board_viewport.cjs` to follow `/show-board.html` → `/av/?app=show-ops` Show board at 375×812 (no retired `data-av-viewport`), updated `apps/av-suite/src/shell.css` + rebuilt `av/assets/av-suite.css` so `.suite-intro__actions` wraps with `min-width: 44px` at 320 px, tightened `probe_home_explainer.mjs` to check width >= 44 px too, and updated `docs/ci-checks.md` + `docs/show-board.md`. Verified: both probes PASS (Chromium + Chrome), `npm run verify`, `npm run build` (846 files), `test:av-home-browser`, `test:show-ops-browser`, hosted `contract` CI green (`50978478429`), Codex review clean (0 findings).
 
 - [ ] **Q-010** — "All issues" panel follow-ups
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-22T00:18:00-05:00`
+  - `lease_until:` `2026-12-22T02:18:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` In the order listed in `docs/all-issues.md` "Not built yet": (1) selecting the exact source row after opening its panel; (2) a count badge on each Rail entry; (3) a standalone log for problems with no source row. Each covered by `apps/av-suite/src/issues.test.ts` / `npm run test:av-issues-panel-browser`, checks green, deployed.
-  - `notes:` Reconciliation D leftovers.
+  - `notes:` Reconciliation D leftovers. Claimed by grokbot:tally for cloud agent execution.
 
 - [ ] **Q-011** — `/av/` load speed: lazy-load Equipment Lab gear JSON and re-measure PSI mobile
   - `status:` `open`
