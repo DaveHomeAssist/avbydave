@@ -129,6 +129,9 @@ try {
   await page.evaluate(()=>{const canvas=document.querySelector('.lab-canvas canvas');(canvas.getContext('webgl2')||canvas.getContext('webgl')).getExtension('WEBGL_lose_context').loseContext();});
   await page.locator('.lab-error').getByText('3D view unavailable.',{exact:false}).waitFor();assert.equal(await page.locator('.lab-control option').count(),pack.controls);
   await page.goto(`${base}/av/?app=equipment-lab&equipment=${pack.id}`);await ready(pack);assert.equal(await page.locator('iframe').count(),0);await bounds(`native AV Equipment Lab ${pack.id}`);
+  // Successive controls on the same equipment must update the inspector immediately, not one selection behind.
+  await page.locator('.lab-control select').selectOption(pack.link);await ready(pack);assert.equal(await page.locator('.lab-control select').inputValue(),pack.link);assert.equal(await page.locator('.lab-canvas').getAttribute('data-selected'),pack.link);
+  await page.locator('.lab-control select').selectOption(pack.away);await ready(pack);assert.equal(await page.locator('.lab-control select').inputValue(),pack.away);assert.equal(await page.locator('.lab-canvas').getAttribute('data-selected'),pack.away);assert.equal(new URL(page.url()).searchParams.get('component'),pack.away);
   // The same inspector inside the AV console, which shows two panels across at 844x390 and 740x360 and one with a switcher at 320x568.
   for(const theme of ['light','dark']) {
    await page.evaluate(value=>{document.documentElement.dataset.avTheme=value;},theme);

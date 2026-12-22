@@ -11,6 +11,7 @@ export default defineConfig({
     outDir: resolve(__dirname, "../../av"),
     emptyOutDir: true,
     sourcemap: false,
+    cssCodeSplit: false,
     rollupOptions: {
       output: {
         entryFileNames: "assets/av-suite.js",
@@ -18,6 +19,9 @@ export default defineConfig({
         assetFileNames: (assetInfo) => {
           if (assetInfo.name && assetInfo.name.endsWith(".css")) return "assets/av-suite.css";
           return "assets/[name][extname]";
+        },
+        manualChunks(id) {
+          if (id.includes("/equipment-lab/runtime/") || id.includes("/equipment-lab/data/models/") || id.includes("/apps/equipment-lab/classes/") || id.includes("/data/gear/device-links.json")) return "equipment-lab-data";
         }
       }
     }
