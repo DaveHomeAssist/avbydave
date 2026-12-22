@@ -79,23 +79,23 @@
 
 ## Phase 4 — Recorded follow-ups from reconciliation and CI (unblocked code work, after Phase 1)
 
-- [ ] **Q-008** — Build fresh `probe_av_offline_transition` fixture pair from `avbydave` history
-  - `status:` `claimed`
+- [x] **Q-008** — Build fresh `probe_av_offline_transition` fixture pair from `avbydave` history
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-21T23:50:37-05:00`
   - `lease_until:` `2026-12-22T01:50:37-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/13`
   - `done_when:` The AV offline-update test runs against a new fixture pair taken from `avbydave` history (not the two October commits lost in the split), and passes; `docs/ci-checks.md` "Needs work" entry updated. Adding it to required CI is a separate decision.
-  - `notes:` Source: `docs/ci-checks.md` ("the AV offline-update test (probe_av_offline_transition) was pinned to two October commits that do not exist after the history split and needs a fresh fixture pair"). The probe script is not in `DaveHomeAssist/avbydave` (absent from main tree and code search, Dec 21 2026); it was added in `system-by-dave` commit `80589d53` (Oct 7 2026) as `scripts/probe_av_offline_transition.mjs`. Matrix keeps `system-by-dave`: read only, copy the probe into `avbydave` rather than editing there. Target fixture files: `js/av-offline.js`, `av-suite-worker.js`. Claimed for cloud agent execution by grokbot:tally. Probe source (read-only): `DaveHomeAssist/system-by-dave` `scripts/probe_av_offline_transition.mjs` at `80589d53c35c82ff8e1185fd0ab0900775bd44ee` (still present at `f4afed26`, Dec 15 2026; not on system-by-dave main now). Pinned revisions `adf1f1eda565b51b13d42b08968ca081e0f547a7` (old) and `55bec1afdd3b9e8e14f5a7ac3ed0a0caef858915` (new) are not in avbydave. Overrides: `AV_OFFLINE_OLD_REVISION`/`AV_OFFLINE_NEW_REVISION`, or checked-out dirs `AV_OFFLINE_OLD_ROOT`/`AV_OFFLINE_NEW_ROOT`. Version read from `js/sbd-registry.js`; worker `/av-suite-worker.js`; page `/av-video/`.
+  - `notes:` Merged Dec 22 2026, 12:01 AM ET (`d30c6d7f9c6369f8ac4fea3407aae29440c050d9`, PR #13). Restored `scripts/probe_av_offline_transition.mjs` + `npm run test:av-offline-transition` using `avbydave` fixtures `0b40327d` (`v20261017-audio-speaker-status`) → `a437be77` (`v20261018-visibility-compatibility`), updated `docs/ci-checks.md`. Verified: `test:av-offline-transition` PASS, `npm run verify` pass, 15 Python tests OK, `npm run build` pass (846 files), `test:av-home-browser` pass, hosted `contract` CI green, Codex review clean.
 
 - [ ] **Q-009** — Fix show-board viewport probe (`data-av-viewport`) and first-visit explainer probe (320 px Hide button 44 px target)
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-22T00:02:00-05:00`
+  - `lease_until:` `2026-12-22T02:02:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` `scripts/probe_show_board_viewport.cjs` no longer waits on a `data-av-viewport` marker the page does not set (probe updated or marker restored) and passes; `scripts/launch/probe_home_explainer.mjs` (`npm run probe:home-explainer`) passes on hosted Chrome with the 320 px Hide button a visible 44 px target; `docs/ci-checks.md` updated.
-  - `notes:` Both listed "needs work" in `docs/ci-checks.md`.
+  - `notes:` Both listed "needs work" in `docs/ci-checks.md`. Claimed for cloud agent execution by grokbot:tally.
 
 - [ ] **Q-010** — "All issues" panel follow-ups
   - `status:` `open`
