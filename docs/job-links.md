@@ -33,5 +33,29 @@ Menu, Job in the console header:
   venue. Nothing is saved until Save.
 - **Unlink** removes the field.
 
-Linking never writes to Front Office. `npm run test:av-job-links-browser` checks all
-seven plans.
+Linking never writes to Front Office.
+
+## Offline
+
+Linking works offline. A link is browser data only: the job list is read from the
+saved Front Office document and the `jobId` is written by the plan's own Save, so
+once the console has cached itself, Link, Save and reload need no network.
+
+## Checks
+
+`npm run test:av-job-links-browser` checks all seven plans:
+
+- link, save, reload, a job removed in Front Office, and unlink;
+- a plan the operator already named keeps that name when linked;
+- with two jobs, changing the active job never relinks a plan, and Link does;
+- a linked backup restored in another browser keeps its link, with the job present,
+  with the job absent ("Linked job was removed") and in a phone window;
+- the same flow in phone and tablet windows (375, 680 and 900 wide);
+- link, save and reload offline.
+
+It does not assert what a plan is called after it is relinked to a second job. A
+name filled from the first job currently stays; whether a relink should offer to
+rename is an open product decision.
+
+The check runs in Chromium with emulated window sizes. Safari and a physical phone
+are not covered by it.
