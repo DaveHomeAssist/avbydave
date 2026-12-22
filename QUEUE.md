@@ -104,16 +104,16 @@
   - `lease_until:` `2026-12-22T02:18:00-05:00`
   - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/15`
   - `done_when:` In the order listed in `docs/all-issues.md` "Not built yet": (1) selecting the exact source row after opening its panel; (2) a count badge on each Rail entry; (3) a standalone log for problems with no source row. Each covered by `apps/av-suite/src/issues.test.ts` / `npm run test:av-issues-panel-browser`, checks green, deployed.
-  - `notes:` Merged Dec 22 2026, 12:32 AM ET (`4cdaaf4142eab7d7d1cb438238dfcd03a17be6b9`, PR #15). Implemented (1) source-row reveal + focus/highlight across panels (preserving pending Shop edits, scoping focus to requested panel, clearing Video filters only on explicit reveal), (2) Rail department open-issue count badges within 44 px target using theme tokens, and (3) versioned standalone log `sbd.avSuite.issues.v1` with resolved-entry pruning at the 200-item cap. Verified: panel typechecks & unit tests, `build:av-suite` + all 8 department builds (`git diff --exit-code` clean), `test:av-issues-panel-browser`, `npm run verify`, `npm run build`, hosted `contract` CI green (`50981443095`), all 4 Codex review findings addressed.
+  - `notes:` Merged Dec 22 2026, 12:32 AM ET (`4cdaaf4142eab7d7d1cb438238dfcd03a17be6b9`, PR #15); committed-CSS rebuild for `equipment-lab` and `av-calculator` folded into PR #16 (`65bbefc4`) and deployed live at `c08018e5` (Deploy Pages run `50988395233`, Dec 22 1:28 AM ET). Implemented (1) source-row reveal + focus/highlight across panels (preserving pending Shop edits, scoping focus to requested panel, clearing Video filters only on explicit reveal), (2) Rail department open-issue count badges within 44 px target using theme tokens, and (3) versioned standalone log `sbd.avSuite.issues.v1` with resolved-entry pruning at the 200-item cap.
 
-- [ ] **Q-011** — `/av/` load speed: lazy-load Equipment Lab gear JSON and re-measure PSI mobile
-  - `status:` `claimed`
+- [x] **Q-011** — `/av/` load speed: lazy-load Equipment Lab gear JSON and re-measure PSI mobile
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-22T00:32:00-05:00`
   - `lease_until:` `2026-12-22T02:32:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/16`
   - `done_when:` Equipment Lab data is lazy-loaded out of the ~1.57 MB `/av/` entry bundle (~40% Equipment Lab gear JSON), checks green, deployed, and PSI mobile for `/av/` re-measured with before/after recorded.
-  - `notes:` Issue Backlog row "In progress" (Dec 18). /av/ LCP is the status footer waiting on the entry bundle. Claimed by grokbot:tally for cloud agent execution.
+  - `notes:` Merged & deployed live Dec 22 2026, 1:28 AM ET (PR #16 `65bbefc4` + test-race fix PR #17 `c08018e516840ac6b2c56e2fdc1440e724c0ed68`; Deploy Pages run `50988395233` passed all 10 jobs; live `source.json` verified `c08018e5`, 848 files). Live `/av/assets/av-suite.js` dropped from 1,621,453 B raw (~391 KB transferred) to 977,971 B raw (~304 KB transferred; -40% raw / -22% wire); lazy chunk `av-suite-equipment-lab-data.js` (624,697 B) verified NOT fetched on `/av/` and fetched on `/av/?app=equipment-lab` with 0 console/page errors. Mobile Lighthouse 12.8.2 on `https://avbydave.com/av/` (2 runs, simulated throttling, `/var/tmp/q011/`; unauthenticated PSI API returns 429 from box IP): Performance 68/80 → 93/93, FCP 3.1s/3.1s → 1.1s/1.1s, LCP 4.2s/3.8s → 3.2s/3.2s, TBT 490ms/200ms → 50ms/50ms, Accessibility 99/99, CLS 0/0, page weight 542 KiB → 458 KiB (caveat: box CPU benchmark was higher on the after runs, ~2700 vs 1550/1743).
 
 - [ ] **Q-012** — C5 Console Guide → Equipment Lab link
   - `status:` `blocked`
