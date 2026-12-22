@@ -1334,29 +1334,29 @@
   function calculateLedViewing(pitchMm) {
     const closestDistance = numberValue('ledClosestViewer');
     const closestUnit = state.ledClosestViewerUnit === 'm' ? 'm' : 'ft';
-    const { minimumM, optimalM } = AVFormulas.ledViewingRule(pitchMm);
+    const { minimumM, acuityM } = AVFormulas.ledViewingRule(pitchMm);
     const minimumFt = minimumM * 3.28084;
-    const optimalFt = optimalM * 3.28084;
+    const acuityFt = acuityM * 3.28084;
     const closestM = closestUnit === 'ft' ? closestDistance * 0.3048 : closestDistance;
     let status = 'good';
-    let label = 'At or beyond optimal';
-    let message = 'Closest viewing position is at or beyond the optimal rule-of-thumb distance.';
+    let label = 'Pixels blend';
+    let message = 'Closest viewer is at or beyond the pixel blend distance (acuity, pitch × 3438), where a 20/20 eye no longer separates pixels.';
     if (closestM < minimumM) {
       status = 'bad';
-      label = 'Inside minimum';
-      message = 'Closest viewer is inside the minimum planning distance; individual pixels may be obvious.';
-    } else if (closestM < optimalM) {
+      label = 'Inside closest acceptable';
+      message = 'Closest viewer is inside the closest acceptable distance (1 m per mm of pitch); individual pixels may be obvious.';
+    } else if (closestM < acuityM) {
       status = 'warn';
-      label = 'Between minimum and optimal';
-      message = 'Closest viewer is between minimum and optimal planning distances; validate with the actual product, content, and sightlines.';
+      label = 'Pixels may be visible';
+      message = 'Closest viewer is between the closest acceptable and pixel blend distances, so pixels may be visible; validate with the actual product, content, and sightlines.';
     }
-    return { closestDistance, closestUnit, closestM, minimumM, optimalM, minimumFt, optimalFt, status, label, message };
+    return { closestDistance, closestUnit, closestM, minimumM, acuityM, minimumFt, acuityFt, status, label, message };
   }
 
   function renderLedWall(led) {
     latestLedWall = led;
     const catalog = catalogRecordForState();
-    const viewerFill = Math.max(4, Math.min(100, led.viewing.closestM / led.viewing.optimalM * 100));
+    const viewerFill = Math.max(4, Math.min(100, led.viewing.closestM / led.viewing.acuityM * 100));
     els.ledWallPreview.style.setProperty('--wall-cols', led.cabinetsWide);
     els.ledWallPreview.style.setProperty('--wall-rows', led.cabinetsHigh);
     els.ledWallPreview.style.setProperty('--wall-ratio', led.wallWidthMm / led.wallHeightMm);
@@ -1376,7 +1376,7 @@
     els.ledPreviewPortRail.style.setProperty('--rail-fill', `${Math.min(100, peakPortLoad)}%`);
     els.ledPreviewPort.textContent = led.processing.chainPortsRequired === null ? 'No chain' : `${format(peakPortLoad, 0)}%`;
     els.ledPreviewViewerRail.style.setProperty('--rail-fill', `${viewerFill}%`);
-    els.ledPreviewViewer.textContent = led.viewing.status === 'good' ? 'Optimal' : led.viewing.status === 'warn' ? 'Review' : 'Too close';
+    els.ledPreviewViewer.textContent = led.viewing.status === 'good' ? 'Blend' : led.viewing.status === 'warn' ? 'Review' : 'Too close';
 
     const metricSize = `${format(led.wallWidthM,2)} × ${format(led.wallHeightM,2)} m`;
     const imperialSize = lengthUnit === 'ftin'
@@ -1465,7 +1465,7 @@
     els.ledHomeRuns.textContent = led.power.homeRunsRequired
       ? `${led.power.homeRunsRequired} product run${led.power.homeRunsRequired === 1 ? '' : 's'} · ${format(led.power.cabinetsPerHomeRun, 0)} cabinets each`
       : 'Not specified';
-    els.ledViewingRange.textContent = `${format(led.viewing.minimumFt, 1)}–${format(led.viewing.optimalFt, 1)} ft · ${format(led.viewing.minimumM, 1)}–${format(led.viewing.optimalM, 1)} m`;
+    els.ledViewingRange.textContent = `${format(led.viewing.minimumFt, 1)}–${format(led.viewing.acuityFt, 1)} ft · ${format(led.viewing.minimumM, 1)}–${format(led.viewing.acuityM, 1)} m`;
     els.ledAudienceCheck.textContent = led.viewing.label;
     els.ledPowerResult.title = `${phaseLabel}; ${format(led.power.maxPowerDensity, 0)} W/m² maximum density`;
 
@@ -1595,7 +1595,7 @@
       `Generic data-port planning estimate: ${led.processing.portsRequired} minimum 1 GbE data port(s) at ${format(led.processing.safePixelsPerPort, 0)} planning pixels per port; average adjusted-capacity loading ${format(led.processing.portUtilization, 1)} percent. Verify complete-cabinet chains and actual processor compatibility.`,
       `Whole-cabinet data plan: ${led.processing.chainPortsRequired === null ? 'no valid chain because one cabinet exceeds the planning capacity' : `${led.processing.chainPortsRequired} automatic row-serpentine chain(s), up to ${led.processing.cabinetsPerChain} complete cabinet(s) each; heaviest chain ${format(led.processing.heaviestChainPixels, 0)} px`}. Confirm the actual cable order and processor output allocation.`,
       `LED power planning estimate: ${format(led.power.maxWatts / 1000, 2)} kW maximum and ${format(led.power.typicalWatts / 1000, 2)} kW typical at ${format(led.power.voltage, 0)} V ${phaseLabel}; ${currentPlan}.`,
-      `LED viewing estimate: P${format(led.pitchMm, 2)} gives ${format(led.viewing.minimumFt, 1)} ft minimum and ${format(led.viewing.optimalFt, 1)} ft optimal rule-of-thumb distances; closest audience is ${format(led.viewing.closestDistance, 1)} ${led.viewing.closestUnit} (${led.viewing.label.toLowerCase()}).`,
+      `LED viewing estimate: P${format(led.pitchMm, 2)} gives ${format(led.viewing.minimumFt, 1)} ft closest acceptable (1 m per mm) and ${format(led.viewing.acuityFt, 1)} ft pixel blend (acuity, pitch × 3438) distances; closest audience is ${format(led.viewing.closestDistance, 1)} ${led.viewing.closestUnit} (${led.viewing.label.toLowerCase()}).`,
       'LED verification required: confirm cabinet, receiver-card, processor, signal, power, daisy-chain, and venue distribution specifications against actual product documentation.'
     ].join('\n');
   }

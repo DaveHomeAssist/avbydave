@@ -41,13 +41,17 @@
       wallWidthMm: cabinetWidthMm * cabinetsWide, wallHeightMm: cabinetHeightMm * cabinetsHigh,
       wallWidthPx: cabinetPixelsWide * cabinetsWide, wallHeightPx: cabinetPixelsHigh * cabinetsHigh };
   }
-  /* Two different published LED viewing rules. They answer different questions
-     and are kept apart on purpose:
-     - ledViewingRule: the trade rule of thumb, 1 m per mm of pitch as the
-       minimum and 3 m per mm as the comfortable distance.
-     - acuityMaxPitchMm: the coarsest pitch a viewer with 1 arcminute acuity
-       cannot resolve at a distance (distance in mm ÷ 3438). */
-  function ledViewingRule(pitchMm) { return { minimumM: pitchMm, optimalM: pitchMm * 3 }; }
-  function acuityMaxPitchMm(distanceM) { return distanceM * 1000 / 3438; }
+  /* One LED viewing model with two thresholds (decided 2026-12-22):
+     - minimumM, closest acceptable: the trade rule of 1 m per mm of pitch.
+       Closer than this, individual pixels may be obvious.
+     - acuityM, pixel blend: one pixel spans one arcminute (20/20 vision),
+       pitch × 3438 in mm (Planar's Visual Acuity Distance). This replaced
+       3 m per mm, a rounding of Planar's 10x shorthand (10 ft per mm, 3.048 m)
+       for the same distance.
+     acuityMaxPitchMm is the same acuity rule solved for pitch, so the LED Wall
+     Calculator and the Field Kit pitch picker agree for any seat. */
+  const ARCMINUTE_DISTANCE_PER_PITCH = 3438;
+  function ledViewingRule(pitchMm) { return { minimumM: pitchMm, acuityM: pitchMm * ARCMINUTE_DISTANCE_PER_PITCH / 1000 }; }
+  function acuityMaxPitchMm(distanceM) { return distanceM * 1000 / ARCMINUTE_DISTANCE_PER_PITCH; }
   globalThis.AVFormulas = Object.freeze({ loadAmps, throwDistance, throwRatio, imageWidth, ledWallLayout, ledViewingRule, acuityMaxPitchMm });
 })();

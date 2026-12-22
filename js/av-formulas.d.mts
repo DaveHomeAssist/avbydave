@@ -5,5 +5,5 @@ export function throwDistance(width: number, ratio: number): number;
 export function throwRatio(distance: number, width: number): number;
 export function imageWidth(distance: number, ratio: number): number;
 export function ledWallLayout(input: LedWallInput): LedWallLayout;
-export function ledViewingRule(pitchMm: number): { minimumM: number; optimalM: number };
+export function ledViewingRule(pitchMm: number): { minimumM: number; acuityM: number };
 export function acuityMaxPitchMm(distanceM: number): number;

@@ -44,8 +44,13 @@ test('LED walls are built from whole cabinets', () => {
   assert.equal(ledWallLayout({ ...cabinet, cabinetPixelsHigh: null }).rasterGiven, false, 'a raster given on one axis only is derived from the pitch');
 });
 function pick(wall) { return [wall.cabinetsWide, wall.cabinetsHigh, wall.wallWidthPx, wall.wallHeightPx, wall.wallWidthMm, wall.wallHeightMm]; }
-test('the two LED viewing rules stay separate and Field Kit uses the acuity rule', () => {
-  assert.deepEqual(ledViewingRule(2.9), { minimumM: 2.9, optimalM: 2.9 * 3 });
+test('LED viewing uses one model: a 1 m per mm minimum and the acuity distance Field Kit uses', () => {
+  const rule = ledViewingRule(2.9);
+  assert.equal(rule.minimumM, 2.9);
+  close(rule.acuityM, 9.9702);
+  for (const pitch of [1.5, 2.6, 2.9, 3.9, 5.9]) close(acuityMaxPitchMm(ledViewingRule(pitch).acuityM), pitch);
+  // A P2.9 wall with the nearest viewer at 9 m used to read as optimal in the calculator while Field Kit rejected it.
+  assert.ok(9 < ledViewingRule(2.9).acuityM && acuityMaxPitchMm(9) < 2.9);
   close(acuityMaxPitchMm(10), 2.9086678301337985);
   for (const distance of [3, 6, 10, 18, 40]) close(pitchChoice(distance, [1.5, 2.6, 2.9, 3.9, 5.9], 'balanced', 'none').maxPitch, acuityMaxPitchMm(distance));
 });
