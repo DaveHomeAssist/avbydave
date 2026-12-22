@@ -40,3 +40,4 @@ the axis are computed, never stored. Save stays explicit, like every Show Ops ed
 
 `node --test show-ops/timeline.test.mjs` (in `npm run test:show-ops`) and
 `node scripts/probe_show_board.mjs` (in `npm run test:show-ops-browser`).
+The phone viewport probe is `node scripts/probe_show_board_viewport.cjs`.

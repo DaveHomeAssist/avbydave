@@ -54,7 +54,7 @@ try {
       if (!box) return null;
       const r = box.getBoundingClientRect();
       const h = box.querySelector('h2');
-      const ctl = [...box.querySelectorAll('a,button')].map((el) => { const b = el.getBoundingClientRect(); return { text: el.textContent.trim(), href: el.getAttribute('href'), h: b.height, right: b.right, visible: b.width > 0 && b.height > 0 }; });
+      const ctl = [...box.querySelectorAll('a,button')].map((el) => { const b = el.getBoundingClientRect(); return { text: el.textContent.trim(), href: el.getAttribute('href'), w: b.width, h: b.height, right: b.right, visible: b.width > 0 && b.height > 0 }; });
       const add = [...document.querySelectorAll('#workspace button')].find((b) => /Add panel/.test(b.textContent) && b.getBoundingClientRect().height > 0);
       let addHit = null;
       if (add) { const a = add.getBoundingClientRect(); const hit = document.elementFromPoint(a.left + a.width / 2, a.top + a.height / 2); addHit = !!hit && (hit === add || add.contains(hit)); }
@@ -72,7 +72,7 @@ try {
     }
     const opened = await page.evaluate((sel) => {
       const box = document.querySelector(sel);
-      const ctl = [...box.querySelectorAll('a,button')].map((el) => { const b = el.getBoundingClientRect(); return { text: el.textContent.trim(), href: el.getAttribute('href'), h: b.height, right: b.right, visible: b.width > 0 && b.height > 0 }; });
+      const ctl = [...box.querySelectorAll('a,button')].map((el) => { const b = el.getBoundingClientRect(); return { text: el.textContent.trim(), href: el.getAttribute('href'), w: b.width, h: b.height, right: b.right, visible: b.width > 0 && b.height > 0 }; });
       const add = [...document.querySelectorAll('#workspace button')].find((b) => /Add panel/.test(b.textContent) && b.getBoundingClientRect().height > 0);
       let addHit = null;
       if (add) { const a = add.getBoundingClientRect(); const hit = document.elementFromPoint(a.left + a.width / 2, a.top + a.height / 2); addHit = !!hit && (hit === add || add.contains(hit)); }
@@ -86,7 +86,7 @@ try {
     const want = [['Try a demo', 'https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console'], ['See the Field Kit', '/field-kit/'], ['Dismiss', null]];
     const seen = s.ctl.filter((c) => c.text !== 'Hide' && c.text !== 'New to AV by Dave?').map((c) => [c.text, c.href]);
     if (JSON.stringify(seen) !== JSON.stringify(want)) fail(`${tag} controls ${JSON.stringify(s.ctl)}`);
-    for (const c of s.ctl) if (!c.visible || c.h < 44 || c.right > s.vw) fail(`${tag} ${c.text} not a visible 44px target in view (${JSON.stringify(c)})`);
+    for (const c of s.ctl) if (!c.visible || c.w < 44 || c.h < 44 || c.right > s.vw) fail(`${tag} ${c.text} not a visible 44px target in view (${JSON.stringify(c)})`);
     if (s.sw > s.vw) fail(`${tag} page overflows ${s.sw}/${s.vw}`);
     if (s.wsTop < s.bottom - 1) fail(`${tag} explainer overlaps the workspace (${s.bottom} > ${s.wsTop})`);
     if (s.addHit === false) fail(`${tag} workspace Add panel is covered`);
