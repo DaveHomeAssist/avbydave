@@ -26,7 +26,7 @@
   - `lease_until:` `2026-12-22T01:48:36-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` All three readbacks recorded with the live `sourceCommit` from https://avbydave.com/source.json: (1) https://avbydave.com/blog/ canonical = `https://avbydave.com/blog/`; (2) Equipment Lab list >= 80 px at iPhone 13 landscape (750x342) in `/av/?app=equipment-lab`; (3) published Cartoni checklist carries `favicon.svg`, `favicon.ico`, `apple-touch-icon`.
-  `notes:` Verified live Dec 21 2026, 11:49 PM ET by grokbot:tally. Live `sourceCommit` `a8e11c82c1fe6c5cc6aa034af0b6f478ca4b8fa5` (https://avbydave.com/source.json). (1) PASS: https://avbydave.com/blog/ has `<link rel="canonical" href="https://avbydave.com/blog/">` and `og:url` `https://avbydave.com/blog/`. (2) PASS: headless Chromium (Playwright) at 750x342, iPhone UA, `/av/?app=equipment-lab`: `.lab-list` height 101 px (clientHeight 101, scrollHeight 2502, 46 cards, 2 visible), visible and fully in viewport; `.lab-library` rows `63px 101px`. (3) PASS: published Cartoni checklists https://avbydave.com/equipment-lab/data/models/cartoni.maxima30.reference/checklist.html and https://avbydave.com/equipment-lab/viewers/ion/camera/assets/cartoni.maxima30.reference/checklist.html both link `/favicon.svg`, `/favicon.ico`, `/apple-touch-icon.png`; all three icons return 200. #11 merged Dec 21 2026, 5:16 PM ET (`32fc0247`).
+  - `notes:` Verified live Dec 21 2026, 11:49 PM ET by grokbot:tally. Live `sourceCommit` `a8e11c82c1fe6c5cc6aa034af0b6f478ca4b8fa5` (https://avbydave.com/source.json). (1) PASS: https://avbydave.com/blog/ has `<link rel="canonical" href="https://avbydave.com/blog/">` and `og:url` `https://avbydave.com/blog/`. (2) PASS: headless Chromium (Playwright) at 750x342, iPhone UA, `/av/?app=equipment-lab`: `.lab-list` height 101 px (clientHeight 101, scrollHeight 2502, 46 cards, 2 visible), visible and fully in viewport; `.lab-library` rows `63px 101px`. (3) PASS: published Cartoni checklists https://avbydave.com/equipment-lab/data/models/cartoni.maxima30.reference/checklist.html and https://avbydave.com/equipment-lab/viewers/ion/camera/assets/cartoni.maxima30.reference/checklist.html both link `/favicon.svg`, `/favicon.ico`, `/apple-touch-icon.png`; all three icons return 200. #11 merged Dec 21 2026, 5:16 PM ET (`32fc0247`).
 
 - [ ] **Q-003** — Field Notes single-repo repoint
   - `status:` `blocked`
@@ -80,13 +80,13 @@
 ## Phase 4 — Recorded follow-ups from reconciliation and CI (unblocked code work, after Phase 1)
 
 - [ ] **Q-008** — Build fresh `probe_av_offline_transition` fixture pair from `avbydave` history
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-21T23:50:37-05:00`
+  - `lease_until:` `2026-12-22T01:50:37-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` The AV offline-update test runs against a new fixture pair taken from `avbydave` history (not the two October commits lost in the split), and passes; `docs/ci-checks.md` "Needs work" entry updated. Adding it to required CI is a separate decision.
-  - `notes:` Source: `docs/ci-checks.md` ("the AV offline-update test (probe_av_offline_transition) was pinned to two October commits that do not exist after the history split and needs a fresh fixture pair"). The probe script is not in `DaveHomeAssist/avbydave` (absent from main tree and code search, Dec 21 2026); it was added in `system-by-dave` commit `80589d53` (Oct 7 2026) as `scripts/probe_av_offline_transition.mjs`. Matrix keeps `system-by-dave`: read only, copy the probe into `avbydave` rather than editing there. Target fixture files: `js/av-offline.js`, `av-suite-worker.js`.
+  - `notes:` Source: `docs/ci-checks.md` ("the AV offline-update test (probe_av_offline_transition) was pinned to two October commits that do not exist after the history split and needs a fresh fixture pair"). The probe script is not in `DaveHomeAssist/avbydave` (absent from main tree and code search, Dec 21 2026); it was added in `system-by-dave` commit `80589d53` (Oct 7 2026) as `scripts/probe_av_offline_transition.mjs`. Matrix keeps `system-by-dave`: read only, copy the probe into `avbydave` rather than editing there. Target fixture files: `js/av-offline.js`, `av-suite-worker.js`. Claimed for cloud agent execution by grokbot:tally. Probe source (read-only): `DaveHomeAssist/system-by-dave` `scripts/probe_av_offline_transition.mjs` at `80589d53c35c82ff8e1185fd0ab0900775bd44ee` (still present at `f4afed26`, Dec 15 2026; not on system-by-dave main now). Pinned revisions `adf1f1eda565b51b13d42b08968ca081e0f547a7` (old) and `55bec1afdd3b9e8e14f5a7ac3ed0a0caef858915` (new) are not in avbydave. Overrides: `AV_OFFLINE_OLD_REVISION`/`AV_OFFLINE_NEW_REVISION`, or checked-out dirs `AV_OFFLINE_OLD_ROOT`/`AV_OFFLINE_NEW_ROOT`. Version read from `js/sbd-registry.js`; worker `/av-suite-worker.js`; page `/av-video/`.
 
 - [ ] **Q-009** — Fix show-board viewport probe (`data-av-viewport`) and first-visit explainer probe (320 px Hide button 44 px target)
   - `status:` `open`
