@@ -42,7 +42,11 @@ function loadRegistry() {
 const registry = loadRegistry();
 const allTargets = [
   { id: 'av-suite', href: 'av/' },
-  ...registry.tools.filter((tool) => !tool.retired).map((tool) => {
+  // External redirects (pixelforge/ forwards to GitHub Pages) carry no theme to probe.
+  ...registry.tools.filter((tool) => !tool.retired).filter((tool) => {
+    const file = path.join(root, tool.href.endsWith('/') ? `${tool.href}index.html` : tool.href);
+    return !/http-equiv="refresh" content="0; url=https:\/\//.test(fs.readFileSync(file, 'utf8'));
+  }).map((tool) => {
     const file = path.join(root, tool.href.endsWith('/') ? `${tool.href}index.html` : tool.href);
     const redirect = fs.readFileSync(file, 'utf8').match(/content="0;url=\/av\/\?app=([^"]+)"/);
     return redirect ? { id: tool.id, href: `av/?app=${redirect[1]}`, themeId: 'av-suite', pack: redirect[1] } : { id: tool.id, href: tool.href };

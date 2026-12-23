@@ -45,7 +45,6 @@ STATIC_PAGES = [
     ("switcher/guide/", "monthly", "0.6"),
     ("shader/", "monthly", "0.7"),
     ("ursa-broadcast-g2/", "monthly", "0.7"),
-    ("pixelforge/", "weekly", "0.8"),
     ("ProjectorThrow/Stage3D.html", "weekly", "0.6"),
     ("shader/practice.html", "weekly", "0.6"),
     ("notion.html", "weekly", "0.8"),
@@ -124,8 +123,9 @@ def load_domain_sites():
 
 # Pages that only forward to another address with JavaScript. A sitemap must
 # list final, canonical URLs, so these stay out even when the registry links
-# them (ProjectorThrow/ forwards to ProjectorThrow/Stage3D.html).
-REDIRECT_ONLY = {"ProjectorThrow/"}
+# them (ProjectorThrow/ forwards to ProjectorThrow/Stage3D.html; pixelforge/
+# forwards to davehomeassist.github.io/PixelForge/ since Dec 23 2026).
+REDIRECT_ONLY = {"ProjectorThrow/", "pixelforge/"}
 
 
 def site_redirects(site):

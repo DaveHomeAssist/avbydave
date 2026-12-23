@@ -70,6 +70,8 @@ routes.forEach((route) => {
   // destinations and retained source packs are gated by verify_av_suite.js.
   if (/<meta http-equiv="refresh" content="0;url=\/av\/\?app=/.test(html)
       && html.includes('noindex,follow') && html.includes('location.replace(target.pathname + target.search)')) return;
+  // Tools that moved off this site (PixelForge to GitHub Pages, 2026-12-23) are noindex redirects with no theme.
+  if (/<meta http-equiv="refresh" content="0; url=https:\/\//.test(html) && html.includes('noindex,follow')) return;
   const escapedId = route.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // Dave's decision (Dec 15 2026): every page opens dark on a first visit. Equipment Lab and OnTrack therefore opt in as
   // "dark" (they were "light" in system-by-dave); older shells retain their existing "system" opt-in.
@@ -126,9 +128,10 @@ routes.forEach((route) => {
 
 // Show Board retired into Show Ops on 2026-10-13; its stub carries no theme of its own.
 
+// PixelForge moved to GitHub Pages on 2026-12-23; pixelforge/ is a noindex redirect with no theme of its own.
 const pixelForge = read('pixelforge/index.html');
-if (!pixelForge.includes('src="../js/av-theme.js"')) {
-  fail('PixelForge does not synchronize its compiled editor preference before boot.');
+if (!pixelForge.includes('url=https://davehomeassist.github.io/PixelForge/')) {
+  fail('pixelforge/index.html does not redirect to https://davehomeassist.github.io/PixelForge/.');
 }
 
 const offlineAssets = avRegistry.offlineAssets();
