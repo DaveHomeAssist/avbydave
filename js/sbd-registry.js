@@ -367,16 +367,6 @@
     './pixelforge/guide.html',
     './pixelforge/onboarding.html',
     './pixelforge/brand.html',
-    './pixelforge/og-image.svg',
-    './pixelforge/assets/ai-BTabx21f.js',
-    './pixelforge/assets/error-BTdmRKoB.js',
-    './pixelforge/assets/favicon-DcoFR1vW.svg',
-    './pixelforge/assets/imageEffectsWorker-CT15aJii.js',
-    './pixelforge/assets/index-ZI46NQz-.css',
-    './pixelforge/assets/index-aSwSfDc9.js',
-    './pixelforge/assets/node.browser-DtlTx0TW.js',
-    './pixelforge/assets/node.browser-HQ5SKBOf.js',
-    './pixelforge/assets/sdk-DDl--iFV.js',
     './svg/system_by_dave_logo_rust.svg',
     './img/card-cover-banner-wide.png',
     './manifest.json',
@@ -544,7 +534,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261222-lab-lazy',
+    version:'v20261223-pixelforge-redirect',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
