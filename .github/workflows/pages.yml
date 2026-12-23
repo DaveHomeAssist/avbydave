@@ -51,6 +51,8 @@ jobs:
       - run: npx playwright install --only-shell chromium
       - name: Home page console entry (browser)
         run: npm run test:av-home-browser
+      - name: PixelForge redirect keeps old drafts (browser)
+        run: npm run test:pixelforge-redirect
 
   site-browser:
     name: AV pages in a browser
