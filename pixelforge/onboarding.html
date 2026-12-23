@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-pf-target="https://davehomeassist.github.io/PixelForge/#/onboarding">
 <head>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -16,15 +16,98 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="PixelForge has moved">
 <meta name="theme-color" content="#0C1016">
-<meta http-equiv="refresh" content="0; url=https://davehomeassist.github.io/PixelForge/#/onboarding">
-<style>html{color-scheme:light dark}body{margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:36rem;margin:12vh auto;padding:0 1.5rem}a{color:inherit}</style>
-<script>location.replace("https://davehomeassist.github.io/PixelForge/#/onboarding");</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://davehomeassist.github.io/PixelForge/#/onboarding"></noscript>
+<style>html{color-scheme:light dark}body{margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:36rem;margin:12vh auto;padding:0 1.5rem}a{color:inherit}.pf-btn{display:inline-block;padding:.6rem 1rem;border:1px solid currentColor;border-radius:.5rem;text-decoration:none;margin:0 .5rem .5rem 0}</style>
 </head>
 <body>
 <main>
+<div id="pf-moving">
 <p><a href="https://davehomeassist.github.io/PixelForge/#/onboarding">PixelForge</a> now lives on GitHub Pages. Redirecting.</p>
 <p>Files you saved as <code>.pforge</code> open there with File, Open Project.</p>
+</div>
+<div id="pf-recover" hidden>
+<p>PixelForge now lives on GitHub Pages, and this site still holds an unsaved draft<span id="pf-when"></span>.</p>
+<p>Download it first, then open it on the new PixelForge with File, Open Project.</p>
+<p><a id="pf-download" class="pf-btn" href="#">Download draft (.pforge)</a><a class="pf-btn" href="https://davehomeassist.github.io/PixelForge/#/onboarding">Continue to PixelForge</a></p>
+</div>
 <p><a href="/">AV by Dave home</a></p>
 </main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var target = root.getAttribute('data-pf-target');
+  var keepHash = root.hasAttribute('data-pf-keep-hash');
+  var done = false;
+  function go() {
+    if (done) return;
+    done = true;
+    var h = location.hash;
+    location.replace(target + (keepHash && /^#\//.test(h) ? h : ''));
+  }
+  function blobToDataUrl(blob) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = function () { reject(reader.error); };
+      reader.readAsDataURL(blob);
+    });
+  }
+  var EXPORTED = 'PixelForge.draftExported';
+  function alreadyExported(entry) {
+    try { return localStorage.getItem(EXPORTED) === String(entry.savedAt); } catch (e) { return false; }
+  }
+  function offer(entry) {
+    var project = entry.project;
+    var when = entry.savedAt ? new Date(entry.savedAt) : null;
+    Promise.all(project.layers.map(function (layer) {
+      if (!layer || !(layer.blob instanceof Blob)) return Promise.resolve(layer);
+      return blobToDataUrl(layer.blob).then(function (data) {
+        var copy = {};
+        Object.keys(layer).forEach(function (k) { if (k !== 'blob') copy[k] = layer[k]; });
+        copy.data = data;
+        return copy;
+      });
+    })).then(function (layers) {
+      var file = {};
+      Object.keys(project).forEach(function (k) { file[k] = project[k]; });
+      file.layers = layers.filter(Boolean);
+      var url = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: 'application/json' }));
+      var stamp = when ? when.toISOString().slice(0, 10) : 'draft';
+      var link = document.getElementById('pf-download');
+      link.href = url;
+      link.download = 'pixelforge-draft-' + stamp + '.pforge';
+      link.addEventListener('click', function () {
+        try { localStorage.setItem(EXPORTED, String(entry.savedAt)); } catch (e) {}
+      });
+      document.getElementById('pf-when').textContent = when ? ' from ' + when.toLocaleString() : '';
+      document.getElementById('pf-moving').hidden = true;
+      document.getElementById('pf-recover').hidden = false;
+    }).catch(go);
+  }
+  var timer = setTimeout(go, 3000);
+  function finish(fn) { clearTimeout(timer); fn(); }
+  if (!target) return;
+  if (!window.indexedDB) return finish(go);
+  var req;
+  try { req = indexedDB.open('PixelForge'); } catch (e) { return finish(go); }
+  req.onupgradeneeded = function () { req.transaction.abort(); };
+  req.onerror = function () { finish(go); };
+  req.onblocked = function () { finish(go); };
+  req.onsuccess = function () {
+    var db = req.result;
+    if (!db.objectStoreNames.contains('drafts')) { db.close(); return finish(go); }
+    var get;
+    try { get = db.transaction('drafts', 'readonly').objectStore('drafts').get('PixelForge.autosave.v3'); }
+    catch (e) { db.close(); return finish(go); }
+    get.onerror = function () { db.close(); finish(go); };
+    get.onsuccess = function () {
+      db.close();
+      var entry = get.result;
+      if (!entry || !entry.project || !Array.isArray(entry.project.layers) || alreadyExported(entry)) return finish(go);
+      finish(function () { offer(entry); });
+    };
+  };
+})();
+</script>
 </body>
 </html>

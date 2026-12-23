@@ -8,6 +8,7 @@
     "test:unit": "node --test scripts/av_public_names.test.mjs scripts/domain_robots.test.mjs scripts/field_kit_launch.test.mjs",
     "sync:av-search": "node scripts/sync_av_search.cjs",
     "test:av-home-browser": "node scripts/probe_av_home_entry.mjs",
+    "test:pixelforge-redirect": "node scripts/probe_pixelforge_redirect.mjs",
     "probe:field-kit": "node scripts/launch/probe_field_kit.mjs",
     "hash:field-kit-link": "node scripts/launch/field_kit_link_hash.mjs",
     "build:equipment-lab": "vite build --config apps/equipment-lab/vite.config.ts",
