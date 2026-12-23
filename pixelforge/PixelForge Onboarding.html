@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="PixelForge has moved">
 <meta name="theme-color" content="#0C1016">
 <noscript><meta http-equiv="refresh" content="0; url=https://davehomeassist.github.io/PixelForge/#/onboarding"></noscript>
-<style>html{color-scheme:light dark}body{margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:36rem;margin:12vh auto;padding:0 1.5rem}a{color:inherit}.pf-btn{display:inline-block;padding:.6rem 1rem;border:1px solid currentColor;border-radius:.5rem;text-decoration:none;margin:0 .5rem .5rem 0}</style>
+<style>html{color-scheme:light dark}body{margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:36rem;margin:12vh auto;padding:0 1.5rem}a{color:inherit}.pf-btn{font:inherit;color:inherit;background:none;cursor:pointer;display:inline-block;padding:.6rem 1rem;border:1px solid currentColor;border-radius:.5rem;text-decoration:none;margin:0 .5rem .5rem 0}</style>
 </head>
 <body>
 <main>
@@ -29,6 +29,7 @@
 <p>PixelForge now lives on GitHub Pages, and this site still holds an unsaved draft<span id="pf-when"></span>.</p>
 <p>Download it first, then open it on the new PixelForge with File, Open Project.</p>
 <p><a id="pf-download" class="pf-btn" href="#">Download draft (.pforge)</a><a class="pf-btn" href="https://davehomeassist.github.io/PixelForge/#/onboarding">Continue to PixelForge</a></p>
+<p><button id="pf-saved" class="pf-btn" type="button" hidden>I saved the file, stop asking</button></p>
 </div>
 <p><a href="/">AV by Dave home</a></p>
 </main>
@@ -76,8 +77,11 @@
       var link = document.getElementById('pf-download');
       link.href = url;
       link.download = 'pixelforge-draft-' + stamp + '.pforge';
-      link.addEventListener('click', function () {
+      var saved = document.getElementById('pf-saved');
+      link.addEventListener('click', function () { saved.hidden = false; });
+      saved.addEventListener('click', function () {
         try { localStorage.setItem(EXPORTED, String(entry.savedAt)); } catch (e) {}
+        go();
       });
       document.getElementById('pf-when').textContent = when ? ' from ' + when.toLocaleString() : '';
       document.getElementById('pf-moving').hidden = true;

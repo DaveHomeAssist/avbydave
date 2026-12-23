@@ -102,10 +102,18 @@ try {
     assert.match(project.layers[0].data, /^data:image\/png;base64,/, 'raster layer is carried as a data:image URL');
     assert.equal(project.layers[0].blob, undefined, 'no blob key is left in the file');
     assert.equal(project.layers[1].shapes[0].type, 'rect', 'vector layers pass through unchanged');
+    // Downloading alone proves nothing (the save dialog may be cancelled): Continue keeps the offer for next time.
     await page.getByRole('link', { name: 'Continue to PixelForge' }).click();
     await page.waitForURL(TARGET + '#/editor', { timeout: 8000 });
     await page.goto(`${base}/pixelforge/`);
+    await download.waitFor({ state: 'visible', timeout: 8000 });
+    const saved = page.getByRole('button', { name: 'I saved the file, stop asking' });
+    assert.equal(await saved.isVisible(), false, 'stop asking appears only after a download');
+    await Promise.all([page.waitForEvent('download'), download.click()]);
+    await saved.click();
     await page.waitForURL(TARGET, { timeout: 8000 });
+    await page.goto(`${base}/pixelforge/guide.html`);
+    await page.waitForURL(TARGET + '#/guide', { timeout: 8000 });
     assert.deepEqual(errors, [], 'no page errors with a draft');
     await context.close();
     checked += 1;
