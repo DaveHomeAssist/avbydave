@@ -9,6 +9,7 @@ status: published
 last_verified: 2026-12-08
 related_tools: [extender-check, handshake-walk, bandwidth-fit, connector-capabilities, av-video]
 glossary: [HDBaseT, HDMI, EDID, HDCP, TMDS]
+kit_sheet: edid-hdcp-tree
 sources:
   - id: atlona-kb01534
     title: Atlona KB01534, How to troubleshoot HDBaseT extenders

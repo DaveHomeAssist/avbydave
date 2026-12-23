@@ -10,6 +10,7 @@ last_verified: 2026-12-08
 related_tools: [av-video, camera-width, three-clocks, gear-reference]
 related_gear: [blackmagic-ursa-broadcast-g2, blackmagic-camera-fiber-converter, blackmagic-studio-fiber-converter, blackmagic-atem-camera-control-panel, blackmagic-atem-television-studio-hd8-iso, fujinon-4k-broadcast-zoom]
 glossary: [CCU, SMPTE fiber, genlock, tally, talkback, return feed, 12G-SDI]
+kit_sheet: genlock-checklist
 sources:
   - id: bmd-fiber
     title: Blackmagic Design, Fiber Converters tech specs

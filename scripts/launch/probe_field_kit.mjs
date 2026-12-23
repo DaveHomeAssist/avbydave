@@ -20,7 +20,7 @@ const args = process.argv.slice(2);
 const screensArg = args.indexOf('--screens');
 const SCREENS = screensArg >= 0 ? path.resolve(args[screensArg + 1]) : '';
 if (SCREENS) fs.mkdirSync(SCREENS, { recursive: true });
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const failures = [];
 const notes = [];
 const fail = (m) => failures.push(m);
@@ -83,6 +83,12 @@ try {
     return { ...opened, hits };
   }
 
+  // The second Buy button (after the "What's inside" previews) follows the same switch.
+  async function secondBuyClosed(page, label) {
+    const state = await page.evaluate(() => ({ hidden: document.getElementById('kit-buy-again').hidden, href: document.getElementById('kit-buy-inside').getAttribute('href') }));
+    if (!state.hidden || state.href !== '#') fail(`${label}: second Buy button stayed open (${JSON.stringify(state)})`);
+  }
+
   // 1. Field Kit checkout: closed until configured AND the [DAVE] terms are filled in.
   const noPlaceholders = ['**/field-kit/', async (route) => {
     const html = fs.readFileSync(path.join(ROOT, 'field-kit/index.html'), 'utf8').replace(/ data-dave-placeholder/g, '');
@@ -118,6 +124,7 @@ try {
   for (const bad of [{ provider: 'stripe', url: 'https://evil.example/pay', mode: 'link' }, { provider: 'stripe', url: 'http://buy.stripe.com/x', mode: 'link' }, { provider: 'paypal', url: 'https://buy.stripe.com/x', mode: 'link' }]) {
     const { page, context } = await openWith('/field-kit/', bad, [noPlaceholders]);
     if (!(await page.locator('#kit-buy').isHidden())) fail(`checkout accepted a bad link ${JSON.stringify(bad)}`);
+    await secondBuyClosed(page, `bad link ${JSON.stringify(bad)}`);
     await context.close();
   }
   {
@@ -128,6 +135,7 @@ try {
   for (const priceLabel of ['Price TBD', '[DAVE: price, e.g. $12]', '']) {
     const { page, context } = await openWith('/field-kit/', { provider: 'stripe', url: 'https://buy.stripe.com/test_123', mode: 'link' }, [noPlaceholders], VIEWPORTS.phone, priceLabel);
     if (!(await page.locator('#kit-buy').isHidden())) fail(`checkout opened with placeholder price ${JSON.stringify(priceLabel)}`);
+    await secondBuyClosed(page, `placeholder price ${JSON.stringify(priceLabel)}`);
     if (!/TBD/.test(await page.textContent('#kit-price'))) fail(`placeholder price ${JSON.stringify(priceLabel)} was shown on the page`);
     await context.close();
   }
@@ -135,6 +143,7 @@ try {
     const { page, context } = await openWith('/field-kit/', { provider: 'stripe', url: 'https://buy.stripe.com/test_123', mode: 'link' }, [noPlaceholders], VIEWPORTS.phone, '$12', false);
     const href = await page.getAttribute('#kit-buy', 'href');
     if (!(await page.locator('#kit-buy').isHidden()) || href === 'https://buy.stripe.com/test_123' || await page.locator('#kit-status').isHidden()) fail('checkoutOpen false still opened the Payment Link');
+    await secondBuyClosed(page, 'checkoutOpen false');
     await context.close();
   }
   {
@@ -158,11 +167,29 @@ try {
     if (CHECKOUT_OPEN && SHIPPED_LINK) {
       if (await page.locator('#kit-buy').isHidden() || (await page.getAttribute('#kit-buy', 'href')) !== SHIPPED_LINK || (await page.getAttribute('#kit-buy', 'target')) !== '_blank') fail('shipped config has checkout open but the Buy button did not open the Payment Link');
       if (!(await page.locator('#kit-status').isHidden())) fail('"Checkout opens soon" still shows while checkout is open');
+      const strip = await page.locator('.kit-strip img').evaluateAll((els) => els.map((e) => e.complete && e.naturalWidth > 0));
+      if (strip.length !== 4 || strip.includes(false)) fail(`field kit ${label}: the four kit previews did not load on the first panel (${strip})`);
+      await page.locator('.kit-strip a[href="#genlock-checklist"]').click();
+      await page.waitForTimeout(300);
+      const inView = () => page.evaluate(() => { const r = document.querySelector(location.hash).getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2 && r.height > 0; });
+      if (!(await inView())) fail(`field kit ${label}: a preview did not bring its sheet into view`);
+      if (await page.locator('#kit-buy-inside').isHidden() || (await page.getAttribute('#kit-buy-inside', 'href')) !== SHIPPED_LINK || (await page.getAttribute('#kit-buy-inside', 'target')) !== '_blank') fail(`field kit ${label}: the second Buy button does not open the Payment Link`);
+      await page.evaluate(() => { document.addEventListener('click', (e) => e.preventDefault(), true); document.getElementById('kit-buy').click(); document.getElementById('kit-buy-inside').click(); });
+      const clicks = await page.evaluate(() => window.__events.filter((e) => e.name === 'kit_click').map((e) => e.props.placement));
+      if (clicks.join() !== 'field-kit,field-kit-inside') fail(`field kit ${label}: Buy clicks not tracked per button (${clicks})`);
     } else if (!(await page.locator('#kit-buy').isHidden()) || await page.locator('#kit-buy-disabled').isHidden() || (await page.getAttribute('#kit-buy', 'href') || '').includes('buy.stripe.com')) fail('shipped config opened checkout while the switch is off');
     if (await page.locator('[data-dave-placeholder]').count()) fail('Field Kit page still has [DAVE] placeholder blocks');
     if (/DRAFT/.test(await page.textContent('body'))) fail('Field Kit page shows a DRAFT marker');
     if (errors.length) fail(`field kit ${label} console errors: ${errors.join(' | ')}`);
     await shotFull(page, `field-kit-${label}.png`);
+    await context.close();
+  }
+  {
+    // Troubleshooting practice links straight to a sheet.
+    const { page, context } = await open('/field-kit/#edid-hdcp-tree', VIEWPORTS.phone);
+    await page.waitForTimeout(300);
+    const top = await page.evaluate(() => document.getElementById('edid-hdcp-tree').getBoundingClientRect().top);
+    if (!(top >= 0 && top < VIEWPORTS.phone.height / 2)) fail(`field kit: a direct link to a sheet left it off screen (top ${Math.round(top)})`);
     await context.close();
   }
   notes.push(CHECKOUT_OPEN && SHIPPED_LINK ? 'shipped config (checkoutOpen true, Stripe Payment Link, price $12): $12 shown, Buy button opens buy.stripe.com in a new tab (never clicked)' : 'shipped config: $12 shown, checkout closed (checkoutOpen is false or the Payment Link is still a placeholder)');

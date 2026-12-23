@@ -27,10 +27,27 @@
   }
   events.track('page_view', { page: 'field-kit' });
 
+  // The reader opens the right tab for a sheet link; bring the sheet itself into view.
+  function showSheet() {
+    var match = /^#(tearing-card|edid-hdcp-tree|genlock-checklist|tear-test)$/.exec(location.hash);
+    var sheet = match && document.getElementById(match[1]);
+    if (sheet) sheet.scrollIntoView({ block: 'start' });
+  }
+  // js/public-viewport.js handles in-page links with pushState, which fires no hashchange.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href^="#"]');
+    if (link) setTimeout(showSheet, 0);
+  });
+  window.addEventListener('hashchange', function () { setTimeout(showSheet, 0); });
+  window.addEventListener('load', function () { setTimeout(showSheet, 0); });
+
   var checkout = window.SBDCheckout ? window.SBDCheckout.resolve(cfg.checkout) : null;
   var placeholders = document.querySelectorAll('[data-dave-placeholder]').length;
   var buy = document.getElementById('kit-buy');
   var off = document.getElementById('kit-buy-disabled');
+  // The second Buy button, after the previews. It follows the same switch.
+  var again = document.getElementById('kit-buy-again');
+  var inside = document.getElementById('kit-buy-inside');
   var note = document.getElementById('kit-buy-note');
   var status = document.getElementById('kit-status');
   var closedNote = 'Want it when it\'s ready? Email <a href="mailto:avbydave@gmail.com?subject=Field%20Kit">avbydave@gmail.com</a>.';
@@ -39,6 +56,11 @@
       buy.hidden = true;
       buy.removeAttribute('target');
       buy.href = '#';
+    }
+    if (again) again.hidden = true;
+    if (inside) {
+      inside.removeAttribute('target');
+      inside.href = '#';
     }
     if (off) off.hidden = false;
     if (status) status.hidden = false;
@@ -59,15 +81,24 @@
   if (status) status.hidden = true;
   if (note) note.textContent = 'Secure checkout by ' + checkout.label + '. Your download link appears right after payment.';
   buy.addEventListener('click', function () { events.track('kit_click', { placement: 'field-kit', provider: checkout.provider }); });
+  if (inside) {
+    inside.href = checkout.url;
+    inside.addEventListener('click', function () { events.track('kit_click', { placement: 'field-kit-inside', provider: checkout.provider }); });
+  }
+  if (again) again.hidden = false;
 
   if (!checkout.overlay) {
-    buy.target = '_blank';
-    buy.rel = 'noopener noreferrer';
+    [buy, inside].forEach(function (link) {
+      if (!link) return;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    });
     return;
   }
   // Overlay: load the provider's script. If the CSP blocks it (see checkout.md),
   // the button stays a normal link to the same checkout.
   buy.classList.add(checkout.overlay.className);
+  if (inside) inside.classList.add(checkout.overlay.className);
   var script = document.createElement('script');
   script.src = checkout.overlay.script;
   script.async = true;

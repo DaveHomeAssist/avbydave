@@ -9,6 +9,7 @@ status: published
 last_verified: 2026-09-18
 related_tools: [av-video, sdi-reach, extender-check, bandwidth-fit, connector-capabilities, handshake-walk, gear-reference]
 glossary: [SDI, 3G-SDI, 12G-SDI, HDMI, scaler, frame rate conversion, distribution amplifier, reclocking, VESA, raster, ISO recording, LUT]
+kit_sheet: edid-hdcp-tree
 sources:
   - id: bmd-products
     title: Blackmagic Design product pages (Micro Converter, Mini Converter, Teranex Mini, Video Assist)

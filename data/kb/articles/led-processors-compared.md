@@ -9,6 +9,7 @@ status: published
 last_verified: 2026-12-08
 related_tools: [led-wall-calculator, led-pitch, led-artifacts, av-video]
 glossary: [LED processor, receiving card, pixel pitch, canvas, genlock, refresh rate, 3D LUT]
+kit_sheet: genlock-checklist
 sources:
   - id: brompton-compare
     title: Brompton Technology, Tessera processor comparison

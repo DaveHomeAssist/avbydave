@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseFrontMatter, renderMarkdown, checkBoundary, checkArticle, loadDenylist, loadIndex, loadArticles } from './kb_lib.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, KIT_SHEETS, parseFrontMatter, renderMarkdown, checkBoundary, checkArticle, loadDenylist, loadIndex, loadArticles } from './kb_lib.mjs';
 
 // The private-term list is not stored in this public repository; the boundary tests use a fixture term.
 process.env.AVBD_KB_PRIVATE_TERMS = [process.env.AVBD_KB_PRIVATE_TERMS, 'Walnut Street'].filter(Boolean).join(',');
@@ -91,4 +93,22 @@ test('every indexed article loads and stays inside the boundary', () => {
   const articles = loadArticles(index);
   assert.equal(articles.length, index.articles.length);
   for (const a of articles) assert.deepEqual(checkBoundary(a.text, a.id, denylist), [], a.id);
+});
+
+test('a kit sheet must be one the Field Kit page shows, and only named articles carry its card', () => {
+  const base = { id: 'a', title: 'T', category: 'cameras', type: 'how-to', summary: 'S', status: 'published', last_verified: '2026-12-06', entry: { id: 'a' }, text: 'ok', sources: [{ id: 's', title: 'Maker', url: 'https://example.com' }], accuracy: [{ claim: 'X', status: 'confirmed', source: 's' }] };
+  const ctx = { tools: new Set(), gear: new Set(), categories: new Set(['cameras']), denylist };
+  assert.deepEqual(checkArticle({ ...base, kit_sheet: 'edid-hdcp-tree' }, ctx), []);
+  assert.ok(checkArticle({ ...base, kit_sheet: 'toString' }, ctx).some((p) => /kit_sheet "toString" is not one of/.test(p)));
+  const kitPage = fs.readFileSync(path.join(ROOT, 'field-kit/index.html'), 'utf8');
+  for (const [id, sheet] of Object.entries(KIT_SHEETS)) {
+    assert.ok(kitPage.includes(`id="${id}"`) && kitPage.includes(`<h2>${sheet.name}</h2>`), id);
+    assert.ok(fs.existsSync(path.join(ROOT, 'field-kit/img', sheet.image)), sheet.image);
+  }
+  for (const a of loadArticles()) {
+    if (a.status !== 'published') continue;
+    const html = fs.readFileSync(path.join(ROOT, 'learn', a.id, 'index.html'), 'utf8');
+    assert.equal(html.includes('class="kb-kit"'), Boolean(a.kit_sheet), a.id);
+    if (a.kit_sheet) assert.doesNotMatch(html.slice(html.indexOf('class="kb-kit"'), html.indexOf('</aside>', html.indexOf('class="kb-kit"'))), /\$\d/, `${a.id}: the price belongs on the Field Kit page`);
+  }
 });

@@ -54,6 +54,12 @@
       a.kit-btn:hover { background: var(--av-brand-strong); }
       .kit-buy-note { margin: 0; color: var(--av-muted); font-size: 14px; flex-basis: 100%; }
       .kit-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; margin: 0 0 12px; border-radius: 8px; border: 1px solid var(--av-line); background: #0c1016; }
+      .kit-subhead { margin: 0 0 10px; font-size: 18px; }
+      .kit-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; padding: 0; list-style: none; }
+      .kit-sheet { display: block; height: 100%; padding: 8px; border-radius: var(--av-radius-card); background: var(--av-surface); border: 1px solid var(--av-line); color: var(--av-text); font-size: 14px; font-weight: 650; line-height: 1.3; text-decoration: none; }
+      .kit-sheet:hover { border-color: var(--av-brand-strong); }
+      .kit-strip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; margin: 0 0 8px; border-radius: 6px; background: #0c1016; }
+      .kit-buy-again { margin: 0 0 24px; }
       .kit-terms { display: grid; gap: 12px; margin: 0 0 24px; }
       .kit-terms section { padding: 16px; border-radius: var(--av-radius-card); background: var(--av-surface); border: 1px solid var(--av-line); }
       .kit-terms h2 { margin: 0 0 6px; font-size: 18px; }
@@ -69,7 +75,7 @@
       footer a { color: var(--av-text-2); display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; margin-right: 14px; }
       /* Links inside running text keep the line height but have a 44 by 44 target. */
       main p a:not([class]), main li a:not([class]) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -11px; }
-      @media (min-width: 720px) { .kit-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 720px) { .kit-grid { grid-template-columns: 1fr 1fr; } .kit-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
       .kit-reference-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
       .kit-reference-links a, .kit-reference summary { display: inline-flex; align-items: center; min-height: 44px; }
@@ -112,18 +118,30 @@
         <button type="button" class="kit-btn" id="kit-buy-disabled" disabled hidden aria-describedby="kit-buy-note">Checkout not open yet</button>
         <a class="kit-btn" id="kit-buy" href="https://buy.stripe.com/cNifZg4N98oy776fKgdEs00" target="_blank" rel="noopener noreferrer">Buy the Field Kit</a>
         <p class="kit-buy-note" id="kit-buy-note">Secure checkout by Stripe. Your download link appears right after payment.</p>
+        <p class="kit-buy-note">Full refund within 14 days if it doesn't help. One purchase covers you and your crew.</p>
         <p class="kit-buy-note">How your information is handled: <a href="/privacy-policy.html">Privacy Policy</a>.</p>
       </div>
 
-      <nav class="kit-reference-links" aria-label="Free signal references"><a href="#field-notes">Field Notes</a><a href="learn/">Live AV practice</a><a href="power-lighting/">Power and lighting planners</a><a href="troubleshooting/">Troubleshooting practice</a><a href="references/">AV field references</a><a href="network/">Network, PoE and fiber checks</a><a href="viewing/">Viewing and camera calculators</a><a href="#bandwidth-fit">Video bandwidth fit</a><a href="#timecode-math">Timecode calculator</a><a href="#frame-rates">Frame rate field card</a><a href="#three-clocks">Three clocks demo</a><a href="#connector-capabilities">Connector capability sheet</a><a href="#extender-check">HDMI extender check</a><a href="#sdi-reach">SDI cable reach</a></nav>
+      <h2 class="kit-subhead" id="kit-get-title">What you get</h2>
+      <ul class="kit-strip" aria-labelledby="kit-get-title">
+        <li><a class="kit-sheet" href="#tearing-card"><img src="img/troubleshooting-card-preview.jpg" width="600" height="450" decoding="async" alt="" /><span>Tearing troubleshooting card</span></a></li>
+        <li><a class="kit-sheet" href="#edid-hdcp-tree"><img src="img/edid-hdcp-tree-preview.jpg" width="600" height="450" decoding="async" alt="" /><span>EDID/HDCP decision tree</span></a></li>
+        <li><a class="kit-sheet" href="#genlock-checklist"><img src="img/genlock-checklist-preview.jpg" width="600" height="450" decoding="async" alt="" /><span>Genlock and reference checklist</span></a></li>
+        <li><a class="kit-sheet" href="#tear-test"><img src="img/tear-test-preview.jpg" width="600" height="450" decoding="async" alt="" /><span>Browser tear-test page</span></a></li>
+      </ul>
+
+      <h2 class="kit-subhead" id="kit-free-title">Free references</h2>
+      <nav class="kit-reference-links" aria-labelledby="kit-free-title"><a href="#field-notes">Field Notes</a><a href="learn/">Live AV practice</a><a href="power-lighting/">Power and lighting planners</a><a href="troubleshooting/">Troubleshooting practice</a><a href="references/">AV field references</a><a href="network/">Network, PoE and fiber checks</a><a href="viewing/">Viewing and camera calculators</a><a href="#bandwidth-fit">Video bandwidth fit</a><a href="#timecode-math">Timecode calculator</a><a href="#frame-rates">Frame rate field card</a><a href="#three-clocks">Three clocks demo</a><a href="#connector-capabilities">Connector capability sheet</a><a href="#extender-check">HDMI extender check</a><a href="#sdi-reach">SDI cable reach</a></nav>
 </section>
 <section id="inside" data-public-panel="What's inside" data-public-fit>
       <ul class="kit-grid" aria-label="What's in the kit">
-        <li><img src="img/troubleshooting-card-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the tearing troubleshooting card: the symptom table and the first checks" /><h2>Tearing troubleshooting card</h2><p>The checks in order, from "is it the source or the display?" to frame rate, vsync/frame lock and reference. One printable page, one phone-sized version.</p></li>
+        <li id="tearing-card"><img src="img/troubleshooting-card-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the tearing troubleshooting card: the symptom table and the first checks" /><h2>Tearing troubleshooting card</h2><p>The checks in order, from "is it the source or the display?" to frame rate, vsync/frame lock and reference. One printable page, one phone-sized version.</p></li>
         <li id="edid-hdcp-tree"><img src="img/edid-hdcp-tree-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the EDID/HDCP decision tree: the opening yes/no questions" /><h2>EDID/HDCP decision tree</h2><p>No picture, wrong resolution, or a black screen that flickers back: a yes/no path through the handshake, with what to swap or reset at each branch.</p></li>
-        <li><img src="img/genlock-checklist-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the genlock and reference checklist: the planning tick boxes" /><h2>Genlock and reference checklist</h2><p>Reference type and format, termination, which devices should lock, and how to confirm each one actually did, before doors.</p></li>
-        <li><img src="img/tear-test-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Preview of the browser tear-test page: moving white bars with frame and late-frame counters" /><h2>Browser tear-test page</h2><p>Open it on any screen to see whether the path tears or stutters: moving bars, a frame counter and a refresh-rate readout.</p></li>
+        <li id="genlock-checklist"><img src="img/genlock-checklist-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the genlock and reference checklist: the planning tick boxes" /><h2>Genlock and reference checklist</h2><p>Reference type and format, termination, which devices should lock, and how to confirm each one actually did, before doors.</p></li>
+        <li id="tear-test"><img src="img/tear-test-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Preview of the browser tear-test page: moving white bars with frame and late-frame counters" /><h2>Browser tear-test page</h2><p>Open it on any screen to see whether the path tears or stutters: moving bars, a frame counter and a refresh-rate readout.</p></li>
       </ul>
+
+      <p class="kit-buy-again" id="kit-buy-again"><a class="kit-btn" id="kit-buy-inside" href="https://buy.stripe.com/cNifZg4N98oy776fKgdEs00" target="_blank" rel="noopener noreferrer">Buy the Field Kit</a></p>
 
       <div class="kit-terms" aria-label="Delivery, refunds and licence">
         <section aria-labelledby="kit-delivery-title">

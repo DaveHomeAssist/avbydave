@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {
-  ROOT, KB_DIR, OUT_DIR, ORIGIN, escapeHtml, inline, renderMarkdown,
+  ROOT, KB_DIR, OUT_DIR, ORIGIN, KIT_SHEETS, escapeHtml, inline, renderMarkdown,
   loadIndex, loadArticles, loadDenylist, checkArticle, checkBoundary,
 } from './kb_lib.mjs';
 
@@ -160,6 +160,14 @@ function linkFor(id, depth) {
   return `<a href="${escapeHtml(href)}"${l.external ? ' rel="noopener noreferrer"' : ''}>${escapeHtml(l.name)}</a>`;
 }
 
+function kitCard(a) {
+  const sheet = KIT_SHEETS[a.kit_sheet];
+  if (!sheet) return '';
+  const href = `../../field-kit/?utm_source=avbydave&utm_medium=referral&utm_campaign=field-kit&utm_content=learn-${a.id}`;
+  return `<aside class="kb-kit" aria-labelledby="kit"><img src="../../field-kit/img/${sheet.image}" width="600" height="450" loading="lazy" decoding="async" alt=""><div><p class="kb-kit-from">In the Field Kit</p><h2 id="kit">${escapeHtml(sheet.name)}</h2><p>${escapeHtml(sheet.text)} Printable, and sized to read on a phone at the rack.</p><p><a href="${escapeHtml(href)}">See the Field Kit</a> <small>Paid download, four references</small></p></div></aside>
+`;
+}
+
 function articlePage(a, published) {
   const { html, toc } = renderMarkdown(a.body);
   const cat = categories.get(a.category);
@@ -185,7 +193,7 @@ ${rail(published, 2, a.id)}
 ${terms.length ? `<div data-av-terms="${terms.join(' ')}" hidden></div>` : ''}
 ${toc.length > 2 ? `<nav class="kb-toc" aria-label="On this page"><h2>On this page</h2><ul>${toc.map((t) => `<li><a href="#${t.id}">${inline(t.text)}</a></li>`).join('')}</ul></nav>` : ''}
 ${html}
-${tools ? `<section class="kb-related" aria-labelledby="try"><h2 id="try">Try it</h2><ul>${tools}</ul></section>` : ''}
+${kitCard(a)}${tools ? `<section class="kb-related" aria-labelledby="try"><h2 id="try">Try it</h2><ul>${tools}</ul></section>` : ''}
 ${gearLinks ? `<section class="kb-related" aria-labelledby="gear"><h2 id="gear">Gear sheets</h2><ul>${gearLinks}</ul></section>` : ''}${modelLinks ? `<section class="kb-related" aria-labelledby="models"><h2 id="models">3D models</h2><ul>${modelLinks}</ul></section>` : ''}
 <section aria-labelledby="sources"><h2 id="sources">Sources</h2><ol class="kb-sources">${sources}</ol></section>
 <section aria-labelledby="accuracy"><h2 id="accuracy">Accuracy log</h2>

@@ -48,6 +48,12 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--av-s
 .kb-toc a{display:inline-flex;min-height:44px;align-items:center}
 .kb-related ul,.kb-more{padding-left:1.2rem}
 .kb-related a,.kb-more a,.kb-sources a{display:inline-flex;min-height:44px;align-items:center}
+.kb-kit{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:1rem;align-items:start;margin:2rem 0;padding:1rem;border:1px solid var(--av-line-strong);border-radius:var(--av-radius-card,14px);background:var(--av-surface)}
+.kb-kit img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:8px;background:#0c1016}
+.kb-kit h2{margin:.1rem 0 .3rem;font-size:1.2rem}
+.kb-kit p{margin:0 0 .3rem}
+.kb-kit-from,.kb-kit small{color:var(--av-muted);font-size:.9rem}
+.kb-kit a{display:inline-flex;min-height:44px;align-items:center;margin-right:.6rem;font-weight:700}
 .kb-cards{list-style:none;padding:0;display:grid;gap:.75rem}
 .kb-cards a{display:grid;gap:.2rem;padding:.85rem 1rem;border:1px solid var(--av-line);border-radius:var(--av-radius-card,14px);background:var(--av-surface);color:var(--av-text);text-decoration:none}
 .kb-cards a:hover{border-color:var(--av-brand-strong,var(--av-accent-strong))}
@@ -64,6 +70,8 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--av-s
   .kb-rail{max-height:7.5rem;border-right:0;border-bottom:1px solid var(--av-line);padding:.25rem .75rem}
   .kb-rail h2{margin:.5rem 0 0}
   .kb-main{padding:1rem 1rem 2.5rem}
+  .kb-kit{grid-template-columns:96px minmax(0,1fr);gap:.8rem;padding:.8rem}
+  .kb-kit small{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-@media print{html,body{height:auto;overflow:visible}body{display:block}.kb-top,.kb-rail,.kb-skip,.kb-pager{display:none}.kb-shell{display:block}.kb-main{overflow:visible}}
+@media print{html,body{height:auto;overflow:visible}body{display:block}.kb-top,.kb-rail,.kb-skip,.kb-pager,.kb-kit{display:none}.kb-shell{display:block}.kb-main{overflow:visible}}

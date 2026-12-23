@@ -11,6 +11,12 @@ export const ORIGIN = 'https://avbydave.com';
 export const ACCURACY = ['confirmed', 'corrected', 'unverified', 'estimate'];
 export const TYPES = ['explainer', 'how-to', 'decision-guide', 'troubleshooting', 'field-note', 'gear-guide', 'reference'];
 export const STATES = ['draft', 'review', 'published'];
+/* Field Kit sheets an article can name with `kit_sheet`. Names and descriptions
+   match field-kit/index.html. No price here: the Field Kit page owns it. */
+export const KIT_SHEETS = {
+  'edid-hdcp-tree': { name: 'EDID/HDCP decision tree', image: 'edid-hdcp-tree-preview.jpg', text: 'A yes/no path through the handshake, with what to swap or reset at each branch.' },
+  'genlock-checklist': { name: 'Genlock and reference checklist', image: 'genlock-checklist-preview.jpg', text: 'Reference type and format, termination, which devices should lock, and how to confirm each one did.' },
+};
 
 /* Front matter is a small YAML subset: `key: value`, inline `[a, b]` lists,
    and lists of maps written `- key: value` with indented continuation keys. */
@@ -164,6 +170,7 @@ export function checkArticle(article, { tools, gear, models, categories, denylis
   for (const id of article.related_gear || []) if (!gear.has(id)) problems.push(`${where}: related gear "${id}" is not a Gear Reference sheet.`);
   // `models` is the Equipment Lab inventory; a caller that does not pass it skips the check.
   for (const id of article.related_models || []) if (models && !models.has(id)) problems.push(`${where}: related model "${id}" is not an Equipment Lab entry.`);
+  if (article.kit_sheet && !Object.hasOwn(KIT_SHEETS, article.kit_sheet)) problems.push(`${where}: kit_sheet "${article.kit_sheet}" is not one of ${Object.keys(KIT_SHEETS).join(', ')}.`);
   const sources = new Map((article.sources || []).map((s) => [s.id, s]));
   for (const s of sources.values()) {
     if (!/^https:\/\//.test(s.url || '')) problems.push(`${where}: source "${s.id}" needs an https URL.`);
