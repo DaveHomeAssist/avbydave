@@ -162,6 +162,183 @@
   - `done_when:` Dave decides each row: PixelForge domain ownership (GitHub PixelForge #92), production error collection (DIAG-1), beehiiv subscribe URL, DMARC/CAA/security.txt (registrar access), rollback runbook/required checks on main (branch protection approval).
   - `notes:` No action until Dave decides. Analytics row stays as is (never remove analytics; analytics decisions are Dave's).
 
+## Phase 6 — User journey gaps (added Dec 24 at Dave's request; not sized against the Jan 4 window)
+
+Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chromium with emulated phones; not tested on Safari or a physical phone.
+
+- [ ] **Q-017** — (P1) Rename "Export show" so it names the department it exports
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The console export button and its help text name the open department, the label matches the file it saves in every pack, and checks are green.
+  - `notes:` Today the button saves only the open department (`apps/av-suite/src/App.tsx`). Start here: it reduces the risk of lost work.
+
+- [ ] **Q-018** — (P1) Add whole show export and restore
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` One file exported from a console with several saved departments restores every one of them in a clean browser, covered by a browser test. Restore previews what it will replace. Single department files still import.
+  - `notes:` Build before Q-019: this file defines the data that named shows must carry.
+
+- [ ] **Q-019** — (P1) Add named shows: new, duplicate, switch
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Two named shows survive save, switch and reload, existing single plan data migrates without loss, and a browser test covers both.
+  - `notes:` needs Dave: approve the data model. Depends on Q-018. Today each department holds one plan, and a new Video plan replaces the old one once saved.
+
+- [ ] **Q-020** — (P1) Remove the false "changed in another tab" banner on the Teleprompter
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Opening the second window remote leaves the reader clear, a real edit in another tab still warns, and a test covers both cases.
+  - `notes:` The banner appears each time the second window remote is opened. Page: `teleprompter.html`.
+
+- [ ] **Q-021** — (P1) Teleprompter phone remote: deploy the relay, or stop offering it until then
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Either a phone pairs and drives the reader live, or no page or control offers a phone remote while the relay address is empty.
+  - `notes:` The relay address in `js/teleprompter-remote-config.js` is empty. Deploying needs Dave's Cloudflare account (steps in `apps/teleprompter-relay/README.md`). An agent can do the second option now; if so, record that deployment still waits on Dave.
+
+- [ ] **Q-022** — (P1) Load one linked example show inside the console
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` From an empty console, one action fills Show Ops, Audio and Video with the same fictional show without leaving `/av/`, existing saved work is never replaced without a confirmation, and a browser test covers it.
+  - `notes:` Today gig samples fill only Show Ops, and "Try a demo" leaves for systembydave.com/demos.
+
+- [ ] **Q-023** — (P2) Add plain word synonyms to search
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` In `/av-search/`, each of these returns a relevant result: church, rider, floor plan, packing list, livestream, crew schedule, invoice, inventory, hdmi not working, wireless mic frequencies, how big a screen. A test holds the list.
+  - `notes:` All of these returned nothing on Dec 24. Where no tool exists, point to the nearest honest answer.
+
+- [ ] **Q-024** — (P2) Add edit, remove and dates in Front Office
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Clients, venues and jobs can be edited and removed, removing a linked record warns first, jobs have a date, older files still import, and tests cover it.
+  - `notes:` Today records can only be added; job updates work.
+
+- [ ] **Q-025** — (P2) Build a crew call sheet with a calendar file
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Crew entries have a call time field, the printed page is a call sheet with show name, times, roles and contacts, and an .ics file downloads.
+  - `notes:` Today call time is free text and the print is the app screen, titled "Untitled show".
+
+- [ ] **Q-026** — (P2) Add clean print to every pack and shorten the Cue Sheet print
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Audio, Video, Lighting, Infrastructure, The Shop, Show Control and Front Office each have a Print button whose output has no app controls, and an 8 cue Cue Sheet prints on two pages or fewer.
+  - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24.
+
+- [ ] **Q-027** — (P2) Link Learn and the simple tools from home, add work samples and a brief form
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Home links directly to Learn, Teleprompter, Show Timer, Cue Sheet and StagePlotter; work samples and a show brief form are live.
+  - `notes:` The links can ship now. needs Dave: which work samples to show, and where submitted briefs go.
+
+- [ ] **Q-028** — (P3) Clean up small page defects
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Tool text is 12 px or larger, `/stickers/` and `/privacy-policy.html` do not scroll at page level at 1440x900, `/console-guide/` opens offline after a first visit, and the StagePlotter title no longer says System by Dave.
+  - `notes:` Overlaps the under 12 px text and accessibility findings in Q-014; fix once.
+
+## Phase 7 — Documentation from the user journey audit (added Dec 24)
+
+- [ ] **Q-029** — (P1) Create `docs/user-journeys.md`
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The file holds the five simulated people, the 24 journeys with actions, expected outcome and current status, and the automated check that proves each one or "none".
+  - `notes:` Label the people as simulated, not research. Source: user journey audit of Dec 24 (10 complete, 11 partial or unproven, 3 broken), saved in Dave's Claude project; ask Dave for it if unreachable.
+
+- [ ] **Q-030** — (P1) Create `AGENTS.md` and `CLAUDE.md`, and put the claim protocol in the repo
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Both files exist and match how this repo is built, checked and released, and the full claim protocol is readable from the repo.
+  - `notes:` The protocol now lives only on the Grok Bot box, so cloud agents cannot read it. Needs an agent with access to that box, or Dave, to supply the text.
+
+- [ ] **Q-031** — (P2) Move or link the 13 docs that live only in `system-by-dave`
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Each doc path that avbydave files mention resolves here or links to its real location.
+  - `notes:` av-console, av-suite-consolidation-stage0, av-suite-shell, av-workspace, fmp-model-catalog-contract, gear-reference-contract, kb-contract, launch/README, launch/analytics, launch/checkout, launch/email, teleprompter-remote, throwline-catalog-contract.
+
+- [ ] **Q-032** — (P2) Correct `CLAUDE.md` in `system-by-dave`
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` It no longer describes AV source that moved to avbydave on Dec 15, and points here instead.
+  - `notes:` File is in Matrix's lane; coordinate there.
+
+- [ ] **Q-033** — (P2) Fill the TBD fields in `catalog.project.json`
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Roadmap, known issues, changelog and status hold current facts with no TBD left, or an unknown is stated plainly.
+  - `notes:` Take facts from this queue and the docs; do not invent any.
+
+- [ ] **Q-034** — (P2) Mark the September spec and UX audit as superseded
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The September consolidation spec in `system-by-dave` and the September UX and screenflow audit in Notion each open with a superseded note naming the current source.
+  - `notes:` Both predate the current console.
+
+- [ ] **Q-035** — (P2) Settle the two roadmaps
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` One roadmap is named as governing, and the other says so.
+  - `notes:` needs Dave: say which governs, the A0 to A6 phases or the 46 of 50 venue neutral ledger.
+
 ## Held / later (not in this window unless Dave lifts the hold)
 - Signal Path course (hold).
 - Field Kit $12 launch (hold, pending signed-out Drive access). Checked Dec 23 2026 by claude:mickey: checkout is live at $12, and the download folder opens signed out with all 7 files, so that condition is met.
