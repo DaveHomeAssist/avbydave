@@ -169,11 +169,11 @@
 Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chromium with emulated phones; not tested on Safari or a physical phone.
 
 - [ ] **Q-017** — (P1) Rename "Export show" so it names the department it exports
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-24T09:11:53-05:00`
+  - `lease_until:` `2026-12-24T11:11:53-05:00`
+  - `branch_or_pr:` `claude/q-017-export-label` (local only, not pushed)
   - `done_when:` The console export button and its help text name the open department, the label matches the file it saves in every pack, and checks are green.
   - `notes:` Today the button saves only the open department (`apps/av-suite/src/App.tsx`). Start here: it reduces the risk of lost work.
 
