@@ -5,7 +5,7 @@
 - **Claim atomically:** pick the highest-priority `open` task whose dependencies are `done`; set `status: claimed`, `claimed_by` (`<agent>:<host-or-bot>`, e.g. `grokbot:tally`, `codex:mickey`, `claude:duncan`), `claimed_at`, `lease_until` (+2h, ET `-05:00`); commit `queue: claim Q-XXX (<agent>)` and push to `main`. One active claim per agent unless tasks are independent.
 - **On push conflict:** `git pull --rebase`; if another agent claimed it, abort and pick the next `open` task. Never force-push or overwrite an active claim. Reclaim only if `lease_until` expired >15 min and the branch/PR has no commits in 30 min.
 - **Finish:** done → `[x]`, `status: done`, proof in `notes:`, commit `queue: complete Q-XXX (<agent>)`. Blocked → `status: blocked`, `claimed_by: none`, blocker in `notes:`. Handoff → push WIP branch, `status: open`, `claimed_by: none`, resume notes + branch.
-- **Guardrails:** merges and deploys are autonomous when green (Dave, Dec 15). Park as `blocked` (never run autonomously): spending money, destructive deletions (incl. leftover branch deletions), external sends, and Notion writes (paused per Dave's Dec 20 security rule). Never remove analytics.
+- **Guardrails:** merges and deploys are autonomous when green (Dave, Dec 15). Park as `blocked` (never run autonomously): spending money, destructive deletions (incl. leftover branch deletions), and external sends. Notion writes are allowed. Never remove analytics.
 - Full protocol: `/home/box/Dave/queues/CLAIM-PROTOCOL.md` (Grok Bot box). Source plan: Tally's 2-week queue refresh, Dec 21 2026 (~11:30 PM ET). Canonical live queue is this file.
 
 ## Phase 1 — Land and confirm what others depend on (Dec 22 – Dec 23)
@@ -34,17 +34,17 @@
   - `claimed_at:` `none`
   - `lease_until:` `none`
   - `branch_or_pr:` `none`
-  - `done_when:` Dave's decision recorded; if retiring: the outside Codex publisher task is identified and targets only `DaveHomeAssist/avbydave`; Matrix updates/removes dual-publish steps in `system-by-dave/docs/engineering-daily.md`; Notion `REF | AV by Dave | Video Engineering Daily` updated once Notion writes resume.
+  - `done_when:` Dave's decision recorded; if retiring: the outside Codex publisher task is identified and targets only `DaveHomeAssist/avbydave`; Matrix updates/removes dual-publish steps in `system-by-dave/docs/engineering-daily.md`; Notion `REF | AV by Dave | Video Engineering Daily` updated.
   - `notes:` needs Dave: retire systembydave.com/demos/engineering-daily/ or keep dual-publishing, and identify outside Codex publisher task. 057 and 058 landed in both repos; both `release.json` identical (latest 058). Legacy files stay in place.
 
 - [ ] **Q-004** — Notion status catch-up on `PRJ | AV by Dave` and `DB | AV by Dave | Issues`
-  - `status:` `blocked`
+  - `status:` `open`
   - `claimed_by:` `none`
   - `claimed_at:` `none`
   - `lease_until:` `none`
   - `branch_or_pr:` `none`
   - `done_when:` `PRJ | AV by Dave` roadmap line (46/50) and Issues rows still marked "Awaiting deploy confirmation" reflect the current state.
-  - `notes:` Notion writes paused per Dave's Dec 20 security rule.
+  - `notes:` Unblocked Dec 24: there is no Notion write hold. Dave never asked for one.
 
 ## Phase 2 — Verify the Field Notes publisher on one repo (after Q-003; ~Dec 23 – Dec 29)
 
@@ -142,7 +142,7 @@
   - `lease_until:` `2026-12-22T02:13:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` A read-only verification report lists each open pre-split row (e.g. demos hub overflow, `storage.persist()`, accessibility re-check, LED Wall TBT, tablet 720–1099 px drag/resize) as done / still-open / not applicable on live `avbydave.com`, with evidence.
-  - `notes:` Verified Dec 22 2026, 12:13–12:35 AM ET by grokbot:tally (read-only). Report: `/home/box/Dave/tally/issue-backlog-live-verification-2026-12-22.md`. Live `sourceCommit`: `ca4bde6360ba4b3c1268d11d8cbe276883a425d7`. All 16 open rows (4 In progress, 12 Not started) checked: done 0, still-open 7 (rows 3 `/av/` speed [Q-011], 4 `storage.persist()` missing on teleprompter/show timer, 6 draw-panels menu placement at 1440 px, 11 Throwline TBT [3D bot lane], 14 LED Wall TBT, 15 accessibility re-check [238/240 axe runs clean, 2 findings at 320 px + Pause film aria-name + <12 px text + 22×44 teleprompter color inputs], 16 tablet 720–1099 px drag/resize), not-applicable 3 (rows 1 systembydave header [Matrix], 2 demos hub redirect, 5 blank Notion row), held-for-dave 6 (rows 7, 8, 9, 10, 12, 13 — all Q-015). Notion write-back held per Dec 20 security rule.
+  - `notes:` Verified Dec 22 2026, 12:13–12:35 AM ET by grokbot:tally (read-only). Report: `/home/box/Dave/tally/issue-backlog-live-verification-2026-12-22.md`. Live `sourceCommit`: `ca4bde6360ba4b3c1268d11d8cbe276883a425d7`. All 16 open rows (4 In progress, 12 Not started) checked: done 0, still-open 7 (rows 3 `/av/` speed [Q-011], 4 `storage.persist()` missing on teleprompter/show timer, 6 draw-panels menu placement at 1440 px, 11 Throwline TBT [3D bot lane], 14 LED Wall TBT, 15 accessibility re-check [238/240 axe runs clean, 2 findings at 320 px + Pause film aria-name + <12 px text + 22×44 teleprompter color inputs], 16 tablet 720–1099 px drag/resize), not-applicable 3 (rows 1 systembydave header [Matrix], 2 demos hub redirect, 5 blank Notion row), held-for-dave 6 (rows 7, 8, 9, 10, 12, 13 — all Q-015). Notion write-back was not done in this run; Notion writes are allowed (Dave, Dec 24: there is no hold).
 
 - [x] **Q-016** — Field Kit conversion: show the product at the Buy button and link it from matching Learn articles
   - `status:` `done`
