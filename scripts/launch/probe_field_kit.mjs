@@ -194,6 +194,33 @@ try {
   }
   notes.push(CHECKOUT_OPEN && SHIPPED_LINK ? 'shipped config (checkoutOpen true, Stripe Payment Link, price $12): $12 shown, Buy button opens buy.stripe.com in a new tab (never clicked)' : 'shipped config: $12 shown, checkout closed (checkoutOpen is false or the Payment Link is still a placeholder)');
 
+  // The green buttons use --av-brand-ink, so they stay readable (4.5:1) in every theme.
+  const contrast = (page, selector) => page.locator(selector).first().evaluate((el) => {
+    const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const style = getComputedStyle(el);
+    const [hi, lo] = [lum(style.color), lum(style.backgroundColor)].sort((a, b) => b - a);
+    return (hi + 0.05) / (lo + 0.05);
+  });
+  async function readableButtons(page, label, selectors) {
+    for (const theme of ['dark', 'light', 'white', 'black']) {
+      await page.evaluate((t) => document.documentElement.setAttribute('data-av-theme', t), theme);
+      for (const selector of selectors) {
+        await page.mouse.move(0, 0);
+        const ratios = [await contrast(page, selector)];
+        if (await page.locator(selector).first().isVisible()) { await page.locator(selector).first().hover(); ratios.push(await contrast(page, selector)); }
+        if (Math.min(...ratios) < 4.5) fail(`${label} ${theme}: ${selector} text contrast ${ratios.map((r) => r.toFixed(2)).join(', hovered ')}; needs 4.5`);
+      }
+    }
+  }
+  if (CHECKOUT_OPEN && SHIPPED_LINK) {
+    const kit = await open('/field-kit/', VIEWPORTS.desktop);
+    await readableButtons(kit.page, 'field kit', ['#kit-buy', '#kit-buy-inside']);
+    await kit.context.close();
+    const guide = await open('/console-guide/', VIEWPORTS.desktop);
+    await readableButtons(guide.page, 'console guide', ['.cg-cta a.cg-btn']);
+    await guide.context.close();
+  }
+
   // 3. After-payment download page (Stripe redirect target). The button and the
   //    payment line need the link registered by hash (fieldKit.download.sha256).
   const DL = 'https://drive.google.com/drive/folders/abc123';
@@ -225,6 +252,7 @@ try {
     await page.goto(`${BASE}/field-kit/thanks/?dl=${encodeURIComponent('https://drive.google.com/drive/folders/other999')}`); await page.waitForLoadState('load');
     if ((await linkChecked(page)) !== 'registered' || (await page.getAttribute('#ty-download', 'href')) !== DL) fail(`thanks ${label}: an unregistered link replaced the registered one kept in this tab`);
     await noHorizontalScroll(page, `thanks ${label}`);
+    await readableButtons(page, `thanks ${label}`, ['#ty-download']);
     if (errors.length) fail(`thanks ${label} console errors: ${errors.join(' | ')}`);
     await shotFull(page, `field-kit-thanks-${label}.png`);
     await context.close();
