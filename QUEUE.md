@@ -1,12 +1,14 @@
 # AV by Dave — Queue (Dec 21, 2026 – Jan 4, 2027)
 
+> **One task list:** `DB | Agent Work Queue` in Dave's Notion is the task list for every agent, and its page holds the full rules. This file is this repo's claim lock and working copy of those rows. Claim here first by push, then set the matching row (Queue Key `avbydave/Q-001`) to agree. Every new task gets a row too. Close both in the same session, with the date, the result and a commit or PR link. If the two disagree, check git and the PR, then correct both. If you cannot write to Notion, update this file and say so in your report.
+
 ## How to Claim
 - **Sync first:** `git fetch origin && git pull --rebase origin main`, then read this file.
 - **Claim atomically:** pick the highest-priority `open` task whose dependencies are `done`; set `status: claimed`, `claimed_by` (`<agent>:<host-or-bot>`, e.g. `grokbot:tally`, `codex:mickey`, `claude:duncan`), `claimed_at`, `lease_until` (+2h, ET `-05:00`); commit `queue: claim Q-XXX (<agent>)` and push to `main`. One active claim per agent unless tasks are independent.
 - **On push conflict:** `git pull --rebase`; if another agent claimed it, abort and pick the next `open` task. Never force-push or overwrite an active claim. Reclaim only if `lease_until` expired >15 min and the branch/PR has no commits in 30 min.
 - **Finish:** done → `[x]`, `status: done`, proof in `notes:`, commit `queue: complete Q-XXX (<agent>)`. Blocked → `status: blocked`, `claimed_by: none`, blocker in `notes:`. Handoff → push WIP branch, `status: open`, `claimed_by: none`, resume notes + branch.
 - **Guardrails:** merges and deploys are autonomous when green (Dave, Dec 15). Park as `blocked` (never run autonomously): spending money, destructive deletions (incl. leftover branch deletions), and external sends. Notion writes are allowed. Never remove analytics.
-- Full protocol: `/home/box/Dave/queues/CLAIM-PROTOCOL.md` (Grok Bot box). Source plan: Tally's 2-week queue refresh, Dec 21 2026 (~11:30 PM ET). Canonical live queue is this file.
+- Full protocol: `/home/box/Dave/queues/CLAIM-PROTOCOL.md` (Grok Bot box). Source plan: Tally's 2-week queue refresh, Dec 21 2026 (~11:30 PM ET). Claims are made in this file.
 
 ## Phase 1 — Land and confirm what others depend on (Dec 22 – Dec 23)
 
