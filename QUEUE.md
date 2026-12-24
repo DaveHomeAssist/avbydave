@@ -144,14 +144,14 @@
   - `done_when:` A read-only verification report lists each open pre-split row (e.g. demos hub overflow, `storage.persist()`, accessibility re-check, LED Wall TBT, tablet 720–1099 px drag/resize) as done / still-open / not applicable on live `avbydave.com`, with evidence.
   - `notes:` Verified Dec 22 2026, 12:13–12:35 AM ET by grokbot:tally (read-only). Report: `/home/box/Dave/tally/issue-backlog-live-verification-2026-12-22.md`. Live `sourceCommit`: `ca4bde6360ba4b3c1268d11d8cbe276883a425d7`. All 16 open rows (4 In progress, 12 Not started) checked: done 0, still-open 7 (rows 3 `/av/` speed [Q-011], 4 `storage.persist()` missing on teleprompter/show timer, 6 draw-panels menu placement at 1440 px, 11 Throwline TBT [3D bot lane], 14 LED Wall TBT, 15 accessibility re-check [238/240 axe runs clean, 2 findings at 320 px + Pause film aria-name + <12 px text + 22×44 teleprompter color inputs], 16 tablet 720–1099 px drag/resize), not-applicable 3 (rows 1 systembydave header [Matrix], 2 demos hub redirect, 5 blank Notion row), held-for-dave 6 (rows 7, 8, 9, 10, 12, 13 — all Q-015). Notion write-back held per Dec 20 security rule.
 
-- [ ] **Q-016** — Field Kit conversion: show the product at the Buy button and link it from matching Learn articles
-  - `status:` `claimed`
+- [x] **Q-016** — Field Kit conversion: show the product at the Buy button and link it from matching Learn articles
+  - `status:` `done`
   - `claimed_by:` `claude:mickey`
   - `claimed_at:` `2026-12-23T18:56:00-05:00`
   - `lease_until:` `2026-12-23T20:56:00-05:00`
   - `branch_or_pr:` `feat/field-kit-conversion`
   - `done_when:` `/field-kit/` shows the four kit previews and the 14-day refund on its first panel, a second Buy button follows the "What's inside" previews and obeys the `checkoutOpen` switch, the Learn articles on EDID/HDCP and genlock carry a Field Kit card, price stays $12, `js/sbd-events.js` and `js/sbd-launch-config.js` are unchanged, checks pass, and the change is read back live.
-  - `notes:` Requested by Dave Dec 23 2026 (ship the top unblocked revenue move).
+  - `notes:` Requested by Dave Dec 23 2026 (ship the top unblocked revenue move). Done Dec 23 2026 by claude:mickey in `3bf1db5f193e11233585e0bc523ebbec362c8809`; Deploy Pages 51468592585 green (10 of 10 jobs), live `sourceCommit` matches. Read back live 7:17 PM ET at 1440x900 and 390x844: four previews loaded, 14-day refund line shown, both Buy buttons go to the same Stripe link, price $12, no page errors. All four Learn cards live with their pictures loaded. `npm run smoke:field-kit-checkout` PASS. Live `js/sbd-events.js` and `js/sbd-launch-config.js` match `ce9e647` byte for byte. Follow-up `2d6820a360e3054bdc1126506938da114c36f7e5`: the Buy, download and Console Guide buttons had near-black text on dark green in light mode (2.9:1, older than this item); they now use `--av-brand-ink`, 6.24:1 read back live 8:20 PM ET, and `probe:field-kit` checks it. Its Deploy Pages run 51471985378 passed on attempt 2; attempt 1 hung in "Install browsers" until the 30-minute limit. No test purchase was made. `test:av-accessibility` keyboard journey fails on Mickey with or without this change; it passed in CI.
 
 - [ ] **Q-015** — Held-for-Dave backlog rows
   - `status:` `blocked`
@@ -164,7 +164,7 @@
 
 ## Held / later (not in this window unless Dave lifts the hold)
 - Signal Path course (hold).
-- Field Kit $12 launch (hold, pending signed-out Drive access).
+- Field Kit $12 launch (hold, pending signed-out Drive access). Checked Dec 23 2026 by claude:mickey: checkout is live at $12, and the download folder opens signed out with all 7 files, so that condition is met.
 - Deleting leftover branches `verify/avbd-field-note-056/057/058`, `fix/equipment-lab-landscape-list` (needs Dave's yes).
 - `system-by-dave` Field Notes file deletion (Matrix; needs Dave's deletion approval, see Q-005).
 
