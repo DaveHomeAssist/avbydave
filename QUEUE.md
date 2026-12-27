@@ -343,14 +343,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 
 ## Scheduled publishing
 
-- [ ] **Q-038** (P2) Publish the December 27 Field Note on the blog
-  - `status:` `claimed`
+- [x] **Q-038** (P2) Publish the December 27 Field Note on the blog
+  - `status:` `done`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2026-12-27T08:03:27-05:00`
   - `lease_until:` `2026-12-27T10:03:27-05:00`
   - `branch_or_pr:` `verify/avbd-field-note-063`
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
-  - `notes:` December 27, 2026. Preserve all earlier editions and the December 25 gap.
+  - `notes:` 2026-12-27. Verified 063 on both sites, including the interactive reader and all story hashes. [PR 24](https://github.com/DaveHomeAssist/avbydave/pull/24) merged as `83441f3e1171a8c216209487a595d245520263cf`.
 
 - [x] **Q-037** (P2) Publish the December 26 Field Note on the blog
   - `status:` `done`
