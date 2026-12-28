@@ -71,6 +71,9 @@ else {
 if (!has('av/index.html')) fail('the console at /av/ is not published.');
 const home = has('index.html') ? text('index.html') : '';
 if (!/id="getBehindConsole"[^>]*href="[^"]*av\/"/.test(home) && !/href="[^"]*av\/"[^>]*id="getBehindConsole"/.test(home)) fail('home page has no "Get behind the console" link to /av/.');
+for (const [href, label] of [['/learn/', 'Learn'], ['/teleprompter.html', 'Teleprompter'], ['/show-timer.html', 'Show Timer'], ['/cue-sheet.html', 'Cue Sheet'], ['/stage-plot.html', 'StagePlotter']]) {
+  if (!home.includes(`href="${href}"`) || !home.includes(`>${label}</a>`)) fail(`home page has no direct ${label} link to ${href}.`);
+}
 
 // First visits open dark everywhere (Dave, Dec 15 2026). Saved choices still win.
 const DARK_DEFAULTS = [

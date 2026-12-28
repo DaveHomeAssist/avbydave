@@ -211,7 +211,7 @@ function assertRailRegistryContracts(registry) {
     if (!registry.baseAssets.includes(asset)) fail(`Rail asset is missing from baseAssets: ${asset}.`);
     if (!registry.offlineAssets().includes(asset)) fail(`Rail asset is missing from offlineAssets: ${asset}.`);
   });
-  if (registry.version !== 'v20261228-show-restore') fail(`AV cache generation is not current: ${registry.version}.`);
+  if (registry.version !== 'v20261228-home-tool-links') fail(`AV cache generation is not current: ${registry.version}.`);
   if (registry.offlineAssets().some((asset) => /^https?:/i.test(asset))) fail('Offline assets include an external host.');
 
   const storageKeyCount = registry.tools.flatMap((tool) => tool.storageKeys || []).length;
@@ -299,6 +299,11 @@ function assertPageContracts(registry) {
   if (!siteHome.includes('href="../av/"') || !/<a class="hp-skip" href="#main">/.test(siteHome) || !/id="main" tabindex="-1"/.test(siteHome)) {
     fail('The avbydave.com home page must link the console at /av/ and open with a skip link to its content.');
   }
+  [['/learn/', 'Learn'], ['/teleprompter.html', 'Teleprompter'], ['/show-timer.html', 'Show Timer'], ['/cue-sheet.html', 'Cue Sheet'], ['/stage-plot.html', 'StagePlotter']].forEach(([href, label]) => {
+    if (!siteHome.includes(`href="${href}"`) || !siteHome.includes(`>${label}</a>`)) {
+      fail(`The avbydave.com home page must link ${label} at ${href}.`);
+    }
+  });
   // One theme owner per origin: the home page reads and writes the AV tools' own saved choice.
   if (!read('av-home/home.js').includes("'av-theme-mode.v1'")) fail('The avbydave.com home page must use the shared av-theme-mode.v1 theme choice.');
 
