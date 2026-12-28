@@ -72,7 +72,7 @@ Retained browser probes serve the `apps/<app>/dist` fixtures. Department packs a
 
 - Merges and deploys are autonomous when green (Dave, Dec 15).
 - Never remove analytics. Keep `js/sbd-events.js` and the `analytics` block in `js/sbd-launch-config.js` published.
-- Never spend money, change pricing or billing (the Field Kit stays $12), delete branches or files destructively, or send external messages without Dave's yes.
+- Never spend money, change pricing or billing (the Field Kit stays $12), delete branches or files destructively, or send external messages without Dave's yes. Leftover branch deletions need Dave's yes and stay `blocked`. Follow `QUEUE.md` and this file for that local rule. [`docs/claim-protocol.md`](docs/claim-protocol.md) remains the canonical protocol text.
 - Never put `DaveRobertson9353@gmail.com` anywhere public. `avbydave@gmail.com` is the public contact.
 - Every page links `favicon.svg`, `favicon.ico`, and `apple-touch-icon.png`.
 - First visits default to dark. The shared preference key is `av-theme-mode.v1`. A saved choice still wins.
