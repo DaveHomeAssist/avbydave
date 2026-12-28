@@ -370,14 +370,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
   - `notes:` Daily release for December 25, 2026. Keep earlier releases intact.
 
-- [ ] **Q-039** — (P1) Give live deploys their own concurrency queue
-  - `status:` `claimed`
+- [x] **Q-039** — (P1) Give live deploys their own concurrency queue
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-28T00:56:08-05:00`
   - `lease_until:` `2026-12-28T02:56:08-05:00`
   - `branch_or_pr:` `claude/deploy-concurrency`
   - `done_when:` Pull request checks can no longer cancel a waiting main deploy, every required check still gates the deploy, an older run cannot publish over a newer one, tests cover it, and a deploy is read back live.
-  - `notes:` Requested by Dave Dec 28 2026. Scope: `.github/` and the CI docs only.
+  - `notes:` Done Dec 28 2026, 1:10 AM ET by claude:av-by-dave-thread in `714327ea01d488dba2f021c615fbb0c2e53362bd`. Only the `deploy` job queues now (`pages-deploy`, `queue: max`, never cancelled); checks share no group. `.github/scripts/pages_release_order.py` skips publishing when a newer main commit is already live. Deploy Pages run 52235703772 passed 10 of 10 jobs and live `sourceCommit` matches. A manual branch run (52235524758) checked at the same time as main deploys. Limits are in `docs/ci-checks.md`.
 
 ## Held / later (not in this window unless Dave lifts the hold)
 - Signal Path course (hold).
