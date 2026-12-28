@@ -278,14 +278,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 
 ## Phase 7 — Documentation from the user journey audit (added Dec 24)
 
-- [ ] **Q-029** — (P1) Create `docs/user-journeys.md`
+- [x] **Q-029** — (P1) Create `docs/user-journeys.md`
   - `status:` `open`
   - `claimed_by:` `none`
   - `claimed_at:` `none`
   - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `63991ba`
   - `done_when:` The file holds the five simulated people, the 24 journeys with actions, expected outcome and current status, and the automated check that proves each one or "none".
-  - `notes:` Label the people as simulated, not research. Source: user journey audit of Dec 24 (10 complete, 11 partial or unproven, 3 broken), saved in Dave's Claude project; ask Dave for it if unreachable.
+  - `notes:` Done Dec 28 2026 by claude:av-by-dave-thread in `63991ba1b37b71d346139684cee73c3a2ed2dd53`; `npm run verify`, `npm run build` and Deploy Pages run 52393128183 passed. The file keeps the Dec 24 audit result (10 complete, 11 partial, 3 broken) apart from the Dec 28 recheck at `2cdec01` (14 complete, 9 partial, 1 not possible). Checks: 8 journeys fully proven, 9 in part, 7 none. The five people are labeled simulated. When a task changes a journey, update its row there.
 
 - [x] **Q-030** — (P1) Create `AGENTS.md` and `CLAUDE.md`, and put the claim protocol in the repo
   - `status:` `done`
