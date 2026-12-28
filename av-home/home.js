@@ -84,7 +84,7 @@
     timeline.from(copy.children, { y: 24, opacity: 0, duration: .7, stagger: .075, clearProps: 'transform,opacity' })
       .from(visual, { clipPath: 'inset(10% 5% 10% 5% round 18px)', opacity: .3, duration: 1.05, clearProps: 'clipPath,opacity' }, 0);
     if (section.id === 'tools') {
-      timeline.from('.throw-copy > *, .throw-stage, .throw-shot', {
+      timeline.from('.home-direct-tools a, .throw-copy > *, .throw-stage, .throw-shot', {
         y: 16, opacity: 0, duration: .64, stagger: .06, clearProps: 'transform,opacity'
       }, .14);
     }
