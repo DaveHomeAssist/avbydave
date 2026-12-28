@@ -361,14 +361,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
   - `notes:` 2026-12-26. Verified 062 on both sites, including the interactive countdown and all story hashes. [PR 23](https://github.com/DaveHomeAssist/avbydave/pull/23) merged as `4e32534397852c42f9cf16d0b85f5f509697f9c9`.
 
-- [ ] **Q-036** (P2) Publish the December 25 Field Note on the blog
-  - `status:` `claimed`
+- [x] **Q-036** (P2) Publish the December 25 Field Note on the blog
+  - `status:` `dropped`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2026-12-25T08:03:52-05:00`
-  - `lease_until:` `2026-12-25T10:03:52-05:00`
+  - `lease_until:` `none`
   - `branch_or_pr:` `verify/avbd-field-note-062`
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
-  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact.
+  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact. Dropped 2026-12-28: the December 26 release ([PR 23](https://github.com/DaveHomeAssist/avbydave/pull/23)) used this branch for Field Note 062 and kept December 25 as a gap on purpose. The claim expired December 25.
 
 ## Held / later (not in this window unless Dave lifts the hold)
 - Signal Path course (hold).
