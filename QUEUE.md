@@ -279,10 +279,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 ## Phase 7 — Documentation from the user journey audit (added Dec 24)
 
 - [ ] **Q-029** — (P1) Create `docs/user-journeys.md`
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-28T16:47:55-05:00`
+  - `lease_until:` `2026-12-28T18:47:55-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` The file holds the five simulated people, the 24 journeys with actions, expected outcome and current status, and the automated check that proves each one or "none".
   - `notes:` Label the people as simulated, not research. Source: user journey audit of Dec 24 (10 complete, 11 partial or unproven, 3 broken), saved in Dave's Claude project; ask Dave for it if unreachable.
