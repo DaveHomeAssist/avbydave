@@ -8,7 +8,7 @@
 - **On push conflict:** `git pull --rebase`; if another agent claimed it, abort and pick the next `open` task. Never force-push or overwrite an active claim. Reclaim only if `lease_until` expired >15 min and the branch/PR has no commits in 30 min.
 - **Finish:** done → `[x]`, `status: done`, proof in `notes:`, commit `queue: complete Q-XXX (<agent>)`. Blocked → `status: blocked`, `claimed_by: none`, blocker in `notes:`. Handoff → push WIP branch, `status: open`, `claimed_by: none`, resume notes + branch.
 - **Guardrails:** merges and deploys are autonomous when green (Dave, Dec 15). Park as `blocked` (never run autonomously): spending money, destructive deletions (incl. leftover branch deletions), and external sends. Notion writes are allowed. Never remove analytics.
-- Full protocol: `/home/box/Dave/queues/CLAIM-PROTOCOL.md` (Grok Bot box). Source plan: Tally's 2-week queue refresh, Dec 21 2026 (~11:30 PM ET). Claims are made in this file.
+- Full protocol: [`docs/claim-protocol.md`](docs/claim-protocol.md) (synced from `/home/box/Dave/queues/CLAIM-PROTOCOL.md` on the Grok Bot box). Source plan: Tally's 2-week queue refresh, Dec 21 2026 (~11:30 PM ET). Claims are made in this file.
 
 ## Phase 1 — Land and confirm what others depend on (Dec 22 – Dec 23)
 
@@ -195,23 +195,23 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Two named shows survive save, switch and reload, existing single plan data migrates without loss, and a browser test covers both.
   - `notes:` Dave approved the named-shows data model Dec 27 2026, 11:45 PM ET (relayed by Sgt Pepper). Depends on Q-018.
 
-- [ ] **Q-020** — (P1) Remove the false "changed in another tab" banner on the Teleprompter
-  - `status:` `claimed`
+- [x] **Q-020** — (P1) Remove the false "changed in another tab" banner on the Teleprompter
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-27T23:48:00-05:00`
   - `lease_until:` `2026-12-28T01:48:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/26`
   - `done_when:` Opening the second window remote leaves the reader clear, a real edit in another tab still warns, and a test covers both cases.
-  - `notes:` The banner appears each time the second window remote is opened. Page: `teleprompter.html`. Claimed by grokbot:tally with Q-021 (independent of `/av/`).
+  - `notes:` Merged Dec 27 2026, 11:57 PM ET (`dffab0e0d428ada2d2fd3e085809b7b58eaa4db0`, PR #26). Second-window remote now acts as a control surface and no longer writes reader script/preferences (`teleprompter.script.v1`, `teleprompter.preferences.v1`), keeping the reader banner clear while real edits in another reader tab still warn. Verified: `npm run verify`, `npm run build`, `test:teleprompter-remote` (19 passed), `probe:teleprompter-remote` (57 passed), `probe:import-xss` (2 passed), hosted `contract` CI green (`52227685605`).
 
-- [ ] **Q-021** — (P1) Teleprompter phone remote: deploy the relay, or stop offering it until then
-  - `status:` `claimed`
+- [x] **Q-021** — (P1) Teleprompter phone remote: deploy the relay, or stop offering it until then
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-27T23:48:00-05:00`
   - `lease_until:` `2026-12-28T01:48:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/26`
   - `done_when:` Either a phone pairs and drives the reader live, or no page or control offers a phone remote while the relay address is empty.
-  - `notes:` The relay address in `js/teleprompter-remote-config.js` is empty. Deploying needs Dave's Cloudflare account (`apps/teleprompter-relay/README.md`). Claimed by grokbot:tally for option 2 (stop offering phone remote while relay address is empty; deployment still waits on Dave).
+  - `notes:` Merged Dec 27 2026, 11:57 PM ET (`dffab0e0d428ada2d2fd3e085809b7b58eaa4db0`, PR #26) — option 2 shipped: while `js/teleprompter-remote-config.js` has an empty `TELEPROMPTER_RELAY_URL`, the phone pairing dialog stays hidden (incl. from assistive tech), Remote opens the same-browser remote window, and leftover pairing links do not present a phone remote. Relay code remains intact so setting a relay URL re-enables phone pairing; Cloudflare relay deployment (`apps/teleprompter-relay/README.md`) still waits on Dave's Cloudflare account. Verified: `test:teleprompter-remote` (19 passed), `probe:teleprompter-remote` (57 passed, covering both empty and configured relay), hosted `contract` CI green (`52227685605`).
 
 - [ ] **Q-022** — (P1) Load one linked example show inside the console
   - `status:` `open`
@@ -287,14 +287,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` The file holds the five simulated people, the 24 journeys with actions, expected outcome and current status, and the automated check that proves each one or "none".
   - `notes:` Label the people as simulated, not research. Source: user journey audit of Dec 24 (10 complete, 11 partial or unproven, 3 broken), saved in Dave's Claude project; ask Dave for it if unreachable.
 
-- [ ] **Q-030** — (P1) Create `AGENTS.md` and `CLAUDE.md`, and put the claim protocol in the repo
-  - `status:` `claimed`
+- [x] **Q-030** — (P1) Create `AGENTS.md` and `CLAUDE.md`, and put the claim protocol in the repo
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-27T23:48:00-05:00`
   - `lease_until:` `2026-12-28T01:48:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/25`
   - `done_when:` Both files exist and match how this repo is built, checked and released, and the full claim protocol is readable from the repo.
-  - `notes:` Claimed by grokbot:tally; supplying full `/home/box/Dave/queues/CLAIM-PROTOCOL.md` text from the Grok Bot box.
+  - `notes:` Merged Dec 27 2026, 11:57 PM ET (`0500a5690194ae216de5e5f1e711d811e7e6795d`, PR #25). Added root `AGENTS.md`, `CLAUDE.md` (verified against `package.json`, `.github/workflows/pages.yml`, and local leftover-branch-deletion guardrail), and verbatim `docs/claim-protocol.md` from `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Verified: `npm run verify`, `npm run build` (844 files, 43 sitemap URLs; agent docs not published), hosted `contract` CI green (`52227578651`).
 
 - [ ] **Q-031** — (P2) Move or link the 13 docs that live only in `system-by-dave`
   - `status:` `open`
