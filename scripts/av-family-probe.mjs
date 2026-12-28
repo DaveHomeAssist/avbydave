@@ -7,14 +7,14 @@ import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 
 export const FAMILIES = {
-  video: { route: 'av-video', label: 'Video', key: 'sbd.avVideo.v1', document: 'Project', field: 'Plan name' },
-  audio: { route: 'av-audio', label: 'Audio', key: 'sbd.avAudio.v1', document: 'Project', field: 'Plan title' },
-  'show-control': { route: 'show-control', label: 'Show Control', key: 'sbd.showControl.v1', document: 'Project', field: 'Run title' },
-  'show-ops': { route: 'show-ops', label: 'Show Ops', key: 'sbd.showOps.document.v1', document: 'Project', field: 'Show name' },
-  'front-office': { route: 'front-office', label: 'Front Office', key: 'sbd.frontOffice.document.v1', document: 'Clients', field: 'Client name' },
-  shop: { route: 'the-shop', label: 'The Shop', key: 'sbd.shop.v1', document: 'Project', field: 'Plan name' },
-  infrastructure: { route: 'infrastructure', label: 'Power, Network & Cable', key: 'sbd.infrastructure.v1', document: 'Project', field: 'Plan name' },
-  lighting: { route: 'av-lighting', label: 'Lighting', key: 'sbd.avLighting.v1', document: 'Project', field: 'Show name' },
+  video: { route: 'av-video', label: 'Video', key: 'sbd.avVideo.v1', document: 'Project', field: 'Plan name', file: 'av-video.json' },
+  audio: { route: 'av-audio', label: 'Audio', key: 'sbd.avAudio.v1', document: 'Project', field: 'Plan title', file: 'av-audio.json' },
+  'show-control': { route: 'show-control', label: 'Show Control', key: 'sbd.showControl.v1', document: 'Project', field: 'Run title', file: 'show-control-backup.json' },
+  'show-ops': { route: 'show-ops', label: 'Show Ops', key: 'sbd.showOps.document.v1', document: 'Project', field: 'Show name', file: 'show-ops-backup.json' },
+  'front-office': { route: 'front-office', label: 'Front Office', key: 'sbd.frontOffice.document.v1', document: 'Clients', field: 'Client name', file: 'front-office.json' },
+  shop: { route: 'the-shop', label: 'The Shop', key: 'sbd.shop.v1', document: 'Project', field: 'Plan name', file: 'the-shop-plan.json' },
+  infrastructure: { route: 'infrastructure', label: 'Power, Network & Cable', key: 'sbd.infrastructure.v1', document: 'Project', field: 'Plan name', file: 'infrastructure-plan.json' },
+  lighting: { route: 'av-lighting', label: 'Lighting', key: 'sbd.avLighting.v1', document: 'Project', field: 'Show name', file: 'av-lighting-plan.json' },
 };
 const ROOT = resolve(import.meta.dirname, '..');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -101,8 +101,14 @@ export async function probeFamily(pack, baseOverride) {
     for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) if (key !== family.key) assert.equal(after[key], before[key], `Save keeps ${key}`);
     await suiteTopic(page, 'Project');
     const download = page.waitForEvent('download');
-    await header.getByRole('button', { name: 'Export', exact: true }).click();
-    assert.deepEqual(JSON.parse(await readFile(await (await download).path(), 'utf8')), JSON.parse(raw));
+    const exportName = `Export ${family.label}`;
+    const exportButton = page.locator('dialog.topic-menu[open]').getByRole('button', { name: exportName, exact: true });
+    assert.equal(await exportButton.getAttribute('aria-label'), exportName);
+    assert.match(await exportButton.getAttribute('title') || '', new RegExp(`^Export the ${family.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} .+ as ${family.file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+    await exportButton.click();
+    const exported = await download;
+    assert.equal(exported.suggestedFilename(), family.file, `${pack} export filename matches the department`);
+    assert.deepEqual(JSON.parse(await readFile(await exported.path(), 'utf8')), JSON.parse(raw));
     await page.reload();
     await recallPanel(page, family.document);
     if (pack === 'front-office') await page.getByRole('heading', { name: `Synthetic ${pack} cutover`, exact: true }).waitFor();
