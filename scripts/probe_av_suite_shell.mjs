@@ -155,7 +155,7 @@ try {
   assert.equal(await page.locator('.console-panel #delayDistance').inputValue(), '123', 'field sets recall into the native panel');
   const summaryExport = page.waitForEvent('download');
   await suiteTopic(page, 'Project');
-  await page.locator('.suite-actions').getByRole('button', { name: 'Export', exact: true }).click();
+  await page.locator('dialog.topic-menu[open]').getByRole('button', { name: 'Export AV Calculator', exact: true }).click();
   await closeTopics(page);
   assert.match(await readFile(await (await summaryExport).path(), 'utf8'), /123/, 'existing summary export retains current inputs');
 
@@ -672,7 +672,7 @@ try {
       await suiteTopic(shortPage, 'Appearance');
       assert.equal(await shortPage.getByLabel('Palette').isVisible(), true, `${width}x${height}: the palette is in the Menu`);
       await suiteTopic(shortPage, 'Project');
-      assert.equal(await shortPage.locator('dialog.topic-menu[open]').getByRole('button', { name: 'Export', exact: true }).isVisible(), true, `${width}x${height}: Export is in the Menu`);
+      assert.equal(await shortPage.locator('dialog.topic-menu[open]').getByRole('button', { name: 'Export Video', exact: true }).isVisible(), true, `${width}x${height}: Export Video is in the Menu`);
       await closeTopics(shortPage);
     } finally { await shortPage.context().close(); }
   }

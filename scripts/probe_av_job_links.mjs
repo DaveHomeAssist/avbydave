@@ -133,7 +133,7 @@ try {
       assert.ok((await page.locator('.suite-plan').textContent()).trim().startsWith(name), `${pack} name survives reload`);
       await suiteTopic(page, 'Project');
       const download = page.waitForEvent('download');
-      await button(page.locator('.suite-header'), 'Export').click();
+      await button(page.locator('dialog.topic-menu[open]'), `Export ${family.label}`).click();
       const exported = await readFile(await (await download).path(), 'utf8');
       assert.equal(JSON.parse(exported).jobId, 'j1', `${pack} export carries the link`);
       return exported;

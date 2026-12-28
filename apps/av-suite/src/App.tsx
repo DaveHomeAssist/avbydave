@@ -14,6 +14,7 @@ import { collectIssues, railIssueCounts, type Issue, type Severity } from "../..
 import { revealIssueRecord } from "../../shared/av-console/issueReveal";
 import { IssuesPanel } from "./IssuesPanel";
 import { addStandalone, mergeIssueLists, readStandalone, removeStandalone, resolveStandalone, STANDALONE_KEY, standaloneIssues, writeStandalone } from "./standaloneIssues";
+import { exportControl } from "./exportControl";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
 import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
@@ -328,6 +329,7 @@ export function App() {
     return { type: panel.type, label: def ? (def.app && def.app !== activePack?.label ? `${def.app}: ${def.name}` : def.name) : shortOf(panel.type) };
   })];
   const activeTitle = activePack ? activePack.label : SPECIALISTS.find(entry => entry.id === activeTool)?.label || "AV by Dave";
+  const exportUi = exportControl(activePack);
   // Readiness as js/av-offline.js reports it. Offline ready is withheld until a
   // service worker actually controls this page.
   const [offline, setOffline] = useState(document.documentElement.dataset.workspaceOffline || "");
@@ -474,14 +476,14 @@ export function App() {
       <div className="suite-identity"><span className="suite-mark" aria-hidden="true">AV</span><div><h1>{activeTitle}</h1><p className="suite-plan" title={activePack?.title}>{activePack ? `${activePack.title} · ${activePack.dirty ? "Unsaved" : "Saved"}` : activeTool ? "Specialist tool · own saved data" : ws.panels.length ? `${ws.panels.length} ${ws.panels.length === 1 ? "panel" : "panels"} open` : "Empty workspace · add any panel"}</p></div></div>
       {context && <span className="suite-context" aria-label="Read-only show context">{context}</span>}
       <div className="suite-actions">
-        <span className="suite-utilities">{installEvent && <button type="button" onClick={() => void promptInstall()}>Install</button>}<button type="button" disabled={!activePack} title={activePack ? `Export the ${activePack.label} show file` : "Open an application to export its show file"} onClick={() => activePack && void run("Export", activePack.label, () => activePack.exportDoc())}>Export show</button></span>
+        <span className="suite-utilities">{installEvent && <button type="button" onClick={() => void promptInstall()}>Install</button>}<button type="button" disabled={exportUi.disabled} title={exportUi.help} aria-label={exportUi.ariaLabel} onClick={() => activePack && void run("Export", activePack.label, () => activePack.exportDoc())}>{exportUi.label}</button></span>
         <span className="suite-theme-toggle"><button type="button" aria-label={lightShown ? "Switch to dark mode" : "Switch to light mode"} title={lightShown ? "Dark mode" : "Light mode"} onClick={toggleLight}><svg aria-hidden="true" viewBox="0 0 24 24">{lightShown ? <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /> : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}</svg></button></span>
         <TopicMenu label="Menu" topics={[
           { name: "Project", description: "Save, export and edit history", content: <>{activePack?.actions}
             <button type="button" onClick={e => { e.currentTarget.closest("dialog")?.close(); openGigPicker(); }}>Pick your gig type</button>
             <button type="button" className="primary" disabled={!activePack || activePack.blocked || busy === "Save"} aria-busy={busy === "Save" || undefined} onClick={() => activePack && void run("Save", activePack.label, () => activePack.save())}>Save{activePack?.dirty ? " •" : ""}</button>
         {installEvent && <button type="button" className="suite-install-menu" onClick={() => void promptInstall()}>Install app</button>}
-        <button type="button" disabled={!activePack} onClick={() => activePack && void run("Export", activePack.label, () => activePack.exportDoc())}>Export</button></> },
+        <button type="button" disabled={exportUi.disabled} title={exportUi.help} aria-label={exportUi.ariaLabel} onClick={() => activePack && void run("Export", activePack.label, () => activePack.exportDoc())}>{exportUi.label}</button></> },
           { name: "Job", description: "The show this plan belongs to", content: <>
             <label className="theme-label"><span>Active job</span><select aria-label="Active job" value={activeJob ? activeJob.id : ""} onChange={e => chooseJob(e.target.value)}><option value="">No active job</option>{jobs.jobs.map(job => <option key={job.id} value={job.id}>{jobLabel(job)}</option>)}</select></label>
             {jobs.error ? <p role="alert">{jobs.error}</p> : jobs.jobs.length === 0 && <p>No saved jobs yet. Add a job in Front Office and Save it.</p>}

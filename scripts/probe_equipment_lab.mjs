@@ -248,7 +248,7 @@ try {
  // Compare the real console export with the standalone catalog linked when scripts are disabled.
  await page.goto(base+'/av/?app=equipment-lab');
  const downloadEvent=page.waitForEvent('download');
- await page.getByRole('button',{name:'Export show',exact:true}).click();
+ await page.getByRole('button',{name:'Export Equipment Lab',exact:true}).click();
  const download=await downloadEvent;
  assert.equal(download.suggestedFilename(),'equipment-lab-catalog.json');
  const catalog=JSON.parse(await readFile(await download.path(),'utf8'));
