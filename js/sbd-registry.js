@@ -534,7 +534,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261223-pixelforge-drafts',
+    version:'v20261228-whole-show-bundle',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
