@@ -259,13 +259,13 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24.
 
 - [ ] **Q-027** — (P2) Link Learn and the simple tools from home, add work samples and a brief form
-  - `status:` `claimed`
-  - `claimed_by:` `grokbot:tally`
-  - `claimed_at:` `2026-12-28T16:47:00-05:00`
-  - `lease_until:` `2026-12-28T18:47:00-05:00`
-  - `branch_or_pr:` `none`
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `#33` (merged as `e3c759c` for the links slice)
   - `done_when:` Home links directly to Learn, Teleprompter, Show Timer, Cue Sheet and StagePlotter; work samples and a show brief form are live.
-  - `notes:` Claimed links slice only (direct home links to Learn, Teleprompter, Show Timer, Cue Sheet, StagePlotter). Work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go.
+  - `notes:` Links slice shipped Dec 28 by grokbot:tally: `e3c759c`, Deploy Pages run 52394355350 10/10 green, live `source.json` = e3c759c; home Tools section links `/learn/`, `/teleprompter.html`, `/show-timer.html`, `/cue-sheet.html`, `/stage-plot.html`, all verified 200 on desktop 1440x900 and mobile 390x844. Remaining work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go. Do not mark done until those ship.
 
 - [ ] **Q-028** — (P3) Clean up small page defects
   - `status:` `open`
