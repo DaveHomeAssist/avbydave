@@ -259,13 +259,13 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24.
 
 - [ ] **Q-027** — (P2) Link Learn and the simple tools from home, add work samples and a brief form
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-28T16:47:00-05:00`
+  - `lease_until:` `2026-12-28T18:47:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Home links directly to Learn, Teleprompter, Show Timer, Cue Sheet and StagePlotter; work samples and a show brief form are live.
-  - `notes:` The links can ship now. needs Dave: which work samples to show, and where submitted briefs go.
+  - `notes:` Claimed links slice only (direct home links to Learn, Teleprompter, Show Timer, Cue Sheet, StagePlotter). Work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go.
 
 - [ ] **Q-028** — (P3) Clean up small page defects
   - `status:` `open`
@@ -279,10 +279,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 ## Phase 7 — Documentation from the user journey audit (added Dec 24)
 
 - [ ] **Q-029** — (P1) Create `docs/user-journeys.md`
-  - `status:` `claimed`
-  - `claimed_by:` `claude:av-by-dave-thread`
-  - `claimed_at:` `2026-12-28T16:47:55-05:00`
-  - `lease_until:` `2026-12-28T18:47:55-05:00`
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
   - `branch_or_pr:` `none`
   - `done_when:` The file holds the five simulated people, the 24 journeys with actions, expected outcome and current status, and the automated check that proves each one or "none".
   - `notes:` Label the people as simulated, not research. Source: user journey audit of Dec 24 (10 complete, 11 partial or unproven, 3 broken), saved in Dave's Claude project; ask Dave for it if unreachable.
