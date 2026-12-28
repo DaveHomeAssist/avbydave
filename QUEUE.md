@@ -170,12 +170,12 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 
 - [ ] **Q-017** — (P1) Rename "Export show" so it names the department it exports
   - `status:` `claimed`
-  - `claimed_by:` `claude:av-by-dave-thread`
-  - `claimed_at:` `2026-12-24T09:11:53-05:00`
-  - `lease_until:` `2026-12-24T11:11:53-05:00`
-  - `branch_or_pr:` `claude/q-017-export-label` (local only, not pushed)
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-27T23:48:00-05:00`
+  - `lease_until:` `2026-12-28T01:48:00-05:00`
+  - `branch_or_pr:` `none`
   - `done_when:` The console export button and its help text name the open department, the label matches the file it saves in every pack, and checks are green.
-  - `notes:` Today the button saves only the open department (`apps/av-suite/src/App.tsx`). Start here: it reduces the risk of lost work.
+  - `notes:` Reclaimed from expired Dec 24 `claude:av-by-dave-thread` lease (local-only branch never pushed). Today the button saves only the open department (`apps/av-suite/src/App.tsx`).
 
 - [ ] **Q-018** — (P1) Add whole show export and restore
   - `status:` `open`
@@ -187,31 +187,31 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Build before Q-019: this file defines the data that named shows must carry.
 
 - [ ] **Q-019** — (P1) Add named shows: new, duplicate, switch
-  - `status:` `blocked`
+  - `status:` `open`
   - `claimed_by:` `none`
   - `claimed_at:` `none`
   - `lease_until:` `none`
   - `branch_or_pr:` `none`
   - `done_when:` Two named shows survive save, switch and reload, existing single plan data migrates without loss, and a browser test covers both.
-  - `notes:` needs Dave: approve the data model. Depends on Q-018. Today each department holds one plan, and a new Video plan replaces the old one once saved.
+  - `notes:` Dave approved the named-shows data model Dec 27 2026, 11:45 PM ET (relayed by Sgt Pepper). Depends on Q-018.
 
 - [ ] **Q-020** — (P1) Remove the false "changed in another tab" banner on the Teleprompter
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-27T23:48:00-05:00`
+  - `lease_until:` `2026-12-28T01:48:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Opening the second window remote leaves the reader clear, a real edit in another tab still warns, and a test covers both cases.
-  - `notes:` The banner appears each time the second window remote is opened. Page: `teleprompter.html`.
+  - `notes:` The banner appears each time the second window remote is opened. Page: `teleprompter.html`. Claimed by grokbot:tally with Q-021 (independent of `/av/`).
 
 - [ ] **Q-021** — (P1) Teleprompter phone remote: deploy the relay, or stop offering it until then
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-27T23:48:00-05:00`
+  - `lease_until:` `2026-12-28T01:48:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Either a phone pairs and drives the reader live, or no page or control offers a phone remote while the relay address is empty.
-  - `notes:` The relay address in `js/teleprompter-remote-config.js` is empty. Deploying needs Dave's Cloudflare account (steps in `apps/teleprompter-relay/README.md`). An agent can do the second option now; if so, record that deployment still waits on Dave.
+  - `notes:` The relay address in `js/teleprompter-remote-config.js` is empty. Deploying needs Dave's Cloudflare account (`apps/teleprompter-relay/README.md`). Claimed by grokbot:tally for option 2 (stop offering phone remote while relay address is empty; deployment still waits on Dave).
 
 - [ ] **Q-022** — (P1) Load one linked example show inside the console
   - `status:` `open`
@@ -288,13 +288,13 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Label the people as simulated, not research. Source: user journey audit of Dec 24 (10 complete, 11 partial or unproven, 3 broken), saved in Dave's Claude project; ask Dave for it if unreachable.
 
 - [ ] **Q-030** — (P1) Create `AGENTS.md` and `CLAUDE.md`, and put the claim protocol in the repo
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-27T23:48:00-05:00`
+  - `lease_until:` `2026-12-28T01:48:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Both files exist and match how this repo is built, checked and released, and the full claim protocol is readable from the repo.
-  - `notes:` The protocol now lives only on the Grok Bot box, so cloud agents cannot read it. Needs an agent with access to that box, or Dave, to supply the text.
+  - `notes:` Claimed by grokbot:tally; supplying full `/home/box/Dave/queues/CLAIM-PROTOCOL.md` text from the Grok Bot box.
 
 - [ ] **Q-031** — (P2) Move or link the 13 docs that live only in `system-by-dave`
   - `status:` `open`
