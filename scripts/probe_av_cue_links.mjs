@@ -7,6 +7,8 @@ import { recallPanel, savePack } from './av-menu-journey.mjs';
 
 const SHOW_CONTROL = 'sbd.showControl.v1';
 const VIDEO = 'sbd.avVideo.v1';
+// Named shows keep a copy of the saved departments and put it back when every live key is gone.
+const NAMED_SHOWS = 'sbd.avSuite.shows.v1';
 const run = cues => JSON.stringify({ schema: 'system-by-dave.show-control.v1', version: 1, title: 'Gala', cues, current: 0, held: false, notes: '', events: [] });
 const cue = (id, number, action) => ({ id, number, time: '', action, owner: '', status: '', notes: '', sourceRow: {} });
 const full = run([cue('cue-1', '1', 'House to half'), cue('cue-2', '2', 'Walk-in video')]);
@@ -28,7 +30,7 @@ try {
 
   for (const [panel, title, add, field] of [['Cameras', 'Cameras', 'Add shot', 'Shot Cue'], ['Playback', 'Playback', 'Add cue', 'Playback Cue']]) {
     await open();
-    await page.evaluate(([a, b]) => { localStorage.removeItem(a); localStorage.removeItem(b); }, [SHOW_CONTROL, VIDEO]);
+    await page.evaluate(keys => { for (const key of keys) localStorage.removeItem(key); }, [SHOW_CONTROL, VIDEO, NAMED_SHOWS]);
     await open();
     await recallPanel(page, panel);
     const layout = page.locator('.sequence-layout').filter({ has: page.getByRole('button', { name: add, exact: true }) });
