@@ -15,6 +15,7 @@ import { revealIssueRecord } from "../../shared/av-console/issueReveal";
 import { IssuesPanel } from "./IssuesPanel";
 import { addStandalone, mergeIssueLists, readStandalone, removeStandalone, resolveStandalone, STANDALONE_KEY, standaloneIssues, writeStandalone } from "./standaloneIssues";
 import { exportControl } from "./exportControl";
+import { exportWholeShow, ShowBundleDialog } from "./ShowBundleDialog";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
 import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
@@ -378,6 +379,7 @@ export function App() {
     if (moveFocus) requestAnimationFrame(() => document.getElementById("workspace")?.focus());
   }
   const [busy, setBusy] = useState("");
+  const [restoreShow, setRestoreShow] = useState(false);
   // Save, export, restore and discard report failures and ignore repeat clicks while one is running.
   async function run(action: string, label: string, task: () => unknown) {
     if (busy) return;
@@ -483,7 +485,9 @@ export function App() {
             <button type="button" onClick={e => { e.currentTarget.closest("dialog")?.close(); openGigPicker(); }}>Pick your gig type</button>
             <button type="button" className="primary" disabled={!activePack || activePack.blocked || busy === "Save"} aria-busy={busy === "Save" || undefined} onClick={() => activePack && void run("Save", activePack.label, () => activePack.save())}>Save{activePack?.dirty ? " •" : ""}</button>
         {installEvent && <button type="button" className="suite-install-menu" onClick={() => void promptInstall()}>Install app</button>}
-        <button type="button" disabled={exportUi.disabled} title={exportUi.help} aria-label={exportUi.ariaLabel} onClick={() => activePack && void run("Export", activePack.label, () => activePack.exportDoc())}>{exportUi.label}</button></> },
+        <button type="button" disabled={exportUi.disabled} title={exportUi.help} aria-label={exportUi.ariaLabel} onClick={() => activePack && void run("Export", activePack.label, () => activePack.exportDoc())}>{exportUi.label}</button>
+            <button type="button" title="Export every saved department as av-show.json" aria-label="Export whole show" onClick={() => exportWholeShow((text, error) => setStatus({ app: "", text, error: Boolean(error) }))}>Export whole show</button>
+            <button type="button" title="Restore every saved department from an av-show.json file" aria-label="Restore whole show" onClick={e => { e.currentTarget.closest("dialog")?.close(); setRestoreShow(true); }}>Restore whole show</button></> },
           { name: "Job", description: "The show this plan belongs to", content: <>
             <label className="theme-label"><span>Active job</span><select aria-label="Active job" value={activeJob ? activeJob.id : ""} onChange={e => chooseJob(e.target.value)}><option value="">No active job</option>{jobs.jobs.map(job => <option key={job.id} value={job.id}>{jobLabel(job)}</option>)}</select></label>
             {jobs.error ? <p role="alert">{jobs.error}</p> : jobs.jobs.length === 0 && <p>No saved jobs yet. Add a job in Front Office and Save it.</p>}
@@ -522,6 +526,7 @@ export function App() {
       <ConsoleWorkspace compact ws={panelWorkspace} label="AV Suite" quick={quick} render={render} onViewsChange={storeViews} notify={text => setStatus({ app: "", text, error: false })} viewTabs={viewTabs} defaultGroup={activePack?.label || (activeApp === TOOL_PREFIX ? "Show tools" : undefined)} groupIcons={chooserIcons} />
     </main>
     <footer role="status" className={`message ${status.error || activePack?.problem ? "error" : ""}`}>{[offlineLabel, storageLabel, ...(activePack?.recovery.errors || []), status.app ? `${status.app}: ${status.text}` : status.text].join(" ")}</footer>
+    <ShowBundleDialog open={restoreShow} dirtyApps={dirtyApps} onClose={() => setRestoreShow(false)} onStatus={(text, error) => setStatus({ app: "", text, error: Boolean(error) })} />
     {packs.map(pack => pack.id === "equipment-lab" ? null : <div key={pack.id} data-pack-dialogs={pack.id}>{pack.dialogs}</div>)}
     {labNeeded && <div data-pack-dialogs="equipment-lab"><EquipmentLabMount host={hosts["equipment-lab"]} packRef={labPackRef} onChange={setLabStamp} /></div>}
   </div>;
