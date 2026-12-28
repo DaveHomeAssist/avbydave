@@ -145,6 +145,7 @@ jobs:
           git diff --exit-code -- av
           npm run test:av-suite-browser
           npm run test:av-whole-show-browser
+          npm run test:av-named-shows-browser
           node --test scripts/av_gig_templates.test.mjs scripts/av_tech_rider.test.mjs scripts/av_viewing_geometry.test.mjs scripts/av_network_budgets.test.mjs scripts/av_training_paths.test.mjs scripts/av_power_lighting.test.mjs scripts/av_troubleshooting.test.mjs scripts/av_field_references.test.mjs scripts/av_gear_expansion.test.mjs
           node scripts/sync_av_search.cjs --check
           node --test scripts/av_show_site.test.mjs scripts/av_glossary.test.mjs scripts/av_search_share.test.mjs

@@ -534,7 +534,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261228-whole-show-bundle',
+    version:'v20261228-named-shows',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
