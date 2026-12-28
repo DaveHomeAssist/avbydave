@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { webcrypto } from 'node:crypto';
+import fs from 'node:fs';
 
 const require = createRequire(import.meta.url);
 const remote = require('../js/teleprompter-remote.js');
@@ -220,4 +221,18 @@ test('the relay carrier refuses bad settings', () => {
   const { FakeSocket } = fakeSocketClass();
   assert.throws(() => remote.createRelayCarrier({ url: 'http://relay.example.com', room: ROOM, WebSocket: FakeSocket, onMessage() {} }));
   assert.throws(() => remote.createRelayCarrier({ url: 'wss://relay.example.com', room: 'abc', WebSocket: FakeSocket, onMessage() {} }));
+});
+
+test('the published relay address stays empty until the phone remote is deployed', () => {
+  const config = fs.readFileSync(new URL('../js/teleprompter-remote-config.js', import.meta.url), 'utf8');
+  assert.match(config, /window\.TELEPROMPTER_RELAY_URL = '';/);
+  assert.equal(remote.relayUrl(''), '');
+});
+
+test('the teleprompter page keeps phone pairing hidden until a relay URL is set', () => {
+  const html = fs.readFileSync(new URL('../teleprompter.html', import.meta.url), 'utf8');
+  assert.match(html, /id="pairBackdrop"[^>]*\bhidden\b/);
+  assert.match(html, /var phoneRemoteEnabled = !!remoteRelayBase;/);
+  assert.match(html, /if\(phoneRemoteEnabled && remoteApi\) openPairDialog\(\);/);
+  assert.match(html, /if\(isRemoteMode && key !== 'teleprompter\.remoteBus\.v1' && key !== 'av-theme-mode\.v1'\)/);
 });

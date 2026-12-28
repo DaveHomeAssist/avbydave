@@ -1817,8 +1817,8 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   </div>
 </div>
 
-<!-- Pairing dialog: a phone or tablet scans the code to become the remote -->
-<div class="rundown-backdrop pair-backdrop" id="pairBackdrop" role="dialog" aria-modal="true" aria-labelledby="pairTitle">
+<!-- Pairing dialog: shown only when js/teleprompter-remote-config.js names a relay. -->
+<div class="rundown-backdrop pair-backdrop" id="pairBackdrop" role="dialog" aria-modal="true" aria-labelledby="pairTitle" hidden aria-hidden="true">
   <div class="rundown pair">
     <div class="rundown-head">
       <div>
@@ -2351,6 +2351,12 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
       },
       set:function(key, value){
         if(!ok || !local) return false;
+        // The remote window is a control surface for the reader. Writing the
+        // reader's saved script, settings, or preferences would look like an
+        // edit in another tab and raise the save-guard banner.
+        if(isRemoteMode && key !== 'teleprompter.remoteBus.v1' && key !== 'av-theme-mode.v1'){
+          return true;
+        }
         try{
           local.setItem(key, value);
           return true;
@@ -2623,6 +2629,7 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   var AV_THEME_STORE = 'av-theme-mode.v1';
   var remoteApi = window.TeleprompterRemote || null;
   var remoteRelayBase = remoteApi ? remoteApi.relayUrl(window.TELEPROMPTER_RELAY_URL) : '';
+  var phoneRemoteEnabled = !!remoteRelayBase;
   var remoteLink = null;
   var remoteRelay = null;
   var remoteRelayStatus = 'off';
@@ -3833,7 +3840,7 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
     }else{
       // A reload in the same tab keeps an existing phone pairing alive.
       var savedToken = sessionGet(REMOTE_PAIR_STORE);
-      if(remoteRelayBase && remoteApi.isToken(savedToken)) startReaderPairing(savedToken);
+      if(phoneRemoteEnabled && remoteApi.isToken(savedToken)) startReaderPairing(savedToken);
       scheduleRemoteState(true);
     }
   }
@@ -3841,7 +3848,7 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   // ---- Relay pairing (phone or tablet on any network) ----
 
   function connectRelay(room, onOpen){
-    if(!remoteLink || !remoteRelayBase) return null;
+    if(!remoteLink || !phoneRemoteEnabled) return null;
     remoteLink.remove('relay');
     remoteRelay = null;
     var carrier;
@@ -3888,8 +3895,9 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   function setupRemoteDevice(){
     var token = remoteApi.readPairToken(window.location.hash);
     if(!token) return;
-    if(!remoteRelayBase){
-      setRemoteNote('This link needs the teleprompter relay, which is switched off on this site.', 'error');
+    if(!phoneRemoteEnabled){
+      // Same-browser remote still works from ?remote=1. Do not present a
+      // phone pairing surface while the relay address is empty.
       return;
     }
     if(remoteLead) remoteLead.textContent = 'Control the reader from this phone or tablet.';
@@ -3960,6 +3968,7 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
 
   var pairLastFocus = null;
   function openPairDialog(){
+    if(!phoneRemoteEnabled) return;
     pairLastFocus = document.activeElement;
     var ready = remotePairToken ? Promise.resolve() : startReaderPairing(remoteApi.newToken());
     ready.then(function(){
@@ -4004,8 +4013,20 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
     fail();
   }
 
+  function syncPhoneRemoteUi(){
+    if(!pairBackdrop) return;
+    if(phoneRemoteEnabled){
+      pairBackdrop.hidden = false;
+      pairBackdrop.removeAttribute('aria-hidden');
+    }else{
+      pairBackdrop.hidden = true;
+      pairBackdrop.setAttribute('aria-hidden', 'true');
+      pairBackdrop.classList.remove('open');
+    }
+  }
+
   function onRemoteButton(){
-    if(remoteRelayBase && remoteApi) openPairDialog();
+    if(phoneRemoteEnabled && remoteApi) openPairDialog();
     else openRemoteWindow();
   }
 
@@ -6453,6 +6474,7 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   }
 
   // ---- Wiring ----
+  syncPhoneRemoteUi();
   setupRemoteSync();
   installPressFeedback();
   controlsToggleBtn.addEventListener('click', function(){ toggleControls(controlsToggleBtn); });
