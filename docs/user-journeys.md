@@ -1,0 +1,122 @@
+# User journeys
+
+What five kinds of visitor try to do on avbydave.com, whether each journey works
+today, and which automated check proves it.
+
+**The five people are simulated.** They are informed judgments written for an audit,
+not interviews, survey answers or usage data. Do not quote them as research.
+
+## Evidence used here
+
+| Evidence | Date | Revision | What it is |
+| --- | --- | --- | --- |
+| Audit | 2026-12-24 | [`2d6820a`](https://github.com/DaveHomeAssist/avbydave/commit/2d6820a360e3054bdc1126506938da114c36f7e5) | The original walk through all 24 journeys. Historical: it does not change. |
+| Current status | 2026-12-28 | [`2cdec01`](https://github.com/DaveHomeAssist/avbydave/commit/2cdec01f48319e9e9b658211866b071c2a599fd0) | What works now, from the three sources below. |
+
+Current status rests on:
+
+1. [Deploy Pages run 52360134227](https://github.com/DaveHomeAssist/avbydave/actions/runs/52360134227),
+   where all 10 jobs passed at `2cdec01`.
+2. A hand check on December 28 of a local copy of that code, in Chromium with an
+   emulated phone. It covered journeys 2, 4, 8, 9, 12, 15, 16, 20, 22 and 23, plus the
+   live addresses for 11 and 24.
+3. For anything else, the audit result, where the code behind the journey has not
+   changed since `2d6820a`.
+
+Status: 🟩 completes, 🟨 partial or unproven, 🟥 not possible.
+
+| | 🟩 | 🟨 | 🟥 |
+| --- | --- | --- | --- |
+| Audit, December 24 | 10 | 11 | 3 |
+| Current, December 28 | 14 | 9 | 1 |
+
+Journeys 3, 10, 17 and 18 moved to 🟩. Nothing moved down.
+
+## The five people (simulated)
+
+| | Person | Works in | Device | Comes for |
+| --- | --- | --- | --- | --- |
+| A | Freelance video tech, late 20s | Corporate events | Laptop and phone | Planning and running several client shows at once |
+| B | Volunteer lead, 60s, retired teacher | House of worship | iPad | Getting through a service without AV vocabulary |
+| C | Drama teacher and stage manager, 40s | School and community theatre | Chromebook | Cues, script and a crew of students |
+| D | Event planner, 30s | Corporate marketing | Phone, then laptop | Hiring someone, or handing over a clear brief |
+| E | Operations manager, 50s | Rental shop and venue | Desktop | Gear, crew, power and jobs across a team |
+
+## The 24 journeys
+
+"Was" is the audit result. "Now" is the current status.
+
+| # | Who | Actions | Expected outcome | Was | Now | What happens now |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | B, C | Home, Console tab, pick a gig type, start its checklist | A checklist to print and follow | 🟩 | 🟩 | Works, including added phases and the printable page |
+| 2 | A, B | Load a gig sample, then open Audio or Video | The whole show is filled in | 🟨 | 🟨 | A gig sample still fills only Show Ops. The separate example show (journey 3) fills Show Ops, Audio and Video |
+| 3 | All | Try a demo from an empty console | A working example in place | 🟨 | 🟩 | **Load example show** fills three departments without leaving `/av/` (Q-022) |
+| 4 | A, E | Build a video plan, save, reopen, print | A clean document | 🟨 | 🟨 | Saves and reopens. Video has no Print button, and a browser print includes app controls (Q-026) |
+| 5 | A | Plan a projector in Throwline, then deliver it | A job sheet or file for the crew | 🟩 | 🟩 | Job sheet, handoff page, CSV and model files are produced |
+| 6 | A | Size an LED wall, send it to Video | The wall appears in the video plan | 🟩 | 🟩 | Works through Import LED wall in Displays |
+| 7 | C, A | Write cues, import to Show Control, log each Go | A saved run log | 🟩 | 🟩 | Works. The import is a reviewed copy, not a live link |
+| 8 | C | Print the cue sheet | One or two pages | 🟨 | 🟨 | 12 pages for 8 cues at default print settings (Q-026) |
+| 9 | B, C | Read a script on the Teleprompter | Smooth scrolling text | 🟩 | 🟩 | Scrolls on an emulated phone |
+| 10 | C | Control the Teleprompter from a second window | Remote control with a clear reader | 🟨 | 🟩 | Works, and the false "changed in another tab" banner is gone (Q-020) |
+| 11 | B, C | Control the Teleprompter from a phone | Pair, then drive the reader | 🟥 | 🟥 | Still not possible: no relay is deployed. The page no longer offers it (Q-021) |
+| 12 | B, C | Run a countdown and stage view | A readable clock with warnings | 🟩 | 🟩 | The countdown runs. Stage view and warnings were last tried in the audit |
+| 13 | A, D | Generate advance questions, make them a job | The job opens in Front Office | 🟩 | 🟩 | Works through a file download and import |
+| 14 | A, E | Build a tech rider from audio, stage plot and needs | A printable rider | 🟨 | 🟨 | The one page rider works. The stage plot still moves by file, and search does not find "rider" (Q-023) |
+| 15 | E, C | Add crew and print a call sheet | Times, roles and contacts on one page | 🟨 | 🟨 | Crew can be added, but call time is free text and the print is the app screen (Q-025) |
+| 16 | E | Add a client, venue and job, keep them current | Records that can be corrected | 🟨 | 🟨 | Adding and job updates work. Records cannot be edited or removed, and jobs have no date (Q-024) |
+| 17 | A, E | Keep two shows in one browser | Switch between them | 🟥 | 🟩 | Named shows can be created, duplicated, renamed and switched (Q-019) |
+| 18 | A, E | Export the show, restore on another device | The whole show in one file | 🟥 | 🟩 | One file restores every department, or changes nothing if it fails (Q-018, Q-040) |
+| 19 | E | Build a pull and pack list | Items tracked to loaded | 🟩 | 🟩 | Works |
+| 20 | B, C, D | Search in plain words | The right tool or article | 🟨 | 🟨 | All 11 phrases listed in Q-023 return 0 results, including "church" and "packing list" |
+| 21 | B, C | Learn a concept or look up equipment | A clear answer | 🟩 | 🟩 | 15 articles and 46 equipment entries are listed in search |
+| 22 | A, B | Load a tool, then lose the internet | It still opens | 🟩 | 🟩 | Cue Sheet, Teleprompter, Show Timer, Learn and Equipment Lab reopen. The Console Spec Guide does not (Q-028) |
+| 23 | D | Decide on Dave and send a brief | Proof of work, then a simple form | 🟨 | 🟨 | Home has a prefilled email link and a phone number. No form or work samples (Q-027) |
+| 24 | A, B | Buy the $12 Field Kit | Payment, then the files | 🟨 | 🟨 | The page and payment link open. No purchase has been made, so payment and delivery are unproven |
+
+## The check that proves each journey
+
+"Full" means the check covers the expected outcome. "Part" names what is missing.
+"None" means no automated check covers it. Every check listed runs on each push to
+`main` unless noted. Not every one runs on pull requests: see [CI checks](ci-checks.md).
+
+| # | Proof | Automated check | Not covered by it |
+| --- | --- | --- | --- |
+| 1 | Full | `scripts/av_gig_templates.test.mjs` | |
+| 2 | None | none | `scripts/av_gig_templates.test.mjs` proves only the Show Ops half |
+| 3 | Full | `npm run test:av-example-show-browser` | |
+| 4 | Part | `npm run test:av-video-browser` | Saves and reopens only. Print: none |
+| 5 | Full | `npm run test:throwline-browser` | |
+| 6 | Part | `npm run test:av-planner-imports-browser` | The wall is seeded as saved data, not typed into the calculator |
+| 7 | Part | `scripts/probe_show_control_console.mjs`, through `npm run test:av-retained-browser` | Cues are seeded, not typed in Cue Sheet, and it runs on the retained standalone build |
+| 8 | None | none | `scripts/probe_cue_viewport.cjs` checks that cues print, not how many pages |
+| 9 | Part | `npm run probe:teleprompter-remote` | Play starts the reader. Scrolling is not measured |
+| 10 | Full | `npm run probe:teleprompter-remote` | |
+| 11 | None | none | `npm run probe:teleprompter-remote` proves the offer is hidden, and that pairing works against a local test relay |
+| 12 | None | none | `scripts/verify_av_suite.js` reads the page source only |
+| 13 | Full | `scripts/av_gig_templates.test.mjs` | |
+| 14 | Part | `scripts/av_tech_rider.test.mjs` | The rider is proven. Finding it by search: none |
+| 15 | Part | `scripts/probe_show_ops_console.mjs`, through `npm run test:av-retained-browser` | Crew records only. Call sheet: none |
+| 16 | Part | `scripts/probe_front_office_console.mjs`, through `npm run test:av-retained-browser` | Adding and job updates only. Edit, remove and dates do not exist |
+| 17 | Full | `npm run test:av-named-shows-browser` | |
+| 18 | Full | `npm run test:av-whole-show-browser` and `apps/av-suite/src/showRestore.test.ts` | |
+| 19 | Part | `scripts/probe_the_shop_console.mjs`, through `npm run test:av-retained-browser` | Items are seeded, and moving one to loaded is not exercised |
+| 20 | None | none | `scripts/av_search_share.test.mjs` searches trade terms and part numbers only |
+| 21 | Full | `npm run test:learn-browser` and `npm run test:equipment-lab-browser` | |
+| 22 | Part | `npm run test:av-workspace` and `scripts/av_show_site.test.mjs` | LED calculator, Throwline and the console. The tools named in journey 22: none |
+| 23 | None | none | |
+| 24 | None | none | `scripts/field_kit_launch.test.mjs` guards the link and page rules. `npm run smoke:field-kit-checkout` is run by hand and never buys |
+
+Eight journeys have full proof, nine have part and seven have none.
+
+## Limits
+
+- Not tried: Safari on these journeys, physical phones or tablets, screen readers,
+  real users, a real purchase, or a deployed phone relay.
+- The current status describes `2cdec01`. Later commits can change it.
+
+## Keeping this current
+
+- When a task changes a journey, update its "Now" cell, its check and the counts in the
+  same change, and set the new date and revision. Leave "Was" alone.
+- Turn a journey 🟩 only when its whole expected outcome works, not when its task closes.
+- Task status lives in [`QUEUE.md`](../QUEUE.md), not here.
