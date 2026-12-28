@@ -213,14 +213,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Either a phone pairs and drives the reader live, or no page or control offers a phone remote while the relay address is empty.
   - `notes:` Merged Dec 27 2026, 11:57 PM ET (`dffab0e0d428ada2d2fd3e085809b7b58eaa4db0`, PR #26) — option 2 shipped: while `js/teleprompter-remote-config.js` has an empty `TELEPROMPTER_RELAY_URL`, the phone pairing dialog stays hidden (incl. from assistive tech), Remote opens the same-browser remote window, and leftover pairing links do not present a phone remote. Relay code remains intact so setting a relay URL re-enables phone pairing; Cloudflare relay deployment (`apps/teleprompter-relay/README.md`) still waits on Dave's Cloudflare account. Verified: `test:teleprompter-remote` (19 passed), `probe:teleprompter-remote` (57 passed, covering both empty and configured relay), hosted `contract` CI green (`52227685605`).
 
-- [ ] **Q-022** — (P1) Load one linked example show inside the console
-  - `status:` `claimed`
+- [x] **Q-022** — (P1) Load one linked example show inside the console
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-28T00:25:00-05:00`
   - `lease_until:` `2026-12-28T02:25:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/30`
   - `done_when:` From an empty console, one action fills Show Ops, Audio and Video with the same fictional show without leaving `/av/`, existing saved work is never replaced without a confirmation, and a browser test covers it.
-  - `notes:` Today gig samples fill only Show Ops, and "Try a demo" leaves for systembydave.com/demos. Builds on Q-018 (`d334b773`) and Q-019 (`c4a1c7e5`).
+  - `notes:` Merged Dec 28 2026, 12:36 AM ET (`67cd4c068ec7001682771a044e789af755f4cd9e`, PR #30). Added **Load example show** on the `/av/` first-visit intro and in Menu › Project: one click fills Show Ops, Audio, and Video with the fictional Northline Recital at Cedar Hall (2027-03-14) without leaving `/av/`, integrated with Q-018 whole-show payload and Q-019 named-shows registry. Empty consoles load immediately; existing saved work requires explicit confirmation listing what will be replaced (Cancel leaves saved work untouched). Verified: `npm run verify`, `npm run build`, `typecheck:av-suite`, `test:av-video`, `test:av-example-show-browser`, `test:av-named-shows-browser`, `test:av-whole-show-browser`, `test:av-export-label-browser`, `test:av-suite-browser`, `test:show-ops-browser`, `test:av-home-browser`, hosted `contract` CI green (`52232652919`).
 
 - [ ] **Q-023** — (P2) Add plain word synonyms to search
   - `status:` `open`
