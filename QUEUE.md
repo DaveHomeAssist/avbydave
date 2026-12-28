@@ -379,14 +379,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Pull request checks can no longer cancel a waiting main deploy, every required check still gates the deploy, an older run cannot publish over a newer one, tests cover it, and a deploy is read back live.
   - `notes:` Done Dec 28 2026, 1:10 AM ET by claude:av-by-dave-thread in `714327ea01d488dba2f021c615fbb0c2e53362bd`. Only the `deploy` job queues now (`pages-deploy`, `queue: max`, never cancelled); checks share no group. `.github/scripts/pages_release_order.py` skips publishing when a newer main commit is already live. Deploy Pages run 52235703772 passed 10 of 10 jobs and live `sourceCommit` matches. A manual branch run (52235524758) checked at the same time as main deploys. Limits are in `docs/ci-checks.md`.
 
-- [ ] **Q-040** — (P1) Regression tests for whole show export and restore
-  - `status:` `claimed`
+- [x] **Q-040** — (P1) Regression tests for whole show export and restore
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-28T01:11:06-05:00`
   - `lease_until:` `2026-12-28T03:11:06-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `5658060`
   - `done_when:` An invented show with every department restores to an independent expected state, and damaged, cut off or unsupported files and failed writes leave the saved show unchanged.
-  - `notes:` Requested by Dave Dec 28 2026. Extends Q-018 and Q-019 (both done, no open claim). Fix only a defect a test proves.
+  - `notes:` Done Dec 28 2026 by claude:av-by-dave-thread in `5658060047efea5615eef9c296765ea1ab954c58`; Deploy Pages run 52237617122, live `sourceCommit` matches. Defect found and fixed: when storage filled up during a restore, the undo could fail and leave departments mixed, or leave the named show out of step. `restoreActiveShow` now changes both or neither. Tests: `apps/av-suite/src/showRestore.test.ts` (all departments, cut off, damaged, unsupported, full storage) and `test:av-whole-show-browser`. Not covered: the similar undo in `applyRecords`, used when switching shows.
 
 ## Held / later (not in this window unless Dave lifts the hold)
 - Signal Path course (hold).
