@@ -13,10 +13,10 @@
 ## Phase 1 — Land and confirm what others depend on (Dec 22 – Dec 23)
 
 - [ ] **Q-001** — Confirm Vite Dependabot alert #2 fix (Owner: Sentinel)
-  - `status:` `claimed`
-  - `claimed_by:` `claude:cloud`
-  - `claimed_at:` `2026-12-28T00:12:33-05:00`
-  - `lease_until:` `2026-12-28T02:12:33-05:00`
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
   - `branch_or_pr:` `none`
   - `done_when:` Dependabot alert #2 (critical, GHSA-p4f5-76q4-ffq7, dev dependency) is closed/fixed, resolved Vite in `package-lock.json` is >= 6.4.6 (`package.json` had `"vite": "^6.4.5"`), `npm run verify` and `npm run build` pass, and Deploy Pages on main is green.
   - `notes:` Sentinel owns this patch; Tally does not duplicate it. Alert #2 still `open` when checked Dec 21 2026, ~11:50 PM ET (main `a8e11c82`).
@@ -177,23 +177,23 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` The console export button and its help text name the open department, the label matches the file it saves in every pack, and checks are green.
   - `notes:` Merged Dec 27 2026, 11:59 PM ET (`5de4aba76c40f44b84e2bb377c926ed3b45f5dfa`, PR #27). Header button, Menu › Project export, aria-label, and tooltip now name the open department and saved file across all 10 packs (disabled with open-department guidance when none is open). Verified: `npm run verify`, `npm run build` (844 files), `typecheck:av-suite`, `test:av-video` (142 tests), `test:av-export-label-browser` (all 10 packs), `test:av-home-browser`, `test:av-suite-browser`, `test:show-ops-browser`, `test:av-families-browser`, `test:av-job-links-browser`, `test:equipment-lab-browser`, hosted `contract` CI green (`52227757151`).
 
-- [ ] **Q-018** — (P1) Add whole show export and restore
-  - `status:` `claimed`
+- [x] **Q-018** — (P1) Add whole show export and restore
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-27T23:59:00-05:00`
   - `lease_until:` `2026-12-28T01:59:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/28`
   - `done_when:` One file exported from a console with several saved departments restores every one of them in a clean browser, covered by a browser test. Restore previews what it will replace. Single department files still import.
-  - `notes:` Build before Q-019: this file defines the data that named shows must carry.
+  - `notes:` Merged Dec 28 2026, 12:12 AM ET (`d334b7731cc9d626ccdaeb6c6ba10d36ab4d2b96`, PR #28). Added versioned `av-show.json` (`schemaVersion: 1`) carrying every saved department, standalone All issues log, and calculator inputs with reusable `show` payload for Q-019 (keeping theme/layout/device preferences out). Menu › Project adds **Export whole show** and **Restore whole show** alongside Q-017 per-department export; restore previews file contents and saved data to replace, leaving storage untouched on cancel or invalid file, while single-department files still import. Verified: `npm run verify`, `npm run build`, `typecheck:av-suite`, `test:av-video` (148 tests), `test:av-whole-show-browser`, `test:av-export-label-browser`, `test:av-suite-browser`, `test:show-ops-browser`, `test:av-home-browser`, hosted `contract` CI green (`52229048107`).
 
 - [ ] **Q-019** — (P1) Add named shows: new, duplicate, switch
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-28T00:12:00-05:00`
+  - `lease_until:` `2026-12-28T02:12:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Two named shows survive save, switch and reload, existing single plan data migrates without loss, and a browser test covers both.
-  - `notes:` Dave approved the named-shows data model Dec 27 2026, 11:45 PM ET (relayed by Sgt Pepper). Depends on Q-018.
+  - `notes:` Dave approved the named-shows data model Dec 27 2026, 11:45 PM ET (relayed by Sgt Pepper). Builds on Q-018 (`d334b773`).
 
 - [x] **Q-020** — (P1) Remove the false "changed in another tab" banner on the Teleprompter
   - `status:` `done`
@@ -361,14 +361,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
   - `notes:` 2026-12-26. Verified 062 on both sites, including the interactive countdown and all story hashes. [PR 23](https://github.com/DaveHomeAssist/avbydave/pull/23) merged as `4e32534397852c42f9cf16d0b85f5f509697f9c9`.
 
-- [x] **Q-036** (P2) Publish the December 25 Field Note on the blog
-  - `status:` `dropped`
+- [ ] **Q-036** (P2) Publish the December 25 Field Note on the blog
+  - `status:` `claimed`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2026-12-25T08:03:52-05:00`
-  - `lease_until:` `none`
+  - `lease_until:` `2026-12-25T10:03:52-05:00`
   - `branch_or_pr:` `verify/avbd-field-note-062`
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
-  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact. Dropped 2026-12-28: the December 26 release ([PR 23](https://github.com/DaveHomeAssist/avbydave/pull/23)) used this branch for Field Note 062 and kept December 25 as a gap on purpose. The claim expired December 25.
+  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact.
 
 ## Held / later (not in this window unless Dave lifts the hold)
 - Signal Path course (hold).
