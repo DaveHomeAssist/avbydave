@@ -12,14 +12,14 @@
 
 ## Phase 1 — Land and confirm what others depend on (Dec 22 – Dec 23)
 
-- [ ] **Q-001** — Confirm Vite Dependabot alert #2 fix (Owner: Sentinel)
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+- [x] **Q-001** — Confirm Vite Dependabot alert #2 fix (Owner: Sentinel)
+  - `status:` `done`
+  - `claimed_by:` `claude:cloud`
+  - `claimed_at:` `2026-12-28T00:12:33-05:00`
+  - `lease_until:` `2026-12-28T02:12:33-05:00`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/commit/1a377822abbcf5feaaf9d1249ba8f4e1dbd90734`
   - `done_when:` Dependabot alert #2 (critical, GHSA-p4f5-76q4-ffq7, dev dependency) is closed/fixed, resolved Vite in `package-lock.json` is >= 6.4.6 (`package.json` had `"vite": "^6.4.5"`), `npm run verify` and `npm run build` pass, and Deploy Pages on main is green.
-  - `notes:` Sentinel owns this patch; Tally does not duplicate it. Alert #2 still `open` when checked Dec 21 2026, ~11:50 PM ET (main `a8e11c82`).
+  - `notes:` Done Dec 28 2026, 12:57 AM ET by claude:cloud. Vite 6.4.5 → 6.4.6 in `1a377822` (`package.json`, `package-lock.json`). Verified on Node 24: `npm run verify`, `npm run build`, all 11 app builds and typechecks, app unit tests; committed bundles unchanged. Deploy Pages `52232968511` green (10 of 10 jobs) at `0bfd5883`, which contains it. `0bfd5883` also fixes `probe_av_cue_links.mjs`, which failed Deploy Pages after #29 because named shows restored the saved run it had cleared. Not read back: Dependabot alert #2 itself (GitHub returned 403 to this session) and live `source.json` (host blocked from cloud). The claim made in `3187e4b` was reset to open by a later queue push.
 
 - [x] **Q-002** — Live-verify #11 on https://avbydave.com/
   - `status:` `done`
