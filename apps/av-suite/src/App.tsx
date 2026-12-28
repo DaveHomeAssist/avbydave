@@ -16,6 +16,8 @@ import { IssuesPanel } from "./IssuesPanel";
 import { addStandalone, mergeIssueLists, readStandalone, removeStandalone, resolveStandalone, STANDALONE_KEY, standaloneIssues, writeStandalone } from "./standaloneIssues";
 import { exportControl } from "./exportControl";
 import { exportWholeShow, ShowBundleDialog } from "./ShowBundleDialog";
+import { ExampleShowDialog } from "./ExampleShowDialog";
+import { applyExampleShow, consoleHasSavedWork, EXAMPLE_SHOW_ACTION } from "./exampleShow";
 import { NamedShowsMenu, NamedShowsSwitch } from "./NamedShowsPanel";
 import { NAMED_SHOWS_KEY } from "./namedShows";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
@@ -382,6 +384,7 @@ export function App() {
   }
   const [busy, setBusy] = useState("");
   const [restoreShow, setRestoreShow] = useState(false);
+  const [exampleConfirm, setExampleConfirm] = useState(false);
   // Save, export, restore and discard report failures and ignore repeat clicks while one is running.
   async function run(action: string, label: string, task: () => unknown) {
     if (busy) return;
@@ -461,6 +464,16 @@ export function App() {
   }
   const offer = activePack?.recovery.offer;
   const dirtyApps = packs.filter(pack => pack.dirty).map(pack => pack.label);
+  function loadExampleShow() {
+    try {
+      if (consoleHasSavedWork(localStorage) || dirtyApps.length) { setExampleConfirm(true); return; }
+      try { localStorage.setItem(INTRO_KEY, "dismissed"); } catch { /* dismissed for this visit */ }
+      applyExampleShow(localStorage);
+      location.assign("/av/?app=show-ops");
+    } catch (error) {
+      setStatus({ app: "", text: error instanceof Error ? error.message : "The example show could not be loaded.", error: true });
+    }
+  }
   // Hidden legacy app slots must not collide with a newly chosen native panel.
   // Only an explicit arrangement action changes the live layout; saved views stay intact.
   const panelWorkspace = {
@@ -487,6 +500,7 @@ export function App() {
           { name: "Project", description: "Shows, save, export and edit history", content: <>
             <NamedShowsMenu dirtyApps={dirtyApps} onStatus={(text, error) => setStatus({ app: "", text, error: Boolean(error) })} />
             {activePack?.actions}
+            <button type="button" onClick={e => { e.currentTarget.closest("dialog")?.close(); loadExampleShow(); }}>{EXAMPLE_SHOW_ACTION}</button>
             <button type="button" onClick={e => { e.currentTarget.closest("dialog")?.close(); openGigPicker(); }}>Pick your gig type</button>
             <button type="button" className="primary" disabled={!activePack || activePack.blocked || busy === "Save"} aria-busy={busy === "Save" || undefined} onClick={() => activePack && void run("Save", activePack.label, () => activePack.save())}>Save{activePack?.dirty ? " •" : ""}</button>
         {installEvent && <button type="button" className="suite-install-menu" onClick={() => void promptInstall()}>Install app</button>}
@@ -521,7 +535,7 @@ export function App() {
     </header>
     {intro && <section className={introOpen ? "suite-intro" : "suite-intro suite-intro--collapsed"} aria-labelledby="suite-intro-title">
       <div className="suite-intro__text"><h2 id="suite-intro-title">{introOpen ? "New to AV by Dave?" : <button type="button" aria-expanded="false" onClick={() => setIntroOpen(true)}>New to AV by Dave?</button>}</h2>{introOpen && <p>This is a working console of AV production tools (video, audio, lighting, show control and more) that runs in your browser. Add any panel to the workspace below; what you save stays in this browser.</p>}</div>
-      {introOpen && <div className="suite-intro__actions"><a className="suite-intro__primary" href="https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console" onClick={() => closeIntro(false)}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button>{typeof matchMedia === "function" && matchMedia(PHONE_INTRO).matches && <button type="button" onClick={() => setIntroOpen(false)}>Hide</button>}</div>}
+      {introOpen && <div className="suite-intro__actions"><button type="button" className="suite-intro__primary" onClick={() => loadExampleShow()}>{EXAMPLE_SHOW_ACTION}</button><a href="https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console" onClick={() => closeIntro(false)}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button>{typeof matchMedia === "function" && matchMedia(PHONE_INTRO).matches && <button type="button" onClick={() => setIntroOpen(false)}>Hide</button>}</div>}
     </section>}
     {offer && activePack && <div className="draft-offer" role="alert"><p><strong>{activePack.label} unsaved edits</strong> {draftTime(offer.at) ? `from ${draftTime(offer.at)}` : "from an unknown time"}<span className="draft-more"> were kept on this device. Restore them to keep working, then Save.</span></p><div className="row-actions"><button type="button" className="primary" disabled={Boolean(busy)} aria-busy={busy === "Restore" || undefined} onClick={() => void run("Restore", activePack.label, () => activePack.recovery.restore())}>Restore draft</button><button type="button" disabled={Boolean(busy)} aria-busy={busy === "Discard" || undefined} onClick={() => void run("Discard", activePack.label, () => activePack.recovery.discard())}>Discard draft</button></div></div>}
     <main id="workspace" tabIndex={-1} className="workspace-host">
@@ -532,6 +546,7 @@ export function App() {
     </main>
     <footer role="status" className={`message ${status.error || activePack?.problem ? "error" : ""}`}>{[offlineLabel, storageLabel, ...(activePack?.recovery.errors || []), status.app ? `${status.app}: ${status.text}` : status.text].join(" ")}</footer>
     <ShowBundleDialog open={restoreShow} dirtyApps={dirtyApps} onClose={() => setRestoreShow(false)} onStatus={(text, error) => setStatus({ app: "", text, error: Boolean(error) })} />
+    <ExampleShowDialog open={exampleConfirm} dirtyApps={dirtyApps} onClose={() => setExampleConfirm(false)} onStatus={(text, error) => setStatus({ app: "", text, error: Boolean(error) })} />
     {packs.map(pack => pack.id === "equipment-lab" ? null : <div key={pack.id} data-pack-dialogs={pack.id}>{pack.dialogs}</div>)}
     {labNeeded && <div data-pack-dialogs="equipment-lab"><EquipmentLabMount host={hosts["equipment-lab"]} packRef={labPackRef} onChange={setLabStamp} /></div>}
   </div>;

@@ -83,7 +83,7 @@ try {
     }, INTRO);
     Object.assign(s, opened);
     // The demos live on systembydave.com (Dave, c4b517e); the Field Kit is same-site.
-    const want = [['Try a demo', 'https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console'], ['See the Field Kit', '/field-kit/'], ['Dismiss', null]];
+    const want = [['Load example show', null], ['Try a demo', 'https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console'], ['See the Field Kit', '/field-kit/'], ['Dismiss', null]];
     const seen = s.ctl.filter((c) => c.text !== 'Hide' && c.text !== 'New to AV by Dave?').map((c) => [c.text, c.href]);
     if (JSON.stringify(seen) !== JSON.stringify(want)) fail(`${tag} controls ${JSON.stringify(s.ctl)}`);
     for (const c of s.ctl) if (!c.visible || c.w < 44 || c.h < 44 || c.right > s.vw) fail(`${tag} ${c.text} not a visible 44px target in view (${JSON.stringify(c)})`);
