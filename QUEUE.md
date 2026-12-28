@@ -168,20 +168,20 @@
 
 Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chromium with emulated phones; not tested on Safari or a physical phone.
 
-- [ ] **Q-017** — (P1) Rename "Export show" so it names the department it exports
-  - `status:` `claimed`
+- [x] **Q-017** — (P1) Rename "Export show" so it names the department it exports
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-27T23:48:00-05:00`
   - `lease_until:` `2026-12-28T01:48:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/27`
   - `done_when:` The console export button and its help text name the open department, the label matches the file it saves in every pack, and checks are green.
-  - `notes:` Reclaimed from expired Dec 24 `claude:av-by-dave-thread` lease (local-only branch never pushed). Today the button saves only the open department (`apps/av-suite/src/App.tsx`).
+  - `notes:` Merged Dec 27 2026, 11:59 PM ET (`5de4aba76c40f44b84e2bb377c926ed3b45f5dfa`, PR #27). Header button, Menu › Project export, aria-label, and tooltip now name the open department and saved file across all 10 packs (disabled with open-department guidance when none is open). Verified: `npm run verify`, `npm run build` (844 files), `typecheck:av-suite`, `test:av-video` (142 tests), `test:av-export-label-browser` (all 10 packs), `test:av-home-browser`, `test:av-suite-browser`, `test:show-ops-browser`, `test:av-families-browser`, `test:av-job-links-browser`, `test:equipment-lab-browser`, hosted `contract` CI green (`52227757151`).
 
 - [ ] **Q-018** — (P1) Add whole show export and restore
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-27T23:59:00-05:00`
+  - `lease_until:` `2026-12-28T01:59:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` One file exported from a console with several saved departments restores every one of them in a clean browser, covered by a browser test. Restore previews what it will replace. Single department files still import.
   - `notes:` Build before Q-019: this file defines the data that named shows must carry.
