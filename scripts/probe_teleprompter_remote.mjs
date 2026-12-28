@@ -162,7 +162,9 @@ try {
   await enterReadMode(reader);
 
   await reader.locator('#remoteBtn').click();
+  check(await reader.locator('#pairBackdrop').evaluate((el) => !el.hidden), 'pairing dialog is available when a relay is set');
   check(await reader.locator('#pairBackdrop.open').isVisible(), 'Remote opens the pairing dialog when a relay is set');
+  check(await reader.getByText('Scan with a phone or tablet to control this reader.').isVisible(), 'pairing dialog offers the phone remote when a relay is set');
   check(await waitText(reader.locator('#pairStatus'), /Connected/), 'reader joins the relay room');
   await reader.waitForFunction(() => document.querySelector('#pairQr svg'), null, { timeout: 5000 }).catch(() => {});
   check(await reader.locator('#pairQr svg').count() === 1, 'pairing dialog draws a QR code');
@@ -278,6 +280,9 @@ try {
   const plain = watch(await plainContext.newPage(), 'plain reader');
   await plain.goto(`${off.origin}/teleprompter.html`);
   await enterReadMode(plain);
+  check(await plain.locator('#pairBackdrop').evaluate((el) => el.hidden && el.getAttribute('aria-hidden') === 'true'), 'with no relay, the phone pairing dialog stays hidden');
+  check(!(await plain.getByText('Scan with a phone or tablet to control this reader.').isVisible()), 'with no relay, the reader does not offer a phone remote');
+  check(await plain.locator('#pairQr').isHidden(), 'with no relay, no phone pairing QR is shown');
   const popupPromise = plainContext.waitForEvent('page', { timeout: 5000 }).catch(() => null);
   await plain.locator('#remoteBtn').click();
   const popup = await popupPromise;
@@ -286,12 +291,33 @@ try {
   if (popup) {
     watch(popup, 'plain remote');
     await popup.waitForLoadState();
+    await plain.waitForTimeout(500);
+    check(await plain.locator('[data-sbd-save-guard="other-tab"]').count() === 0, 'opening the second-window remote leaves the reader clear of the other-tab banner');
     check(await waitText(popup.locator('#remoteNote'), /Linked to reader\./), 'same-browser remote links without a relay');
     check(await popup.locator('#remoteCodeRow').isHidden(), 'same-browser remote shows no pairing code');
+    check(!(await popup.getByText('Control the reader from this phone or tablet.').isVisible()), 'same-browser remote does not present a phone remote');
     await popup.locator('#remotePlayBtn').click();
     await plain.waitForFunction(() => document.querySelector('#playBtn').getAttribute('aria-pressed') === 'true', null, { timeout: 5000 }).catch(() => {});
     check(await readerPlaying(plain), 'same-browser remote still starts the reader');
+    await popup.close();
   }
+
+  const otherTab = watch(await plainContext.newPage(), 'other reader tab');
+  await otherTab.goto(`${off.origin}/teleprompter.html`);
+  if (await otherTab.locator('body').evaluate((el) => el.classList.contains('reading'))) {
+    await otherTab.locator('#editBtn').click();
+  }
+  const editor = (await otherTab.locator('#script').isVisible()) ? otherTab.locator('#script') : otherTab.locator('#scriptRich');
+  await editor.click();
+  await otherTab.keyboard.type('\nEdited in another tab.');
+  check(await waitText(plain.locator('[data-sbd-save-guard="other-tab"]'), /changed in another tab/), 'a real edit in another tab still warns the reader');
+
+  const stalePair = watch(await plainContext.newPage(), 'empty-relay pairing link');
+  await stalePair.goto(`${off.origin}/teleprompter.html?remote=1&session=probe-session#pair=${'B'.repeat(43)}`);
+  await stalePair.waitForLoadState();
+  check(await stalePair.locator('#remoteCodeRow').isHidden(), 'a pairing link with no relay shows no phone pairing code');
+  check(!(await stalePair.getByText('Control the reader from this phone or tablet.').isVisible()), 'a pairing link with no relay does not present a phone remote');
+  check(!(await stalePair.getByText(/relay, which is switched off/).isVisible()), 'a pairing link with no relay does not expose a broken phone remote');
   await plainContext.close();
 
   check(pageErrors.length === 0, 'no page errors', pageErrors.join(' | '));
