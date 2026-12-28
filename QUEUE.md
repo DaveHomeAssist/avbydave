@@ -13,10 +13,10 @@
 ## Phase 1 — Land and confirm what others depend on (Dec 22 – Dec 23)
 
 - [ ] **Q-001** — Confirm Vite Dependabot alert #2 fix (Owner: Sentinel)
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:cloud`
+  - `claimed_at:` `2026-12-28T00:12:33-05:00`
+  - `lease_until:` `2026-12-28T02:12:33-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Dependabot alert #2 (critical, GHSA-p4f5-76q4-ffq7, dev dependency) is closed/fixed, resolved Vite in `package-lock.json` is >= 6.4.6 (`package.json` had `"vite": "^6.4.5"`), `npm run verify` and `npm run build` pass, and Deploy Pages on main is green.
   - `notes:` Sentinel owns this patch; Tally does not duplicate it. Alert #2 still `open` when checked Dec 21 2026, ~11:50 PM ET (main `a8e11c82`).
