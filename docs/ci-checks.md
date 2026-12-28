@@ -17,6 +17,17 @@ avbydave.com builds and deploys from this repository (`.github/workflows/pages.y
 
 A pull request that changes AV source can run the heavy jobs by hand: Actions, Deploy Pages, Run workflow on the branch (the deploy job only runs on main).
 
+## Deploy queue
+
+Checks never wait for each other or for a deploy. Only the `deploy` job queues, in the `pages-deploy` group: one deploy runs at a time, a running deploy is never cancelled, and `queue: max` keeps every waiting deploy (up to 100). Before Dec 28 2026 the whole workflow shared one group, so starting a pull request check cancelled a main deploy that was waiting.
+
+Checks finish at different times, so an older commit can reach the queue after a newer one is live. `.github/scripts/pages_release_order.py` runs inside the queue, just before publishing, and skips the publish step when a newer commit on main has already been published. A newer commit that failed its checks, or was pushed with `[skip ci]`, does not hold an older one back. If GitHub cannot answer, the deploy fails instead of publishing; re-run it.
+
+- A skipped run still shows a green `deploy` job with a "Deploy skipped" notice, and GitHub's deployments list still records it. `https://avbydave.com/source.json` is the proof of what is live.
+- Re-running an old run no longer rolls the site back. Revert the commit on main instead.
+
+`.github/scripts/test_pages_release_order.py` covers both rules in the `contract` job.
+
 ## Known exceptions
 
 - `scripts/verify_av_suite.js` no longer reads `index.html`, `tools.html`, `cueforge.html` or `sitemap.xml` at the repository root. Those belong to systembydave.com. The homepage doorway, Tools directory card and CueForge boundary checks stay in system-by-dave. This repository's home page is `av-home/index.html`, checked in the same script, and the staged sitemap is checked by `verify_published_site.mjs`.
