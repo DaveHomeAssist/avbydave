@@ -11,6 +11,7 @@ import {
   type RestorePreview,
   type ShowBundle,
 } from "./showBundle";
+import { activeShowName, adoptLiveShow, ensureNamedShows } from "./namedShows";
 
 export function ShowBundleDialog({
   open, dirtyApps, onClose, onStatus,
@@ -65,6 +66,7 @@ export function ShowBundleDialog({
     setBusy(true);
     try {
       applyShowRestore(bundle, localStorage);
+      adoptLiveShow(localStorage, bundle.showName);
       onStatus("Whole show restored. Reloading the console.");
       location.reload();
     } catch (caught) {
@@ -79,7 +81,7 @@ export function ShowBundleDialog({
       <button type="button" aria-label="Close restore whole show" onClick={close}>Close</button>
     </header>
     <div className="suite-show-dialog__body" data-web2-scroll>
-      <p>Choose an <strong>{SHOW_BUNDLE_FILE}</strong> file. This replaces saved department data in this browser. Theme, layout and other device preferences stay as they are.</p>
+      <p>Choose an <strong>{SHOW_BUNDLE_FILE}</strong> file. This replaces saved department data in the active show. Theme, layout and other device preferences stay as they are.</p>
       <label className="suite-show-dialog__file">Whole-show file
         <input ref={fileInput} type="file" accept=".json,application/json" onChange={event => { const file = event.target.files?.[0]; if (file) void readFile(file); }} />
       </label>
@@ -104,7 +106,10 @@ export function ShowBundleDialog({
 
 export function exportWholeShow(onStatus: (text: string, error?: boolean) => void) {
   try {
+    ensureNamedShows(localStorage);
     const bundle = exportShowBundle(localStorage);
+    const named = activeShowName(localStorage);
+    if (named) bundle.showName = named;
     download(SHOW_BUNDLE_FILE, serializeShowBundle(bundle));
     onStatus(`Whole show exported as ${SHOW_BUNDLE_FILE}.`);
   } catch (error) {

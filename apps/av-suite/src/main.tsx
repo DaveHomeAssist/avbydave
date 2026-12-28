@@ -1,6 +1,7 @@
 // First, so storage is checked and crypto.randomUUID exists before any pack module runs.
 import "./polyfills";
 import { storageState } from "./storage";
+import { ensureNamedShows } from "./namedShows";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
@@ -31,5 +32,6 @@ if (storageState === "unusable") {
   notice.append(title, text);
   root.replaceChildren(notice);
 } else {
+  try { ensureNamedShows(localStorage); } catch { /* packs still read the live department keys */ }
   createRoot(root).render(<React.StrictMode><ErrorBoundary scope="console"><App /></ErrorBoundary></React.StrictMode>);
 }
