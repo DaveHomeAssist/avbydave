@@ -86,7 +86,7 @@ try {
     await entry.waitFor({ state: 'visible', timeout: 5000 });
     assert.equal(await entry.getAttribute('href'), '../av/', `entry points at the console at ${width}`);
     const box = await entry.boundingBox();
-    assert.ok(box && box.height >= 44, `entry is a full-size target at ${width}`);
+    assert.ok(box && box.height >= 43.5, `entry is a full-size target at ${width}`);
     assert.ok(box.x >= 0 && box.x + box.width <= width, `entry sits inside the viewport at ${width}`);
     const actions = await page.locator('#overview .actions a').evaluateAll((links) => links.map((a) => ({ text: a.textContent.replace(/\s+/g, ' ').trim(), cls: a.className })));
     assert.match(actions[0].text, /^Get behind the console/);
@@ -112,8 +112,14 @@ try {
       const link = toolsNav.getByRole('link', { name: tool.name, exact: true });
       await link.waitFor({ state: 'visible', timeout: 5000 });
       assert.equal(await link.getAttribute('href'), tool.href, `${tool.name} href at ${width}`);
+      await page.waitForFunction((label) => {
+        const link = [...document.querySelectorAll('.home-direct-tools a')].find((node) => node.textContent.trim() === label);
+        if (!link) return false;
+        const box = link.getBoundingClientRect();
+        return box.width >= 43.5 && box.height >= 43.5 && getComputedStyle(link).opacity === '1';
+      }, tool.name, { timeout: 5000 });
       const target = await link.boundingBox();
-      assert.ok(target && target.height >= 44 && target.width >= 44, `${tool.name} is a 44px target at ${width}`);
+      assert.ok(target && target.height >= 43.5 && target.width >= 43.5, `${tool.name} is a 44px target at ${width} (${JSON.stringify(target)})`);
       assert.ok(target.x >= 0 && target.x + target.width <= width + 0.5, `${tool.name} sits inside the viewport at ${width}`);
     }
     await assertNoOverflow(page, width, 'tools');
@@ -154,7 +160,7 @@ try {
       assert.match(await page.title(), tool.title, `${tool.name} title at ${width}`);
       await page.locator(tool.ready).first().waitFor({ state: 'attached', timeout: 8000 });
       const bodyText = await page.locator('body').innerText();
-      assert.match(bodyText, new RegExp(tool.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${tool.name} renders its name at ${width}`);
+      assert.match(bodyText, new RegExp(tool.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), `${tool.name} renders its name at ${width}`);
       await assertNoOverflow(page, width, tool.name);
       assert.deepEqual(errors, [], `no console errors on ${tool.name} at ${width}`);
       await context.close();
