@@ -1,0 +1,1041 @@
+{
+ "sbd.frontOffice.document.v1": {
+  "version": 1,
+  "clients": [
+   {
+    "id": "c-1",
+    "name": "Northwind Events",
+    "contact": "Sam Ortiz, producer",
+    "notes": "Annual sales kickoff client"
+   },
+   {
+    "id": "c-2",
+    "name": "Harbor Theatre Co.",
+    "contact": "Production office",
+    "notes": ""
+   }
+  ],
+  "venues": [
+   {
+    "id": "v-1",
+    "name": "Grand Ballroom",
+    "location": "Downtown convention hotel",
+    "notes": "Dock B, freight elevator to level 2"
+   },
+   {
+    "id": "v-2",
+    "name": "Harbor Stage",
+    "location": "Waterfront",
+    "notes": "House rig, 2 universes"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "j-1",
+    "name": "Sales Kickoff 2027",
+    "clientId": "c-1",
+    "venueId": "v-1",
+    "stage": "Advance",
+    "nextAction": "Confirm IMAG screen size with venue",
+    "updates": [
+     {
+      "id": "u-1",
+      "body": "Advance call held, power drop confirmed",
+      "date": "2026-12-18"
+     },
+     {
+      "id": "u-2",
+      "body": "Quote approved",
+      "date": "2026-12-10"
+     }
+    ]
+   },
+   {
+    "id": "j-2",
+    "name": "Winter Showcase",
+    "clientId": "c-2",
+    "venueId": "v-2",
+    "stage": "Confirmed",
+    "nextAction": "Send crew list",
+    "updates": [
+     {
+      "id": "u-3",
+      "body": "Dates locked",
+      "date": "2026-12-15"
+     }
+    ]
+   },
+   {
+    "id": "j-3",
+    "name": "Board Dinner",
+    "clientId": "c-1",
+    "venueId": "v-1",
+    "stage": "Inquiry",
+    "nextAction": "Site walk",
+    "updates": []
+   }
+  ]
+ },
+ "sbd.showOps.document.v1": {
+  "schema": "system-by-dave.show-ops.v1",
+  "show": "Sales Kickoff 2027",
+  "date": "2027-01-12",
+  "notes": "Doors 8:30. General session at 9.",
+  "rooms": [
+   {
+    "id": "r-1",
+    "name": "Grand Ballroom",
+    "detail": "GS, IMAG and stream",
+    "status": "Ready"
+   },
+   {
+    "id": "r-2",
+    "name": "Salon A",
+    "detail": "Breakout, projector and lav",
+    "status": "Needs check"
+   },
+   {
+    "id": "r-3",
+    "name": "Salon B",
+    "detail": "Breakout, LED wall",
+    "status": "Blocked"
+   }
+  ],
+  "crew": [
+   {
+    "id": "r-4",
+    "name": "Alex Kim",
+    "detail": "A1, call 6:00",
+    "status": "On site"
+   },
+   {
+    "id": "r-5",
+    "name": "Jordan Lee",
+    "detail": "V1, call 6:00",
+    "status": "On site"
+   },
+   {
+    "id": "r-6",
+    "name": "Riley Chen",
+    "detail": "LD, call 7:00",
+    "status": "Called"
+   }
+  ],
+  "tasks": [
+   {
+    "id": "t-1",
+    "name": "Line check podium mics",
+    "detail": "A1",
+    "status": "Done"
+   },
+   {
+    "id": "t-2",
+    "name": "Swap failed SDI run to Salon B",
+    "detail": "V2",
+    "status": "In progress",
+    "blocker": "Waiting on spare 50 ft SDI"
+   },
+   {
+    "id": "t-3",
+    "name": "Print run of show",
+    "detail": "Producer",
+    "status": "Open"
+   }
+  ],
+  "roomCheckSources": [],
+  "taskBoardSources": [],
+  "crewCallSources": [],
+  "schedule": {
+   "activeDay": "d1",
+   "turnWindow": 30,
+   "days": [
+    {
+     "id": "d1",
+     "label": "Day 1",
+     "date": "2027-01-12",
+     "rooms": [
+      {
+       "id": "gb",
+       "name": "Grand Ballroom",
+       "group": "Main",
+       "note": "",
+       "sessions": [
+        {
+         "id": "s1",
+         "start": "09:00",
+         "end": "10:30",
+         "title": "General session",
+         "cancelled": false,
+         "checked": true
+        },
+        {
+         "id": "s2",
+         "start": "13:00",
+         "end": "14:00",
+         "title": "Awards",
+         "cancelled": false,
+         "checked": false
+        }
+       ]
+      },
+      {
+       "id": "sa",
+       "name": "Salon A",
+       "group": "Breakouts",
+       "note": "",
+       "sessions": [
+        {
+         "id": "s3",
+         "start": "10:45",
+         "end": "11:45",
+         "title": "Breakout 1",
+         "cancelled": false,
+         "checked": false
+        },
+        {
+         "id": "s4",
+         "start": "14:15",
+         "end": "15:15",
+         "title": "Breakout 3",
+         "cancelled": false,
+         "checked": false
+        }
+       ]
+      },
+      {
+       "id": "sb",
+       "name": "Salon B",
+       "group": "Breakouts",
+       "note": "",
+       "sessions": [
+        {
+         "id": "s5",
+         "start": "10:45",
+         "end": "11:45",
+         "title": "Breakout 2",
+         "cancelled": false,
+         "checked": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "sbd.showControl.v1": {
+  "schema": "system-by-dave.show-control.v1",
+  "version": 1,
+  "title": "Sales Kickoff 2027 · General session",
+  "cues": [
+   {
+    "id": "q-7",
+    "number": "1",
+    "time": "08:55",
+    "action": "Walk-in loop, house to half",
+    "owner": "Video",
+    "status": "done",
+    "notes": "",
+    "sourceRow": {
+     "number": "1",
+     "time": "08:55",
+     "action": "Walk-in loop, house to half",
+     "owner": "Video",
+     "status": "done"
+    }
+   },
+   {
+    "id": "q-8",
+    "number": "2",
+    "time": "09:00",
+    "action": "VOG welcome",
+    "owner": "Audio",
+    "status": "done",
+    "notes": "",
+    "sourceRow": {
+     "number": "2",
+     "time": "09:00",
+     "action": "VOG welcome",
+     "owner": "Audio",
+     "status": "done"
+    }
+   },
+   {
+    "id": "q-9",
+    "number": "3",
+    "time": "09:02",
+    "action": "CEO walk-on, lights up stage",
+    "owner": "Lighting",
+    "status": "standby",
+    "notes": "",
+    "sourceRow": {
+     "number": "3",
+     "time": "09:02",
+     "action": "CEO walk-on, lights up stage",
+     "owner": "Lighting",
+     "status": "standby"
+    }
+   },
+   {
+    "id": "q-10",
+    "number": "4",
+    "time": "09:20",
+    "action": "Roll sizzle video",
+    "owner": "Video",
+    "status": "ready",
+    "notes": "",
+    "sourceRow": {
+     "number": "4",
+     "time": "09:20",
+     "action": "Roll sizzle video",
+     "owner": "Video",
+     "status": "ready"
+    }
+   },
+   {
+    "id": "q-11",
+    "number": "5",
+    "time": "09:24",
+    "action": "Panel to stage, lavs 3 to 6 live",
+    "owner": "Audio",
+    "status": "ready",
+    "notes": "",
+    "sourceRow": {
+     "number": "5",
+     "time": "09:24",
+     "action": "Panel to stage, lavs 3 to 6 live",
+     "owner": "Audio",
+     "status": "ready"
+    }
+   }
+  ],
+  "current": 2,
+  "held": false,
+  "notes": "Hold on CEO walk-on if teleprompter not ready.",
+  "events": [
+   {
+    "at": "2026-12-20T09:00:00Z",
+    "action": "Go",
+    "cue": "1"
+   },
+   {
+    "at": "2026-12-20T09:01:00Z",
+    "action": "Go",
+    "cue": "2"
+   }
+  ]
+ },
+ "sbd.avLighting.v1": {
+  "schema": "system-by-dave.av-lighting.v1",
+  "meta": {
+   "showName": "Sales Kickoff 2027",
+   "venue": "Grand Ballroom",
+   "lead": "Riley Chen"
+  },
+  "items": [
+   {
+    "id": "f-12",
+    "unit": "1",
+    "fixture": "ETC Source Four LED",
+    "position": "FOH truss",
+    "mode": "Direct",
+    "universe": "1",
+    "address": "1",
+    "channel": "101",
+    "dimmer": "",
+    "color": "L201",
+    "focus": "",
+    "status": "focused",
+    "notes": ""
+   },
+   {
+    "id": "f-13",
+    "unit": "2",
+    "fixture": "ETC Source Four LED",
+    "position": "FOH truss",
+    "mode": "Direct",
+    "universe": "1",
+    "address": "6",
+    "channel": "102",
+    "dimmer": "",
+    "color": "L201",
+    "focus": "",
+    "status": "focused",
+    "notes": ""
+   },
+   {
+    "id": "f-14",
+    "unit": "3",
+    "fixture": "Chauvet Rogue R2 Wash",
+    "position": "US truss",
+    "mode": "16ch",
+    "universe": "1",
+    "address": "21",
+    "channel": "201",
+    "dimmer": "",
+    "color": "",
+    "focus": "",
+    "status": "addressed",
+    "notes": ""
+   },
+   {
+    "id": "f-15",
+    "unit": "4",
+    "fixture": "Chauvet Rogue R2 Wash",
+    "position": "US truss",
+    "mode": "16ch",
+    "universe": "1",
+    "address": "37",
+    "channel": "202",
+    "dimmer": "",
+    "color": "",
+    "focus": "",
+    "status": "issue",
+    "notes": "No DMX past this unit"
+   },
+   {
+    "id": "f-16",
+    "unit": "5",
+    "fixture": "Astera AX5",
+    "position": "Stage lip",
+    "mode": "8ch",
+    "universe": "2",
+    "address": "1",
+    "channel": "301",
+    "dimmer": "",
+    "color": "",
+    "focus": "",
+    "status": "patched",
+    "notes": ""
+   },
+   {
+    "id": "f-17",
+    "unit": "6",
+    "fixture": "Astera AX5",
+    "position": "Stage lip",
+    "mode": "8ch",
+    "universe": "2",
+    "address": "9",
+    "channel": "302",
+    "dimmer": "",
+    "color": "",
+    "focus": "",
+    "status": "planned",
+    "notes": ""
+   }
+  ]
+ },
+ "sbd.infrastructure.v1": {
+  "schema": "system-by-dave.infrastructure.v1",
+  "name": "Sales Kickoff 2027 · Infrastructure",
+  "legacySources": [],
+  "records": [
+   {
+    "id": "power-18",
+    "type": "power",
+    "name": "Company switch 200A",
+    "location": "Dock B",
+    "status": "ready",
+    "issue": "",
+    "capacity": "200",
+    "draw": "120"
+   },
+   {
+    "id": "power-19",
+    "type": "power",
+    "name": "Stage left 20A",
+    "location": "SL wall",
+    "status": "issue",
+    "issue": "",
+    "capacity": "20",
+    "draw": "24"
+   },
+   {
+    "id": "network-20",
+    "type": "network",
+    "name": "Show switch",
+    "location": "FOH",
+    "status": "online",
+    "issue": "",
+    "ip": "10.10.0.1",
+    "vlan": "10"
+   },
+   {
+    "id": "network-21",
+    "type": "network",
+    "name": "Lighting node",
+    "location": "US truss",
+    "status": "online",
+    "issue": "",
+    "ip": "10.10.0.20",
+    "vlan": "20"
+   },
+   {
+    "id": "network-22",
+    "type": "network",
+    "name": "Encoder",
+    "location": "FOH",
+    "status": "planned",
+    "issue": "",
+    "ip": "10.10.0.30",
+    "vlan": "10"
+   },
+   {
+    "id": "cable-23",
+    "type": "cable",
+    "name": "SDI 1 FOH to stage",
+    "location": "Floor run",
+    "status": "tested",
+    "issue": "",
+    "source": "FOH rack",
+    "destination": "Stage box"
+   },
+   {
+    "id": "cable-24",
+    "type": "cable",
+    "name": "Cat6 to Salon B",
+    "location": "Ceiling",
+    "status": "pulled",
+    "issue": "",
+    "source": "FOH switch",
+    "destination": ""
+   }
+  ]
+ },
+ "sbd.shop.v1": {
+  "schema": "system-by-dave.shop.v1",
+  "name": "Sales Kickoff 2027 · Shop",
+  "items": [
+   {
+    "id": "i-25",
+    "title": "Production switcher",
+    "caseId": "V-01",
+    "department": "Video",
+    "owner": "",
+    "location": "Shop",
+    "destination": "Grand Ballroom",
+    "notes": "",
+    "blocker": "",
+    "phase": "prep",
+    "status": "ready",
+    "requestedQty": 1,
+    "packedQty": 1,
+    "source": null,
+    "original": null
+   },
+   {
+    "id": "i-26",
+    "title": "SDI 50 ft",
+    "caseId": "V-CBL",
+    "department": "Video",
+    "owner": "",
+    "location": "Shop",
+    "destination": "Grand Ballroom",
+    "notes": "",
+    "blocker": "",
+    "phase": "pack",
+    "status": "working",
+    "requestedQty": 12,
+    "packedQty": 8,
+    "source": null,
+    "original": null
+   },
+   {
+    "id": "i-27",
+    "title": "Wireless lav kits",
+    "caseId": "A-03",
+    "department": "Audio",
+    "owner": "",
+    "location": "Shop",
+    "destination": "Grand Ballroom",
+    "notes": "",
+    "blocker": "Two packs at repair",
+    "phase": "prep",
+    "status": "hold",
+    "requestedQty": 6,
+    "packedQty": 4,
+    "source": null,
+    "original": null
+   },
+   {
+    "id": "i-28",
+    "title": "Rogue R2 Wash",
+    "caseId": "L-02",
+    "department": "Lighting",
+    "owner": "",
+    "location": "Shop",
+    "destination": "Grand Ballroom",
+    "notes": "",
+    "blocker": "",
+    "phase": "pack",
+    "status": "queued",
+    "requestedQty": 8,
+    "packedQty": 0,
+    "source": null,
+    "original": null
+   },
+   {
+    "id": "i-29",
+    "title": "Stage box 32x8",
+    "caseId": "A-01",
+    "department": "Audio",
+    "owner": "",
+    "location": "Shop",
+    "destination": "Grand Ballroom",
+    "notes": "",
+    "blocker": "",
+    "phase": "load in",
+    "status": "queued",
+    "requestedQty": 1,
+    "packedQty": null,
+    "source": null,
+    "original": null
+   }
+  ]
+ },
+ "sbd.avAudio.v1": {
+  "schema": "system-by-dave.av-audio.v1",
+  "title": "Sales Kickoff 2027 · Audio",
+  "imports": [],
+  "channels": [
+   {
+    "id": "a-30",
+    "origin": "",
+    "legacy": {},
+    "channel": "1",
+    "source": "Podium mic 1",
+    "type": "Dynamic",
+    "conn": "XLR",
+    "location": "Stage",
+    "console": "",
+    "stagebox": "SB1",
+    "input": "1",
+    "phantom": "",
+    "gain": "",
+    "destination": "",
+    "monitor": "",
+    "status": "passed",
+    "inputStatus": "checked",
+    "patchStatus": "patched",
+    "lineCheckStatus": "passed",
+    "tech": "Alex Kim",
+    "talkback": "",
+    "problem": "",
+    "notes": ""
+   },
+   {
+    "id": "a-31",
+    "origin": "",
+    "legacy": {},
+    "channel": "2",
+    "source": "Podium mic 2",
+    "type": "Dynamic",
+    "conn": "XLR",
+    "location": "Stage",
+    "console": "",
+    "stagebox": "SB1",
+    "input": "2",
+    "phantom": "",
+    "gain": "",
+    "destination": "",
+    "monitor": "",
+    "status": "passed",
+    "inputStatus": "checked",
+    "patchStatus": "patched",
+    "lineCheckStatus": "passed",
+    "tech": "Alex Kim",
+    "talkback": "",
+    "problem": "",
+    "notes": ""
+   },
+   {
+    "id": "a-32",
+    "origin": "",
+    "legacy": {},
+    "channel": "3",
+    "source": "Lav 1 CEO",
+    "type": "Wireless",
+    "conn": "XLR",
+    "location": "Stage",
+    "console": "",
+    "stagebox": "SB1",
+    "input": "3",
+    "phantom": "",
+    "gain": "",
+    "destination": "",
+    "monitor": "",
+    "status": "pending",
+    "inputStatus": "patched",
+    "patchStatus": "patched",
+    "lineCheckStatus": "pending",
+    "tech": "Alex Kim",
+    "talkback": "",
+    "problem": "",
+    "notes": ""
+   },
+   {
+    "id": "a-33",
+    "origin": "",
+    "legacy": {},
+    "channel": "4",
+    "source": "Lav 2",
+    "type": "Wireless",
+    "conn": "XLR",
+    "location": "Stage",
+    "console": "",
+    "stagebox": "SB1",
+    "input": "4",
+    "phantom": "",
+    "gain": "",
+    "destination": "",
+    "monitor": "",
+    "status": "issue",
+    "inputStatus": "problem",
+    "patchStatus": "patched",
+    "lineCheckStatus": "issue",
+    "tech": "Alex Kim",
+    "talkback": "",
+    "problem": "",
+    "notes": ""
+   },
+   {
+    "id": "a-34",
+    "origin": "",
+    "legacy": {},
+    "channel": "5",
+    "source": "Playback L",
+    "type": "Line",
+    "conn": "XLR",
+    "location": "Stage",
+    "console": "",
+    "stagebox": "SB1",
+    "input": "5",
+    "phantom": "",
+    "gain": "",
+    "destination": "",
+    "monitor": "",
+    "status": "pending",
+    "inputStatus": "patched",
+    "patchStatus": "patched",
+    "lineCheckStatus": "pending",
+    "tech": "Alex Kim",
+    "talkback": "",
+    "problem": "",
+    "notes": ""
+   },
+   {
+    "id": "a-35",
+    "origin": "",
+    "legacy": {},
+    "channel": "6",
+    "source": "Playback R",
+    "type": "Line",
+    "conn": "XLR",
+    "location": "Stage",
+    "console": "",
+    "stagebox": "SB1",
+    "input": "6",
+    "phantom": "",
+    "gain": "",
+    "destination": "",
+    "monitor": "",
+    "status": "pending",
+    "inputStatus": "patched",
+    "patchStatus": "patched",
+    "lineCheckStatus": "pending",
+    "tech": "Alex Kim",
+    "talkback": "",
+    "problem": "",
+    "notes": ""
+   }
+  ],
+  "speakers": [
+   {
+    "id": "s-36",
+    "origin": "",
+    "legacy": {},
+    "zone": "Main L",
+    "speaker": "Array L",
+    "type": "Line array",
+    "processor": "DSP 1",
+    "output": "",
+    "amp": "",
+    "cable": "",
+    "trim": "",
+    "delay": "",
+    "coverage": "",
+    "status": "ready",
+    "backup": "",
+    "notes": ""
+   },
+   {
+    "id": "s-37",
+    "origin": "",
+    "legacy": {},
+    "zone": "Main R",
+    "speaker": "Array R",
+    "type": "Line array",
+    "processor": "DSP 1",
+    "output": "",
+    "amp": "",
+    "cable": "",
+    "trim": "",
+    "delay": "",
+    "coverage": "",
+    "status": "ready",
+    "backup": "",
+    "notes": ""
+   },
+   {
+    "id": "s-38",
+    "origin": "",
+    "legacy": {},
+    "zone": "Front fill",
+    "speaker": "Fill 1",
+    "type": "Line array",
+    "processor": "DSP 1",
+    "output": "",
+    "amp": "",
+    "cable": "",
+    "trim": "",
+    "delay": "",
+    "coverage": "",
+    "status": "tuned",
+    "backup": "",
+    "notes": ""
+   },
+   {
+    "id": "s-39",
+    "origin": "",
+    "legacy": {},
+    "zone": "Delay",
+    "speaker": "Delay ring",
+    "type": "Line array",
+    "processor": "DSP 1",
+    "output": "",
+    "amp": "",
+    "cable": "",
+    "trim": "",
+    "delay": "",
+    "coverage": "",
+    "status": "planned",
+    "backup": "",
+    "notes": ""
+   }
+  ]
+ },
+ "sbd.avVideo.v1": {
+  "schema": "system-by-dave.av-video.v1",
+  "id": "kickoff-video",
+  "title": "Sales Kickoff 2027 · Video",
+  "meta": {
+   "venue": "Cedar Hall",
+   "videoLead": "Jonah Ellis",
+   "showDate": "2027-03-14"
+  },
+  "routes": [
+   {
+    "id": "example-rt-cam1",
+    "route": "CAM 1 → IMAG left",
+    "source": "Camera 1",
+    "destination": "IMAG left",
+    "system": "video",
+    "type": "camera",
+    "format": "1080p59.94",
+    "connector": "3G SDI",
+    "processor": "Production switcher",
+    "input": "Switcher input 1",
+    "output": "SDI 1",
+    "converter": "",
+    "converterOutput": "",
+    "converterConnector": "",
+    "converterFormat": "",
+    "processorOutput": "AUX 1",
+    "processorConnector": "3G SDI",
+    "processorFormat": "1080p59.94",
+    "destinationInput": "SDI 1",
+    "backup": "Camera 2 wide",
+    "status": "tested",
+    "notes": "Host and lectern on Main floor.",
+    "origin": ""
+   },
+   {
+    "id": "example-rt-cam2",
+    "route": "CAM 2 → IMAG right",
+    "source": "Camera 2",
+    "destination": "IMAG right",
+    "system": "video",
+    "type": "camera",
+    "format": "1080p59.94",
+    "connector": "3G SDI",
+    "processor": "Production switcher",
+    "input": "Switcher input 2",
+    "output": "SDI 1",
+    "converter": "",
+    "converterOutput": "",
+    "converterConnector": "",
+    "converterFormat": "",
+    "processorOutput": "AUX 2",
+    "processorConnector": "3G SDI",
+    "processorFormat": "1080p59.94",
+    "destinationInput": "SDI 1",
+    "backup": "Camera 1 wide",
+    "status": "tested",
+    "notes": "Band riser coverage.",
+    "origin": ""
+   },
+   {
+    "id": "example-rt-playback",
+    "route": "Playback → IMAG",
+    "source": "Playback laptop",
+    "destination": "IMAG left",
+    "system": "video",
+    "type": "playback",
+    "format": "1080p59.94",
+    "connector": "HDMI",
+    "processor": "Production switcher",
+    "input": "Switcher input 3",
+    "output": "HDMI",
+    "converter": "HDMI to SDI",
+    "converterOutput": "SDI",
+    "converterConnector": "3G SDI",
+    "converterFormat": "1080p59.94",
+    "processorOutput": "AUX 1",
+    "processorConnector": "3G SDI",
+    "processorFormat": "1080p59.94",
+    "destinationInput": "SDI 1",
+    "backup": "Backup laptop · input 4",
+    "status": "patched",
+    "notes": "Opening playback sting to both IMAG screens.",
+    "origin": ""
+   }
+  ],
+  "modules": {
+   "patch": true,
+   "checks": true,
+   "backups": true,
+   "displays": true,
+   "cameras": true,
+   "playback": true
+  },
+  "displays": [
+   {
+    "id": "example-disp-left",
+    "kind": "display",
+    "routeId": "example-rt-cam1",
+    "origin": "",
+    "display": "IMAG left",
+    "type": "LED",
+    "input": "SDI 1",
+    "processor": "Production switcher",
+    "resolution": "1920x1080",
+    "aspect": "16:9",
+    "refresh": "59.94",
+    "route": "CAM 1 → IMAG left",
+    "backup": "Playback laptop",
+    "status": "tested",
+    "notes": "Cedar Hall",
+    "screen": "",
+    "surface": "",
+    "size": "",
+    "projector": "",
+    "lens": "",
+    "throwDistance": "",
+    "position": "",
+    "blend": ""
+   },
+   {
+    "id": "example-disp-right",
+    "kind": "display",
+    "routeId": "example-rt-cam2",
+    "origin": "",
+    "display": "IMAG right",
+    "type": "LED",
+    "input": "SDI 1",
+    "processor": "Production switcher",
+    "resolution": "1920x1080",
+    "aspect": "16:9",
+    "refresh": "59.94",
+    "route": "CAM 2 → IMAG right",
+    "backup": "Camera 1 wide",
+    "status": "tested",
+    "notes": "Cedar Hall",
+    "screen": "",
+    "surface": "",
+    "size": "",
+    "projector": "",
+    "lens": "",
+    "throwDistance": "",
+    "position": "",
+    "blend": ""
+   }
+  ],
+  "shots": [
+   {
+    "id": "example-shot-1",
+    "origin": "",
+    "routeId": "example-rt-cam1",
+    "number": "1",
+    "cue": "Host",
+    "camera": "Camera 1",
+    "type": "Live",
+    "subject": "Host at lectern",
+    "framing": "Medium",
+    "movement": "Static",
+    "preset": "A",
+    "status": "hold",
+    "notes": "Main floor lectern."
+   },
+   {
+    "id": "example-shot-2",
+    "origin": "",
+    "routeId": "example-rt-cam2",
+    "number": "2",
+    "cue": "Band",
+    "camera": "Camera 2",
+    "type": "Live",
+    "subject": "Four-piece band",
+    "framing": "Wide",
+    "movement": "Static",
+    "preset": "B",
+    "status": "hold",
+    "notes": "Band riser."
+   }
+  ],
+  "cues": [
+   {
+    "id": "example-cue-sting",
+    "origin": "",
+    "routeId": "example-rt-playback",
+    "cue": "1",
+    "file": "northline-sting.mov",
+    "type": "sting",
+    "duration": "00:12",
+    "aspect": "16:9",
+    "audio": "Playback L/R",
+    "destination": "IMAG left",
+    "backup": "Backup laptop",
+    "status": "pending",
+    "notes": "Opening playback sting."
+   }
+  ],
+  "imports": [],
+  "graphDevices": [],
+  "graphPositions": {}
+ },
+ "avCalculator.v1": {
+  "delayDistance": "123",
+  "throwDistance": "41.5"
+ },
+ "sbd.avSuite.issues.v1": {
+  "version": 1,
+  "items": [
+   {
+    "id": "issue-1",
+    "title": "Dock B power missing — call venue ⚡",
+    "severity": "blocking",
+    "status": "issue"
+   }
+  ]
+ }
+}

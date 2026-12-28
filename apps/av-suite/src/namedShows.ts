@@ -5,12 +5,15 @@
    preferences stay out of per-show data. */
 
 import {
+  applyShowRestore,
   emptyShowPayload,
   payloadHasData,
+  rollBack,
   SHOW_DEPARTMENT_IDS,
   SHOW_GLOBAL_KEYS,
   SHOW_STORES,
   showNameOf,
+  type ShowBundle,
   type ShowDepartmentId,
   type ShowPayload,
 } from "./showBundle";
@@ -379,6 +382,19 @@ export function adoptLiveShow(storage: Store, name?: string, at?: string): Named
   };
   writeRegistry(storage, replaceShow(registry, next));
   return next;
+}
+
+/* Restore a whole-show file into the active show. The live departments and the
+   named-show copy change together or not at all. */
+export function restoreActiveShow(storage: Store, bundle: ShowBundle, at?: string): NamedShow {
+  const before = Object.fromEntries([...LIVE_KEYS, ...DRAFT_KEYS, NAMED_SHOWS_KEY].map(key => [key, storage.getItem(key)]));
+  try {
+    applyShowRestore(bundle, storage);
+    return adoptLiveShow(storage, bundle.showName, at);
+  } catch (error) {
+    rollBack(storage, before);
+    throw error;
+  }
 }
 
 export function namedShowKeepsGlobals(): readonly string[] {

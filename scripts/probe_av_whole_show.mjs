@@ -136,6 +136,25 @@ try {
   await dialog.getByRole('alert').waitFor();
   assert.match(await dialog.getByRole('alert').textContent(), /Nothing was changed/);
   assert.equal(await restorePage.evaluate(() => JSON.parse(localStorage.getItem('sbd.showOps.document.v1')).show), 'Old hall', 'invalid file leaves storage untouched');
+  // A newer version, and a disk that fills up after the departments are written, change nothing either.
+  const storageNow = () => restorePage.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+  const beforeFailures = await storageNow();
+  await dialog.getByLabel('Whole-show file').setInputFiles({ name: 'newer.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ ...bundle, schemaVersion: 2 })) });
+  await dialog.getByRole('alert').filter({ hasText: 'unsupported version' }).waitFor();
+  assert.equal(await dialog.getByRole('button', { name: 'Confirm restore', exact: true }).isDisabled(), true);
+  await dialog.getByLabel('Whole-show file').setInputFiles(showPath);
+  await preview.waitFor();
+  await restorePage.evaluate(() => {
+    const write = Storage.prototype.setItem;
+    let failed = false;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'sbd.avSuite.shows.v1' && !failed) { failed = true; throw new DOMException('Synthetic full storage', 'QuotaExceededError'); }
+      return write.call(this, key, value);
+    };
+  });
+  await dialog.getByRole('button', { name: 'Confirm restore', exact: true }).click();
+  await dialog.getByRole('alert').filter({ hasText: 'Synthetic full storage' }).waitFor();
+  assert.equal(await storageNow(), beforeFailures, 'a failed restore leaves every saved key as it was');
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
 
   await suiteTopic(restorePage, 'Project');

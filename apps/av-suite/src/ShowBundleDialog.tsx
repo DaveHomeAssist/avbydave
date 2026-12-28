@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { download } from "../../shared/av-console/pack";
 import {
-  applyShowRestore,
   detectDepartmentFile,
   exportShowBundle,
   parseShowBundle,
@@ -11,7 +10,7 @@ import {
   type RestorePreview,
   type ShowBundle,
 } from "./showBundle";
-import { activeShowName, adoptLiveShow, ensureNamedShows } from "./namedShows";
+import { activeShowName, ensureNamedShows, restoreActiveShow } from "./namedShows";
 
 export function ShowBundleDialog({
   open, dirtyApps, onClose, onStatus,
@@ -65,8 +64,7 @@ export function ShowBundleDialog({
     if (!bundle || busy) return;
     setBusy(true);
     try {
-      applyShowRestore(bundle, localStorage);
-      adoptLiveShow(localStorage, bundle.showName);
+      restoreActiveShow(localStorage, bundle);
       onStatus("Whole show restored. Reloading the console.");
       location.reload();
     } catch (caught) {

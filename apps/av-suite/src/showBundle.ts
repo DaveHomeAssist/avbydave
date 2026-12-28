@@ -338,6 +338,13 @@ function writeKey(storage: Store, key: string, value: string | null) {
   if (storage.getItem(key) !== value) fail("Restore could not be verified. Export your work before leaving.");
 }
 
+/* Put saved keys back after a failed write. Clearing first matters: with storage
+   nearly full, an old value may not fit beside the new ones it replaces. */
+export function rollBack(storage: Store, before: Record<string, string | null>): void {
+  for (const key of Object.keys(before)) storage.removeItem(key);
+  for (const [key, value] of Object.entries(before)) if (value !== null) writeKey(storage, key, value);
+}
+
 export function applyShowRestore(bundle: ShowBundle, storage: Store): void {
   const before = snapshot(storage);
   try {
@@ -348,7 +355,7 @@ export function applyShowRestore(bundle: ShowBundle, storage: Store): void {
     }
   } catch (error) {
     try {
-      for (const [key, value] of Object.entries(before)) writeKey(storage, key, value);
+      rollBack(storage, before);
     } catch { /* original failure is reported below */ }
     throw error instanceof Error ? error : new Error("Restore did not finish. Saved departments were left as they were.");
   }
