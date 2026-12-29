@@ -324,10 +324,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Take facts from this queue and the docs; do not invent any. Done Dec 29. Hardware requirements say Not measured, because nobody has measured them.
 
 - [ ] **Q-034** — (P2) Mark the September spec and UX audit as superseded
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T08:43:37-05:00`
+  - `lease_until:` `2026-12-29T10:43:37-05:00`
   - `branch_or_pr:` `system-by-dave@a7b73d18`
   - `done_when:` The September consolidation spec in `system-by-dave` and the September UX and screenflow audit in Notion each open with a superseded note naming the current source.
   - `notes:` Both predate the current console. Repository half done Dec 29. Left: the superseded note on the Notion audit page, which needs Dave to say Notion may be edited.
