@@ -50,6 +50,7 @@ importScripts('./js/sbd-registry.js');
 // December 29: every department prints a plain sheet, and Cue Sheet prints compactly.
 // December 29: small text is 12px or larger, and the console guide opens offline.
 // December 29: home brief form, Console Guide link to the original Ion model, rename a relinked plan
+// December 29: a named show change that fails puts everything back
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

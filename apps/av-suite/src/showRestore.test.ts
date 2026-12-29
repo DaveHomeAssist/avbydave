@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fixture from "./fixtures/whole-show.json";
-import { createNamedShow, readNamedShows, restoreActiveShow, syncActiveShowFromLive } from "./namedShows";
+import { createNamedShow, duplicateNamedShow, readNamedShows, restoreActiveShow, switchNamedShow, syncActiveShowFromLive } from "./namedShows";
 import { exportShowBundle, parseShowBundle, serializeShowBundle } from "./showBundle";
 
 /* An invented show with every department filled. The expected state is read from
@@ -98,5 +98,35 @@ describe("whole-show restore", () => {
       expect(() => restoreActiveShow(target, bundle), `limit ${target.limit}`).toThrow(/QuotaExceeded/);
       expect(target.dump(), `limit ${target.limit}`).toEqual(before);
     }
+  });
+});
+
+describe("changing the open show when storage fails", () => {
+  const actions: [string, (store: ReturnType<typeof busyBrowser>) => unknown][] = [
+    ["switch", store => switchNamedShow(store, readNamedShows(store)!.shows[0].id)],
+    ["new", store => createNamedShow(store, "Third show")],
+    ["duplicate", store => duplicateNamedShow(store)],
+  ];
+  /* Fail each write in turn, so every point in the change is covered. */
+  for (const [name, act] of actions) it(`${name} changes everything or nothing at every write`, () => {
+    let failures = 0;
+    for (let failAt = 1; failAt < 60; failAt++) {
+      const store = busyBrowser("n".repeat(400));
+      const before = store.dump();
+      const write = store.setItem;
+      let writes = 0, broken = false;
+      store.setItem = (key, value) => {
+        if (++writes === failAt) { broken = true; throw new Error("QuotaExceededError"); }
+        write(key, value);
+      };
+      try { act(store); } catch { /* checked below */ }
+      if (!broken) break;
+      failures++;
+      expect(store.dump()).toEqual(before);
+      store.setItem = write;
+      syncActiveShowFromLive(store);
+      expect(readNamedShows(store)!.shows.map(show => show.records)).toEqual(readNamedShows(memory(before))!.shows.map(show => show.records));
+    }
+    expect(failures).toBeGreaterThan(0);
   });
 });
