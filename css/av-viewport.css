@@ -3,6 +3,7 @@
 .sbd-nav-embedded a { display:inline-flex; align-items:center; min-height:44px; padding:6px 10px; color:var(--av-text); text-decoration:none; font-size:12px; }
 .av-tabs { display:flex; gap:4px; }
 .av-tabs button { flex:1; min-width:0; }
+@media(min-width:1001px) { .av-tabs button { min-width:max-content; white-space:nowrap; } }
 .av-tabs [aria-selected=true] { border:2px solid var(--av-accent); background:var(--av-accent-soft); }
 .av-task-nav > select { display:none; }
 .av-pages { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
