@@ -39,14 +39,14 @@
   - `done_when:` Dave's decision recorded; if retiring: the outside Codex publisher task is identified and targets only `DaveHomeAssist/avbydave`; Matrix updates/removes dual-publish steps in `system-by-dave/docs/engineering-daily.md`; Notion `REF | AV by Dave | Video Engineering Daily` updated.
   - `notes:` needs Dave: retire systembydave.com/demos/engineering-daily/ or keep dual-publishing, and identify outside Codex publisher task. 057 and 058 landed in both repos; both `release.json` identical (latest 058). Legacy files stay in place. Decided Dec 29, easy to change: keep publishing to both sites. Notes 056 to 064 landed in both repositories, and the systembydave.com copy names avbydave.com/blog/ as its canonical page.
 
-- [ ] **Q-004** — Notion status catch-up on `PRJ | AV by Dave` and `DB | AV by Dave | Issues`
-  - `status:` `claimed`
+- [x] **Q-004** — Notion status catch-up on `PRJ | AV by Dave` and `DB | AV by Dave | Issues`
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T08:43:34-05:00`
   - `lease_until:` `2026-12-29T10:43:34-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` `PRJ | AV by Dave` roadmap line (46/50) and Issues rows still marked "Awaiting deploy confirmation" reflect the current state.
-  - `notes:` Unblocked Dec 24: there is no Notion write hold. Dave never asked for one.
+  - `notes:` Unblocked Dec 24: there is no Notion write hold. Dave never asked for one. Done Dec 29 with Dave's OK. Project page status and open items re-checked, and nine Issues rows corrected against the live commit 1b38405. All 16 findings are done. Read back.
 
 ## Phase 2 — Verify the Field Notes publisher on one repo (after Q-003; ~Dec 23 – Dec 29)
 
@@ -323,14 +323,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Roadmap, known issues, changelog and status hold current facts with no TBD left, or an unknown is stated plainly.
   - `notes:` Take facts from this queue and the docs; do not invent any. Done Dec 29. Hardware requirements say Not measured, because nobody has measured them.
 
-- [ ] **Q-034** — (P2) Mark the September spec and UX audit as superseded
-  - `status:` `claimed`
+- [x] **Q-034** — (P2) Mark the September spec and UX audit as superseded
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T08:43:37-05:00`
   - `lease_until:` `2026-12-29T10:43:37-05:00`
   - `branch_or_pr:` `system-by-dave@a7b73d18`
   - `done_when:` The September consolidation spec in `system-by-dave` and the September UX and screenflow audit in Notion each open with a superseded note naming the current source.
-  - `notes:` Both predate the current console. Repository half done Dec 29. Left: the superseded note on the Notion audit page, which needs Dave to say Notion may be edited.
+  - `notes:` Both predate the current console. Repository half done Dec 29. Left: the superseded note on the Notion audit page, which needs Dave to say Notion may be edited. Notion half done Dec 29 with Dave's OK: a superseded note at the top names the current sources. Original text unchanged. Read back.
 
 - [x] **Q-035** — (P2) Settle the two roadmaps
   - `status:` `done`
@@ -343,14 +343,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 
 ## Scheduled publishing
 
-- [ ] **Q-044** (P2) Publish the December 29 Field Note on the blog
-  - `status:` `claimed`
+- [x] **Q-044** (P2) Publish the December 29 Field Note on the blog
+  - `status:` `done`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2026-12-29T08:08:29-05:00`
   - `lease_until:` `2026-12-29T10:08:29-05:00`
-  - `branch_or_pr:` `verify/avbd-field-note-065`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/35`
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
-  - `notes:` December 29, 2026. Preserve all earlier editions and the December 25 gap.
+  - `notes:` 2026-12-29. Verified 065 on both sites, including the interactive reader and all story hashes. [PR 35](https://github.com/DaveHomeAssist/avbydave/pull/35) merged as `9ed3d0d1efafd371c466eab9ccec3702afd474fe`.
 
 - [x] **Q-041** (P2) Publish the December 28 Field Note on the blog
   - `status:` `done`
