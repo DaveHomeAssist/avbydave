@@ -267,14 +267,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Home links directly to Learn, Teleprompter, Show Timer, Cue Sheet and StagePlotter; work samples and a show brief form are live.
   - `notes:` Links slice shipped Dec 28 by grokbot:tally: `e3c759c`, Deploy Pages run 52394355350 10/10 green, live `source.json` = e3c759c; home Tools section links `/learn/`, `/teleprompter.html`, `/show-timer.html`, `/cue-sheet.html`, `/stage-plot.html`, all verified 200 on desktop 1440x900 and mobile 390x844. Remaining work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go. Do not mark done until those ship.
 
-- [ ] **Q-028** — (P3) Clean up small page defects
-  - `status:` `claimed`
+- [x] **Q-028** — (P3) Clean up small page defects
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T06:43:24-05:00`
   - `lease_until:` `2026-12-29T08:43:24-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `1c9710e`
   - `done_when:` Tool text is 12 px or larger, `/stickers/` and `/privacy-policy.html` do not scroll at page level at 1440x900, `/console-guide/` opens offline after a first visit, and the StagePlotter title no longer says System by Dave.
-  - `notes:` Overlaps the under 12 px text and accessibility findings in Q-014; fix once.
+  - `notes:` Overlaps the under 12 px text and accessibility findings in Q-014; fix once. Done Dec 29: live, run 52520551516 passed 10 of 10.
 
 ## Phase 7 — Documentation from the user journey audit (added Dec 24)
 
