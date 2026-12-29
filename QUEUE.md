@@ -343,6 +343,15 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 
 ## Scheduled publishing
 
+- [ ] **Q-044** (P2) Publish the December 29 Field Note on the blog
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-29T08:08:29-05:00`
+  - `lease_until:` `2026-12-29T10:08:29-05:00`
+  - `branch_or_pr:` `verify/avbd-field-note-065`
+  - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
+  - `notes:` December 29, 2026. Preserve all earlier editions and the December 25 gap.
+
 - [x] **Q-041** (P2) Publish the December 28 Field Note on the blog
   - `status:` `done`
   - `claimed_by:` `codex:air`
