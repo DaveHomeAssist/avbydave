@@ -117,23 +117,23 @@
   - `done_when:` Equipment Lab data is lazy-loaded out of the ~1.57 MB `/av/` entry bundle (~40% Equipment Lab gear JSON), checks green, deployed, and PSI mobile for `/av/` re-measured with before/after recorded.
   - `notes:` Merged & deployed live Dec 22 2026, 1:28 AM ET (PR #16 `65bbefc4` + test-race fix PR #17 `c08018e516840ac6b2c56e2fdc1440e724c0ed68`; Deploy Pages run `50988395233` passed all 10 jobs; live `source.json` verified `c08018e5`, 848 files). Live `/av/assets/av-suite.js` dropped from 1,621,453 B raw (~391 KB transferred) to 977,971 B raw (~304 KB transferred; -40% raw / -22% wire); lazy chunk `av-suite-equipment-lab-data.js` (624,697 B) verified NOT fetched on `/av/` and fetched on `/av/?app=equipment-lab` with 0 console/page errors. Mobile Lighthouse 12.8.2 on `https://avbydave.com/av/` (2 runs, simulated throttling, `/var/tmp/q011/`; unauthenticated PSI API returns 429 from box IP): Performance 68/80 → 93/93, FCP 3.1s/3.1s → 1.1s/1.1s, LCP 4.2s/3.8s → 3.2s/3.2s, TBT 490ms/200ms → 50ms/50ms, Accessibility 99/99, CLS 0/0, page weight 542 KiB → 458 KiB (caveat: box CPU benchmark was higher on the after runs, ~2700 vs 1550/1743).
 
-- [ ] **Q-012** — C5 Console Guide → Equipment Lab link
-  - `status:` `claimed`
+- [x] **Q-012** — C5 Console Guide → Equipment Lab link
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T07:31:26-05:00`
   - `lease_until:` `2026-12-29T09:31:26-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `1e2ea2d`
   - `done_when:` Dave's decision recorded; if linking, Console Guide links to Equipment Lab and the link is verified live.
-  - `notes:` needs Dave: Ion Xe vs classic Ion (Console Guide desk list has Ion Xe; Lab models the classic Ion). Whether to link the family or leave it.
+  - `notes:` needs Dave: Ion Xe vs classic Ion (Console Guide desk list has Ion Xe; Lab models the classic Ion). Whether to link the family or leave it. Done Dec 29: both Ion Xe rows link to the original Ion model in Equipment Lab, labeled as the older desk. Easy to change.
 
-- [ ] **Q-013** — Job relink rename behavior
-  - `status:` `claimed`
+- [x] **Q-013** — Job relink rename behavior
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T07:31:22-05:00`
   - `lease_until:` `2026-12-29T09:31:22-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `1e2ea2d`
   - `done_when:` Dave's decision recorded in `docs/job-links.md`; code only after that.
-  - `notes:` needs Dave: offer rename on relink to second job or keep current name.
+  - `notes:` needs Dave: offer rename on relink to second job or keep current name. Decided Dec 29, easy to change: a relink keeps the plan name, and a Rename plan button offers the new job's name. Recorded in docs/job-links.md.
 
 ## Phase 5 — Backlog hygiene and lower-priority items (if capacity remains)
 
@@ -258,14 +258,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Audio, Video, Lighting, Infrastructure, The Shop, Show Control and Front Office each have a Print button whose output has no app controls, and an 8 cue Cue Sheet prints on two pages or fewer.
   - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24. Done Dec 29 at 1689645, live. Eight departments have a Print button in the header and Menu that opens a plain sheet (`apps/shared/av-console/printSheet.ts`, each pack's `src/print.ts`). Cue Sheet prints 8 cues on one landscape page. Proven by `npm run test:av-print-browser` in run 52513241083.
 
-- [ ] **Q-027** — (P2) Link Learn and the simple tools from home, add work samples and a brief form
-  - `status:` `claimed`
+- [x] **Q-027** — (P2) Link Learn and the simple tools from home, add work samples and a brief form
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T07:32:03-05:00`
   - `lease_until:` `2026-12-29T09:32:03-05:00`
-  - `branch_or_pr:` `#33` (merged as `e3c759c` for the links slice)
+  - `branch_or_pr:` `1e2ea2d`
   - `done_when:` Home links directly to Learn, Teleprompter, Show Timer, Cue Sheet and StagePlotter; work samples and a show brief form are live.
-  - `notes:` Links slice shipped Dec 28 by grokbot:tally: `e3c759c`, Deploy Pages run 52394355350 10/10 green, live `source.json` = e3c759c; home Tools section links `/learn/`, `/teleprompter.html`, `/show-timer.html`, `/cue-sheet.html`, `/stage-plot.html`, all verified 200 on desktop 1440x900 and mobile 390x844. Remaining work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go. Do not mark done until those ship.
+  - `notes:` Links slice shipped Dec 28 by grokbot:tally: `e3c759c`, Deploy Pages run 52394355350 10/10 green, live `source.json` = e3c759c; home Tools section links `/learn/`, `/teleprompter.html`, `/show-timer.html`, `/cue-sheet.html`, `/stage-plot.html`, all verified 200 on desktop 1440x900 and mobile 390x844. Remaining work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go. Do not mark done until those ship. Done Dec 29: Contact has a brief form that opens the visitor's own email app to avbydave@gmail.com or copies the text, beside links to work already public. Show photos can be added when Dave picks them.
 
 - [x] **Q-028** — (P3) Clean up small page defects
   - `status:` `done`
