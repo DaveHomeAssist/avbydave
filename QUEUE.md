@@ -231,14 +231,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` In `/av-search/`, each of these returns a relevant result: church, rider, floor plan, packing list, livestream, crew schedule, invoice, inventory, hdmi not working, wireless mic frequencies, how big a screen. A test holds the list.
   - `notes:` Done Dec 28 2026 by claude:av-by-dave-thread in `ac1ce613a6c6f7f7e76a7a26d26e365daae10226`; Deploy Pages run 52415699076 passed and all 11 phrases were read back live. Everyday words live in `data/av-search-plain-words.json`; run `npm run sync:av-search` after editing it. Where no tool exists (invoice, livestream, inventory, crew calendar) the result says what the page does not do. `scripts/av_search_share.test.mjs` holds the list. Journeys 14 and 20 updated in `docs/user-journeys.md`.
 
-- [ ] **Q-024** — (P2) Add edit, remove and dates in Front Office
-  - `status:` `claimed`
+- [x] **Q-024** — (P2) Add edit, remove and dates in Front Office
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T02:01:00-05:00`
   - `lease_until:` `2026-12-29T04:01:00-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `37a22e5`
   - `done_when:` Clients, venues and jobs can be edited and removed, removing a linked record warns first, jobs have a date, older files still import, and tests cover it.
-  - `notes:` Today records can only be added; job updates work.
+  - `notes:` Shipped in `37a22e5` and live 2026-12-29 ([run](https://github.com/DaveHomeAssist/avbydave/actions/runs/52470663108), all jobs passed; `source.json` read back). Removing a client or venue keeps its jobs with that field empty; removing a job names linked saved plans and leaves them unchanged. Checks: `front-office/model.test.mjs`, `job.test.ts`, `probe_front_office_console.mjs`.
 
 - [ ] **Q-025** — (P2) Build a crew call sheet with a calendar file
   - `status:` `open`

@@ -26,15 +26,16 @@ Current status rests on:
 Updates since that recheck, each proven by its own check:
 
 - Journeys 14 and 20, December 28, [`ac1ce61`](https://github.com/DaveHomeAssist/avbydave/commit/ac1ce613a6c6f7f7e76a7a26d26e365daae10226): plain word search (Q-023).
+- Journey 16, December 29, [`37a22e5`](https://github.com/DaveHomeAssist/avbydave/commit/37a22e58a19854c34ebbac47183be88880099573): edit, remove and dates in Front Office (Q-024).
 
 Status: 🟩 completes, 🟨 partial or unproven, 🟥 not possible.
 
 | | 🟩 | 🟨 | 🟥 |
 | --- | --- | --- | --- |
 | Audit, December 24 | 10 | 11 | 3 |
-| Current, December 28 | 15 | 8 | 1 |
+| Current, December 29 | 16 | 7 | 1 |
 
-Journeys 3, 10, 17, 18 and 20 moved to 🟩. Nothing moved down.
+Journeys 3, 10, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
 
 ## The five people (simulated)
 
@@ -67,7 +68,7 @@ Journeys 3, 10, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 13 | A, D | Generate advance questions, make them a job | The job opens in Front Office | 🟩 | 🟩 | Works through a file download and import |
 | 14 | A, E | Build a tech rider from audio, stage plot and needs | A printable rider | 🟨 | 🟨 | The one page rider works and search finds it. The stage plot still moves by file |
 | 15 | E, C | Add crew and print a call sheet | Times, roles and contacts on one page | 🟨 | 🟨 | Crew can be added, but call time is free text and the print is the app screen (Q-025) |
-| 16 | E | Add a client, venue and job, keep them current | Records that can be corrected | 🟨 | 🟨 | Adding and job updates work. Records cannot be edited or removed, and jobs have no date (Q-024) |
+| 16 | E | Add a client, venue and job, keep them current | Records that can be corrected | 🟨 | 🟩 | Clients, venues and jobs can be edited and removed, and jobs have a show date. Removing names the linked jobs or plans first |
 | 17 | A, E | Keep two shows in one browser | Switch between them | 🟥 | 🟩 | Named shows can be created, duplicated, renamed and switched (Q-019) |
 | 18 | A, E | Export the show, restore on another device | The whole show in one file | 🟥 | 🟩 | One file restores every department, or changes nothing if it fails (Q-018, Q-040) |
 | 19 | E | Build a pull and pack list | Items tracked to loaded | 🟩 | 🟩 | Works |
@@ -100,7 +101,7 @@ Journeys 3, 10, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 13 | Full | `scripts/av_gig_templates.test.mjs` | |
 | 14 | Part | `scripts/av_tech_rider.test.mjs` and `scripts/av_search_share.test.mjs` | The rider and finding it are proven. Moving the stage plot without a file does not exist |
 | 15 | Part | `scripts/probe_show_ops_console.mjs`, through `npm run test:av-retained-browser` | Crew records only. Call sheet: none |
-| 16 | Part | `scripts/probe_front_office_console.mjs`, through `npm run test:av-retained-browser` | Adding and job updates only. Edit, remove and dates do not exist |
+| 16 | Full | `scripts/probe_front_office_console.mjs`, through `npm run test:av-retained-browser`, and `front-office/model.test.mjs` | Adding, editing, dating, removing with its warnings, and files without dates |
 | 17 | Full | `npm run test:av-named-shows-browser` | |
 | 18 | Full | `npm run test:av-whole-show-browser` and `apps/av-suite/src/showRestore.test.ts` | |
 | 19 | Part | `scripts/probe_the_shop_console.mjs`, through `npm run test:av-retained-browser` | Items are seeded, and moving one to loaded is not exercised |
@@ -110,7 +111,7 @@ Journeys 3, 10, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 23 | None | none | |
 | 24 | None | none | `scripts/field_kit_launch.test.mjs` guards the link and page rules. `npm run smoke:field-kit-checkout` is run by hand and never buys |
 
-Eight journeys have full proof, ten have part and six have none.
+Nine journeys have full proof, nine have part and six have none.
 
 ## Limits
 
