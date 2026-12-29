@@ -296,14 +296,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Both files exist and match how this repo is built, checked and released, and the full claim protocol is readable from the repo.
   - `notes:` Merged Dec 27 2026, 11:57 PM ET (`0500a5690194ae216de5e5f1e711d811e7e6795d`, PR #25). Added root `AGENTS.md`, `CLAUDE.md` (verified against `package.json`, `.github/workflows/pages.yml`, and local leftover-branch-deletion guardrail), and verbatim `docs/claim-protocol.md` from `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Verified: `npm run verify`, `npm run build` (844 files, 43 sitemap URLs; agent docs not published), hosted `contract` CI green (`52227578651`).
 
-- [ ] **Q-031** — (P2) Move or link the 13 docs that live only in `system-by-dave`
-  - `status:` `claimed`
+- [x] **Q-031** — (P2) Move or link the 13 docs that live only in `system-by-dave`
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T07:29:21-05:00`
   - `lease_until:` `2026-12-29T09:29:21-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `9765fddd69791a7f03fb4857999b6f99e32cb998`
   - `done_when:` Each doc path that avbydave files mention resolves here or links to its real location.
-  - `notes:` av-console, av-suite-consolidation-stage0, av-suite-shell, av-workspace, fmp-model-catalog-contract, gear-reference-contract, kb-contract, launch/README, launch/analytics, launch/checkout, launch/email, teleprompter-remote, throwline-catalog-contract.
+  - `notes:` av-console, av-suite-consolidation-stage0, av-suite-shell, av-workspace, fmp-model-catalog-contract, gear-reference-contract, kb-contract, launch/README, launch/analytics, launch/checkout, launch/email, teleprompter-remote, throwline-catalog-contract. Done Dec 29: 12 docs copied here and maintained here; fmp-model-catalog-contract is a pointer to system-by-dave, where the FMP models live. Links inside them that stayed behind point to system-by-dave on GitHub.
 
 - [ ] **Q-032** — (P2) Correct `CLAUDE.md` in `system-by-dave`
   - `status:` `open`
