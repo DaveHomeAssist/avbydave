@@ -268,10 +268,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Links slice shipped Dec 28 by grokbot:tally: `e3c759c`, Deploy Pages run 52394355350 10/10 green, live `source.json` = e3c759c; home Tools section links `/learn/`, `/teleprompter.html`, `/show-timer.html`, `/cue-sheet.html`, `/stage-plot.html`, all verified 200 on desktop 1440x900 and mobile 390x844. Remaining work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go. Do not mark done until those ship.
 
 - [ ] **Q-028** — (P3) Clean up small page defects
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T06:43:24-05:00`
+  - `lease_until:` `2026-12-29T08:43:24-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Tool text is 12 px or larger, `/stickers/` and `/privacy-policy.html` do not scroll at page level at 1440x900, `/console-guide/` opens offline after a first visit, and the StagePlotter title no longer says System by Dave.
   - `notes:` Overlaps the under 12 px text and accessibility findings in Q-014; fix once.
