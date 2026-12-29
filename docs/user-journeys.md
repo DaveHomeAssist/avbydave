@@ -76,7 +76,7 @@ Journeys 3, 4, 8, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 19 | E | Build a pull and pack list | Items tracked to loaded | 🟩 | 🟩 | Works |
 | 20 | B, C, D | Search in plain words | The right tool or article | 🟨 | 🟩 | All 11 phrases listed in Q-023 reach a relevant page. Where no tool exists, as with "invoice", the result says so. Other everyday words may still find nothing |
 | 21 | B, C | Learn a concept or look up equipment | A clear answer | 🟩 | 🟩 | 15 articles and 46 equipment entries are listed in search |
-| 22 | A, B | Load a tool, then lose the internet | It still opens | 🟩 | 🟩 | Cue Sheet, Teleprompter, Show Timer, Learn and Equipment Lab reopen. The Console Spec Guide does not (Q-028) |
+| 22 | A, B | Load a tool, then lose the internet | It still opens | 🟩 | 🟩 | Cue Sheet, Teleprompter, Show Timer, Learn and Equipment Lab reopen. The Console Spec Guide now does too (Q-028) |
 | 23 | D | Decide on Dave and send a brief | Proof of work, then a simple form | 🟨 | 🟨 | Home has a prefilled email link and a phone number. No form or work samples (Q-027) |
 | 24 | A, B | Buy the $12 Field Kit | Payment, then the files | 🟨 | 🟨 | The page and payment link open. No purchase has been made, so payment and delivery are unproven |
 
@@ -113,7 +113,7 @@ Journeys 3, 4, 8, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 23 | None | none | |
 | 24 | None | none | `scripts/field_kit_launch.test.mjs` guards the link and page rules. `npm run smoke:field-kit-checkout` is run by hand and never buys |
 
-Ten journeys have full proof, eight have part and six have none.
+Twelve journeys have full proof, seven have part and five have none.
 
 ## Limits
 
