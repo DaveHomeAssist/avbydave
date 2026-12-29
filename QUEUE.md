@@ -222,14 +222,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` From an empty console, one action fills Show Ops, Audio and Video with the same fictional show without leaving `/av/`, existing saved work is never replaced without a confirmation, and a browser test covers it.
   - `notes:` Merged Dec 28 2026, 12:36 AM ET (`67cd4c068ec7001682771a044e789af755f4cd9e`, PR #30). Added **Load example show** on the `/av/` first-visit intro and in Menu › Project: one click fills Show Ops, Audio, and Video with the fictional Northline Recital at Cedar Hall (2027-03-14) without leaving `/av/`, integrated with Q-018 whole-show payload and Q-019 named-shows registry. Empty consoles load immediately; existing saved work requires explicit confirmation listing what will be replaced (Cancel leaves saved work untouched). Verified: `npm run verify`, `npm run build`, `typecheck:av-suite`, `test:av-video`, `test:av-example-show-browser`, `test:av-named-shows-browser`, `test:av-whole-show-browser`, `test:av-export-label-browser`, `test:av-suite-browser`, `test:show-ops-browser`, `test:av-home-browser`, hosted `contract` CI green (`52232652919`).
 
-- [ ] **Q-023** — (P2) Add plain word synonyms to search
-  - `status:` `claimed`
+- [x] **Q-023** — (P2) Add plain word synonyms to search
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-28T19:16:12-05:00`
   - `lease_until:` `2026-12-28T21:16:12-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `ac1ce61`
   - `done_when:` In `/av-search/`, each of these returns a relevant result: church, rider, floor plan, packing list, livestream, crew schedule, invoice, inventory, hdmi not working, wireless mic frequencies, how big a screen. A test holds the list.
-  - `notes:` All of these returned nothing on Dec 24. Where no tool exists, point to the nearest honest answer.
+  - `notes:` Done Dec 28 2026 by claude:av-by-dave-thread in `ac1ce613a6c6f7f7e76a7a26d26e365daae10226`; Deploy Pages run 52415699076 passed and all 11 phrases were read back live. Everyday words live in `data/av-search-plain-words.json`; run `npm run sync:av-search` after editing it. Where no tool exists (invoice, livestream, inventory, crew calendar) the result says what the page does not do. `scripts/av_search_share.test.mjs` holds the list. Journeys 14 and 20 updated in `docs/user-journeys.md`.
 
 - [ ] **Q-024** — (P2) Add edit, remove and dates in Front Office
   - `status:` `open`
