@@ -534,7 +534,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261229-front-office-edit',
+    version:'v20261229-crew-call-sheet',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

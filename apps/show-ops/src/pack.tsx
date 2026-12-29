@@ -4,11 +4,12 @@ import { showOpsIssueSource } from "./issues";
 import { unlinked, unnamed, type JobRef } from "../../shared/av-console/job";
 import type { Panel, View } from "../../shared/av-console/layout";
 import { download, errorText, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
-import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, taskBlocker, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview } from "../../../show-ops/model.mjs";
+import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, taskBlocker, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview, type CallDetails } from "../../../show-ops/model.mjs";
 import { DEFAULT_VIEWS, LIBRARY, loadDocument, parseDocument, preserveWorkspace, saveDocument, type ShowDocument } from "./model";
 import { useTechRider } from "./TechRider";
 import { GigChecklist } from "./GigChecklist";
 import { GigTemplatePicker } from "./GigTemplatePicker";
+import { CallSheet } from "./CallSheet";
 import { useRecovery } from "./recovery";
 import { ScheduleImport, TimelinePanel, TurnsPanel, scheduleOf } from "./Timeline";
 import type { Schedule } from "../../../show-ops/timeline.mjs";
@@ -23,8 +24,8 @@ const copies = {
 } as const;
 type CopyType = keyof typeof copies;
 type PendingCopy = { type: CopyType; preview: CopyPreview; origin: "saved" | "file"; docAtPreview: string; targetAtPreview: string | null; selected: string[] };
-const titles = { rooms: "Room / area", crew: "Crew member / role", tasks: "Task" };
-const details = { rooms: "Owner, deadline or blocker", crew: "Call time, location or contact", tasks: "Owner, deadline or next action" };
+const titles = { rooms: "Room / area", crew: "Crew member", tasks: "Task" };
+const details = { rooms: "Owner, deadline or blocker", crew: "Location or notes", tasks: "Owner, deadline or next action" };
 const singular = { rooms: "room", crew: "crew member", tasks: "task" };
 const fallback = "Operation failed. Export your edits before leaving.";
 
@@ -35,20 +36,27 @@ function SourceDetails({ row }: { row: RecordRow }) {
   return <details className="ops-source source-fields"><summary>Original {label}: {source.snapshot.status}</summary><dl>{Object.entries(source.snapshot).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value || "Not set"}</dd></div>)}</dl></details>;
 }
 
-function Records({ kind, rows, add, edit, remove }: { kind: Kind; rows: RecordRow[]; add: (name: string, detail: string) => void; edit: (id: string, field: string, value: string) => void; remove: (id: string) => void }) {
+const noCall = { role: "", call: "", release: "", contact: "" };
+const callInputs = [["role", "Role", "text"], ["call", "Call time", "time"], ["release", "Release time", "time"], ["contact", "Contact", "text"]] as const;
+
+function Records({ kind, rows, add, edit, remove, openSheet }: { kind: Kind; rows: RecordRow[]; add: (name: string, detail: string, call: CallDetails) => void; edit: (id: string, field: string, value: string) => void; remove: (id: string) => void; openSheet: () => void }) {
   const [name, setName] = useState("");
   const [detail, setDetail] = useState("");
+  const [call, setCall] = useState<Record<keyof typeof noCall, string>>(noCall);
   return <div className="ops-record-panel" data-kind={kind} data-web2-scroll tabIndex={0} role="region" aria-label={`${kind} records and entry`}>
-    <form className="ops-add" onSubmit={event => { event.preventDefault(); if (!name.trim()) return; add(name, detail); setName(""); setDetail(""); }}>
+    <form className="ops-add" onSubmit={event => { event.preventDefault(); if (!name.trim()) return; add(name, detail, call); setName(""); setDetail(""); setCall(noCall); }}>
       <label>{titles[kind]}<input name="name" required maxLength={500} value={name} onChange={e => setName(e.target.value)} /></label>
+      {kind === "crew" && callInputs.map(([key, label, type]) => <label key={key}>{label}<input name={key} type={type} maxLength={type === "text" ? 500 : undefined} value={call[key]} onChange={e => setCall(v => ({ ...v, [key]: e.target.value }))} /></label>)}
       <label>{details[kind]}<input name="detail" maxLength={2000} value={detail} onChange={e => setDetail(e.target.value)} /></label>
       <button className="primary" type="submit">Add {singular[kind]}</button>
     </form>
+    {kind === "crew" && rows.length > 0 && <div className="ops-callsheet-link"><button type="button" onClick={openSheet}>Open call sheet</button></div>}
     <div className="ops-records">
       {!rows.length && <p className="ops-empty">No {kind} yet. Add the first {singular[kind]} above.</p>}
       {rows.map((row, index) => <article key={row.id} className="ops-record record" data-id={row.id} data-record-id={row.id} tabIndex={-1}>
         <div className="ops-record-heading"><strong>{String(index + 1).padStart(2, "0")}</strong><span>{row.status}{kind === "tasks" && taskBlocker(row) ? " · Blocked" : ""}</span></div>
         <label>Name<input data-field="name" value={row.name} maxLength={500} onChange={e => edit(row.id, "name", e.target.value)} /></label>
+        {kind === "crew" && callInputs.map(([key, label, type]) => <label key={key}>{label}<input data-field={key} type={type} maxLength={type === "text" ? 500 : undefined} value={row[key] || ""} onChange={e => edit(row.id, key, e.target.value)} /></label>)}
         <label>Details<input data-field="detail" value={row.detail} maxLength={2000} onChange={e => edit(row.id, "detail", e.target.value)} /></label>
         <label>Status<select data-field="status" value={row.status} onChange={e => edit(row.id, "status", e.target.value)}>{statuses[kind].map(status => <option key={status}>{status}</option>)}</select></label>
         {kind === "tasks" && <label>Unresolved blocker<input data-field="blocker" value={taskBlocker(row)} maxLength={2000} placeholder="Leave empty when resolved" onChange={e => edit(row.id, "blocker", e.target.value)} /></label>}
@@ -151,13 +159,14 @@ export function useShowOpsPack(host: PackHost): Pack {
   function render(type: string, _panel: Panel) {
     if (type === "rooms" || type === "crew" || type === "tasks") {
       const kind = type;
-      return { context: `${doc[kind].length} records`, body: <Records kind={kind} rows={doc[kind]} add={(name, detail) => setDoc(d => preserveWorkspace(d, addRecord(d, kind, name, detail)))} edit={(id, field, value) => setDoc(d => preserveWorkspace(d, updateRecord(d, kind, id, field, value)))} remove={id => setDoc(d => ({ ...d, [kind]: d[kind].filter(row => row.id !== id) }))} /> };
+      return { context: `${doc[kind].length} records`, body: <Records kind={kind} rows={doc[kind]} openSheet={() => { if (!host.show("callsheet")) notify("This view is full. Close a panel or make a new view, then add Call sheet.", true); }} add={(name, detail, call) => setDoc(d => preserveWorkspace(d, addRecord(d, kind, name, detail, call)))} edit={(id, field, value) => setDoc(d => preserveWorkspace(d, updateRecord(d, kind, id, field, value)))} remove={id => setDoc(d => ({ ...d, [kind]: d[kind].filter(row => row.id !== id) }))} /> };
     }
     if (type === "timeline") return { context: scheduleOf(doc).days.find(day => day.id === scheduleOf(doc).activeDay)?.label || "No days", body: <TimelinePanel doc={doc} edit={editSchedule} notify={notify} /> };
     if (type === "turns") return { body: <TurnsPanel doc={doc} notify={notify} /> };
+    if (type === "callsheet") return { context: doc.show || "Untitled show", body: <CallSheet doc={doc} open={panel => host.show(panel)} notify={notify} /> };
     if (type === "handoff") return { body: <div className="ops-scroll" data-web2-scroll role="region" aria-label="Current show handoff" tabIndex={0}>
       <h2>{doc.show || "Untitled show"}</h2><p>{doc.date || "Date not set"}</p><p className="ops-note">{doc.notes || "No operating notes yet."}</p>
-      {(["rooms", "crew", "tasks"] as Kind[]).map(kind => <section key={kind}><h3>{kind === "rooms" ? "Rooms needing attention" : kind === "crew" ? "Crew not released" : "Tasks not done or blocked"} <span>{open[kind].length}</span></h3>{open[kind].length ? <ul>{open[kind].map(row => <li key={row.id}><strong>{row.name}</strong><span>{row.status}{kind === "tasks" && taskBlocker(row) && ` · Unresolved blocker: ${taskBlocker(row)}`}{row.detail && ` · ${row.detail}`}</span></li>)}</ul> : <p className="ops-empty">Clear</p>}</section>)}
+      {(["rooms", "crew", "tasks"] as Kind[]).map(kind => <section key={kind}><h3>{kind === "rooms" ? "Rooms needing attention" : kind === "crew" ? "Crew not released" : "Tasks not done or blocked"} <span>{open[kind].length}</span></h3>{open[kind].length ? <ul>{open[kind].map(row => <li key={row.id}><strong>{row.name}</strong><span>{row.status}{kind === "tasks" && taskBlocker(row) && ` · Unresolved blocker: ${taskBlocker(row)}`}{[row.role, row.call && `Call ${row.call}`, row.contact, row.detail].filter(Boolean).map(part => ` · ${part}`)}</span></li>)}</ul> : <p className="ops-empty">Clear</p>}</section>)}
       <p className="ops-muted">Internal operating summary. Confirm client-facing output before sharing it.</p>
     </div> };
     return { context: doc.show || "Untitled show", body: <div className="ops-scroll ops-backup" data-web2-scroll role="region" aria-label="Show Ops document" tabIndex={0}>

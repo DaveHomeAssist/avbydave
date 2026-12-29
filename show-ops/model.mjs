@@ -1,4 +1,5 @@
 import { validateSchedule } from './timeline.mjs';
+import { isTime, parseTime } from './callsheet.mjs';
 export const SCHEMA = 'system-by-dave.show-ops.v1';
 export const KEY = 'sbd.showOps.document.v1';
 export const ROOM_CHECK_SCHEMA = 'system-by-dave.room-check.v1';
@@ -25,6 +26,14 @@ const crewFields = ['section', 'name', 'role', 'call', 'location', 'meal', 'rele
 const crewMetaFields = ['showName', 'client', 'venue', 'showDate', 'advanceLead', 'loadIn', 'handoffTo'];
 const crewDepartments = ['audio', 'video', 'lighting', 'projection', 'camera', 'streaming', 'comms', 'stage', 'labor', 'producer', 'venue', 'other'];
 const crewStatuses = ['scheduled', 'confirmed', 'checked-in', 'on-site', 'wrapped', 'problem'];
+// Optional call sheet fields on crew. They always sit after status, so an edited row matches its saved form.
+const callFields = { role: value => text(value, 500), call: isTime, release: isTime, contact: value => text(value, 500) };
+function withCall(row, values) {
+  const { id, name, detail, status, role: _role, call: _call, release: _release, contact: _contact, ...rest } = row;
+  const call = {};
+  for (const key of Object.keys(callFields)) if (values[key]) call[key] = values[key];
+  return { id, name, detail, status, ...call, ...rest };
+}
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = (value, max) => typeof value === 'string' && value.length <= max;
 const byteLength = value => new TextEncoder().encode(value).length;
@@ -142,6 +151,10 @@ export function validate(value) {
       if (row.blocker !== undefined) {
         if (kind !== 'tasks' || !text(row.blocker, 2000)) throw new Error('Invalid task blocker. Nothing was changed.');
         normalized.blocker = row.blocker;
+      }
+      for (const key of Object.keys(callFields)) if (row[key] !== undefined) {
+        if (kind !== 'crew' || row[key] !== '' && !callFields[key](row[key])) throw new Error('Invalid crew call details. Nothing was changed.');
+        if (row[key]) normalized[key] = row[key];
       }
       if (row.source !== undefined) {
         if (kind !== 'rooms' || !isRecord(row.source) || !text(row.source.sourceId, 200) || !text(row.source.itemId, 200) || !bySource.has(row.source.sourceId)) throw new Error('Invalid Room Check provenance. Nothing was changed.');
@@ -262,17 +275,22 @@ export function copyCrewCall(doc, source, selectedIds, origin, importedAt, nextI
   const sourceId = preview.existingSourceId || nextId();
   const rows = selectedIds.map(itemId => {
     const item = available.get(itemId);
-    const detail = [item.role, item.call && `Call: ${item.call}`, item.location && `Location: ${item.location}`].filter(Boolean).join(' · ').slice(0, 2000);
-    return { id: nextId(), name: item.name, detail, status: 'Called', crewSource: { sourceId, itemId, snapshot: crewSnapshot(item) } };
+    const detail = [item.call && !parseTime(item.call) && `Call: ${item.call}`, item.release && !parseTime(item.release) && `Release: ${item.release}`, item.location && `Location: ${item.location}`].filter(Boolean).join(' · ').slice(0, 2000);
+    return withCall({ id: nextId(), name: item.name, detail, status: 'Called', crewSource: { sourceId, itemId, snapshot: crewSnapshot(item) } }, { role: item.role, call: parseTime(item.call), release: parseTime(item.release), contact: item.phone });
   });
   const crewCallSources = preview.existingSourceId ? current.crewCallSources : [...current.crewCallSources, { id: sourceId, origin, importedAt, identity: preview.identity, raw: source.raw }];
   return validate({ ...current, show: current.show || preview.meta.showName, date: current.date || preview.meta.showDate, crew: [...current.crew, ...rows], crewCallSources });
 }
-export function addRecord(doc, kind, name, detail = '') {
+export function addRecord(doc, kind, name, detail = '', call = {}) {
   if (!kinds.includes(kind) || !name.trim()) return doc;
-  return { ...doc, [kind]: [...doc[kind], { id: crypto.randomUUID(), name: name.trim(), detail: detail.trim(), status: statuses[kind][0] }] };
+  const row = { id: crypto.randomUUID(), name: name.trim(), detail: detail.trim(), status: statuses[kind][0] };
+  return { ...doc, [kind]: [...doc[kind], kind === 'crew' ? withCall(row, call) : row] };
 }
 export function updateRecord(doc, kind, id, field, value) {
+  if (kind === 'crew' && Object.hasOwn(callFields, field)) {
+    if (value !== '' && !callFields[field](value)) return doc;
+    return { ...doc, crew: doc.crew.map(row => row.id === id ? withCall(row, { ...row, [field]: value }) : row) };
+  }
   if (!kinds.includes(kind) || !['name', 'detail', 'status', 'blocker'].includes(field)) return doc;
   if (field === 'blocker' && (kind !== 'tasks' || typeof value !== 'string' || value.length > 2000)) return doc;
   if (field === 'status' && !statuses[kind].includes(value)) return doc;

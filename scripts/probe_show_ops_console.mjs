@@ -117,9 +117,9 @@ try {
   assert.equal(await read(page, key), saved, 'storing a view still needs Save');
   await page.locator('#save').click();
   const stored = JSON.parse(await read(page, key));
-  assert.equal(stored.workspace.views.length, 4);
+  assert.equal(stored.workspace.views.length, 5);
   await page.reload();
-  assert.equal(await page.getByRole('tab', { name: 'Operations 4', exact: true }).count(), 1);
+  assert.equal(await page.getByRole('tab', { name: 'Operations 5', exact: true }).count(), 1);
   assert.equal(JSON.parse(await read(page, key)).crew[0].name, 'Crew lead');
 
   for (const type of ['room', 'task', 'crew']) {
@@ -148,7 +148,7 @@ try {
     const [collection, status, history] = target[type];
     assert.equal(next[collection].at(-1).status, status);
     assert.equal(next[history][0].raw, raw);
-    assert.equal(next.workspace.views.length, 4, 'copy retains stored views');
+    assert.equal(next.workspace.views.length, 5, 'copy retains stored views');
     assert.equal(await read(page, sourceKey), raw, 'copy leaves original byte-identical');
     await quick(page, 'Project'); await page.locator(`#${type}-saved`).click();
     assert.match(await notice(), /already copied|No new active/);
@@ -184,19 +184,57 @@ try {
   assert.equal(JSON.parse(await read(page, key)).notes, 'Changed in first tab');
   await stale.close();
 
+  // Q-025: call details on crew, the printed call sheet and the calendar file.
+  const callContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  const call = await callContext.newPage(); call.on('pageerror', e => errors.push(e.message)); call.on('dialog', d => d.accept());
+  await call.goto(`${base}/show-ops/`);
+  const older = { schema: 'system-by-dave.show-ops.v1', show: '', date: '2027-03-01', notes: 'Internal note', rooms: [], crew: [{ id: 'c1', name: 'Older crew', detail: '08:00 call', status: 'Called' }], tasks: [], jobId: 'j1' };
+  const office = { version: 1, clients: [], venues: [{ id: 'v1', name: 'Grand Hall', location: 'Boston', notes: '' }], jobs: [{ id: 'j1', name: 'River Gala', clientId: '', venueId: 'v1', stage: 'Show', nextAction: '', updates: [] }] };
+  await call.evaluate(({ key, older, office }) => { localStorage.setItem(key, JSON.stringify(older)); localStorage.setItem('sbd.frontOffice.document.v1', JSON.stringify(office)); }, { key, older, office });
+  await call.reload();
+  const crewPanel = panel(call, 'crew'), sheetPanel = panel(call, 'callsheet');
+  await crewPanel.locator('[name="name"]').fill('Priya'); await crewPanel.locator('[name="role"]').fill('A1'); await crewPanel.locator('[name="call"]').fill('07:30');
+  await crewPanel.locator('[name="release"]').fill('17:30'); await crewPanel.locator('[name="contact"]').fill('priya@example.com'); await crewPanel.getByRole('button', { name: 'Add crew member', exact: true }).click();
+  await crewPanel.locator('[data-id="c1"] [data-field="contact"]').fill('555-0101'); await crewPanel.locator('[data-id="c1"] [data-field="call"]').fill('09:00');
+  await crewPanel.getByRole('button', { name: 'Open call sheet', exact: true }).click();
+  assert.match(await sheetPanel.textContent(), /Name the show/); assert.equal(await sheetPanel.getByRole('button', { name: 'Open printable call sheet' }).isDisabled(), true);
+  await sheetPanel.getByRole('button', { name: 'Open Project' }).click(); await call.locator('#name').fill('River Gala');
+  await call.locator('#save').click(); await call.locator('#notice').getByText(/Show saved/).waitFor();
+  const keptCrew = JSON.parse(await read(call, key)).crew;
+  assert.deepEqual(keptCrew[0], { ...older.crew[0], call: '09:00', contact: '555-0101' });
+  assert.deepEqual([keptCrew[1].role, keptCrew[1].call, keptCrew[1].release, keptCrew[1].contact], ['A1', '07:30', '17:30', 'priya@example.com']);
+  await call.reload(); await quick(call, 'Call sheet');
+  const popup = call.waitForEvent('popup'); await sheetPanel.getByRole('button', { name: 'Open printable call sheet' }).click();
+  const printed = await popup; await printed.locator('table').waitFor();
+  const printedText = await printed.locator('article').innerText();
+  assert.match(printedText, /^River Gala\n[\s\S]*Monday, March 1, 2027[\s\S]*Grand Hall, Boston/); assert.doesNotMatch(printedText, /Internal note|Untitled/);
+  assert.deepEqual(await printed.locator('tbody tr').evaluateAll(rows => rows.map(row => [...row.cells].slice(0, 5).map(cell => cell.textContent.replace(/\s/g, ' ')))), [['7:30 AM', 'Priya', 'A1', 'priya@example.com', '5:30 PM'], ['9:00 AM', 'Older crew', '', '555-0101', '']]);
+  await printed.emulateMedia({ media: 'print' }); assert.equal(await printed.getByRole('button', { name: 'Print call sheet' }).isVisible(), false);
+  await printed.pdf({ path: join(output, 'call-sheet.pdf'), format: 'Letter' }); await printed.screenshot({ path: join(output, 'call-sheet-print.png') }); await printed.close();
+  let file = call.waitForEvent('download'); await sheetPanel.getByRole('button', { name: 'Download calendar file' }).click(); file = await file;
+  assert.equal(file.suggestedFilename(), 'river-gala-crew-calls.ics');
+  const calendar = await readFile(await file.path(), 'utf8');
+  assert.equal(calendar.match(/BEGIN:VEVENT/g).length, 2); assert.match(calendar, /DTSTART:20270301T073000\r\nDTEND:20270301T173000/); assert.match(calendar, /LOCATION:Grand Hall\\, Boston/); assert.doesNotMatch(calendar, /example\.com|555/);
+  await sheetPanel.getByRole('combobox', { name: /^Calendar for/ }).selectOption({ label: 'Priya' });
+  file = call.waitForEvent('download'); await sheetPanel.getByRole('button', { name: 'Download calendar file' }).click(); file = await file;
+  assert.equal(file.suggestedFilename(), 'river-gala-priya-calls.ics'); assert.equal((await readFile(await file.path(), 'utf8')).match(/BEGIN:VEVENT/g).length, 1);
+  await callContext.close();
+
   const sizes = [{ width: 1440, height: 900 }, { width: 1100, height: 800 }, { width: 900, height: 700 }, { width: 680, height: 812 }, { width: 375, height: 812 }, { width: 844, height: 390 }, { width: 320, height: 256 }, { width: 3840, height: 1080 }];
   for (const theme of ['light', 'dark']) {
     if (await page.locator('html').getAttribute('data-av-theme') !== theme) await page.locator('#theme').click();
     for (const size of sizes) {
       await page.setViewportSize(size);
-      for (const name of ['Rooms', 'Crew', 'Tasks', 'Project', 'Handoff']) {
+      for (const name of ['Rooms', 'Crew', 'Tasks', 'Project', 'Handoff', 'Call sheet']) {
         await quick(page, name);
         const bounds = await page.evaluate(() => ({ h: document.documentElement.scrollHeight, ch: document.documentElement.clientHeight, w: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
         assert.ok(bounds.h <= bounds.ch && bounds.w <= bounds.cw, JSON.stringify({ theme, size, name, bounds }));
-        assert.equal(await panel(page, name === 'Project' ? 'document' : name.toLowerCase()).count(), 1);
+        assert.equal(await panel(page, name === 'Project' ? 'document' : name.toLowerCase().replace(' ', '')).count(), 1);
         if (['Rooms', 'Crew', 'Tasks'].includes(name)) {
           await reachable(panel(page, name.toLowerCase()).locator('[name="name"]'));
           await reachable(panel(page, name.toLowerCase()).locator('.record').last().getByRole('button', { name: /^Remove / }));
+        } else if (name === 'Call sheet') {
+          for (const control of await panel(page, 'callsheet').locator('button, select').all()) await reachable(control);
         } else if (name === 'Project') {
           await reachable(panel(page, 'document').locator('.ops-form input, .ops-form textarea').first());
           await reachable(page.locator('#export'));

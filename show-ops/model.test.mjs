@@ -163,6 +163,10 @@ test('Crew Call saved and exported copies keep exact source and never infer atte
   assert.deepEqual(doc.crew.map(row => row.status), ['Called', 'Called']);
   assert.deepEqual(doc.crew.map(row => row.crewSource.snapshot.status), ['on-site', 'problem']);
   assert.equal(doc.crew[0].crewSource.snapshot.phone, '555-0101');
+  assert.deepEqual([doc.crew[0].role, doc.crew[0].call, doc.crew[0].release, doc.crew[0].contact, doc.crew[0].detail], ['Audio Lead', '07:30', '18:00', '555-0101', 'Location: FOH']);
+  const loose = JSON.parse(raw); loose.items[0].call = 'After lunch'; loose.items[0].release = '6 PM';
+  const [unclear] = copyCrewCall(empty(), previewCrewCall(empty(), JSON.stringify(loose)), ['crew-1'], 'file', '2026-10-09T04:00:00Z', ids()).crew;
+  assert.deepEqual([unclear.call, unclear.release, unclear.detail], [undefined, '18:00', 'Call: After lunch · Location: FOH']);
   assert.equal(doc.crew[1].crewSource.snapshot.notes, 'Awaiting access');
   assert.equal(doc.crewCallSources[0].raw, raw);
   assert.deepEqual(validate(JSON.parse(JSON.stringify(doc))), doc);

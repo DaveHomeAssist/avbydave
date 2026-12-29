@@ -50,7 +50,7 @@
   {
     "href": "/show-ops/",
     "plain": [
-      { "words": "crew schedule crew list call sheet call times staff schedule volunteers rota", "note": "Lists crew and their call times. There is no calendar yet." }
+      { "words": "crew schedule crew list call sheet call times staff schedule volunteers rota", "note": "Lists crew and call times, prints a call sheet and downloads a calendar file." }
     ]
   },
   {

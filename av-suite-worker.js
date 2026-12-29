@@ -46,6 +46,7 @@ importScripts('./js/sbd-registry.js');
 // December 28: cache the console bundle whose whole show restore undoes itself when storage fills up.
 // December 28: cache the search page that understands plain words.
 // December 29: Front Office records can be edited, dated and removed.
+// December 29: Show Ops makes a crew call sheet and calendar file.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

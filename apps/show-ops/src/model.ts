@@ -12,6 +12,7 @@ export const LIBRARY: PanelDef[] = [
   { type: "timeline", name: "Timeline", group: "Planning", description: "Show board: rooms by time for every show day, with sessions, turns, pinch windows and the live clock.", minW: 6, minH: 4 },
   { type: "turns", name: "Turns", group: "Planning", description: "Show board turn stack, pinch windows, live now and next turns for the selected day.", minW: 3, minH: 3 },
   { type: "handoff", name: "Handoff", group: "Planning", description: "Live summary of outstanding rooms, crew and tasks.", minW: 3, minH: 3 },
+  { type: "callsheet", name: "Call sheet", group: "Planning", description: "Printable crew call sheet with times, roles and contacts, and a calendar file of the calls.", minW: 4, minH: 3 },
   { type: "document", name: "Project", group: "Utilities", description: "Show identity, notes, Save, export, restore and reviewed copies from Room Check, Task Board or Crew Call.", minW: 4, minH: 4 },
 ];
 export const DEFAULT_VIEWS: View[] = [
@@ -23,6 +24,10 @@ export const DEFAULT_VIEWS: View[] = [
   { id: "board", name: "Show board", panels: [
     { id: "timeline", type: "timeline", x: 0, y: 0, w: 8, h: 8 },
     { id: "turns", type: "turns", x: 8, y: 0, w: 4, h: 8 },
+  ] },
+  { id: "calls", name: "Call sheet", panels: [
+    { id: "calls-crew", type: "crew", x: 0, y: 0, w: 5, h: 8 },
+    { id: "callsheet", type: "callsheet", x: 5, y: 0, w: 7, h: 8 },
   ] },
   { id: "briefing", name: "Briefing", panels: [
     { id: "document", type: "document", x: 0, y: 0, w: 6, h: 8 },

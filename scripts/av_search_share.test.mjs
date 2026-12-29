@@ -40,7 +40,7 @@ test('plain words reach the nearest honest answer',async t=>{
     ['floor plan','StagePlotter',/room/],
     ['packing list','The Shop',/pack/],
     ['livestream','Video',/does not send the stream/],
-    ['crew schedule','Show Ops',/no calendar/],
+    ['crew schedule','Show Ops',/downloads a calendar file/],
     ['invoice','Front Office',/does not write invoices/],
     ['inventory','The Shop',/does not keep shop-wide stock/],
     ['hdmi not working','HDMI Handshake Walkthrough',/source and screen/],

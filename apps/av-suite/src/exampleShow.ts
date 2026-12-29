@@ -110,9 +110,9 @@ export function exampleShowOps() {
       { id: "example-room-camera", name: "Camera booth", detail: "Camera 1, Camera 2 and the production switcher.", status: "Needs check" },
     ],
     crew: [
-      { id: "example-crew-a1", name: "Priya Shah", detail: "A1 · Lectern, band inputs, playback and room mix.", status: "Called" },
-      { id: "example-crew-v1", name: "Jonah Ellis", detail: "V1 · Camera 1, Camera 2, IMAG screens and playback sting.", status: "Called" },
-      { id: "example-crew-sm", name: "Riley Cho", detail: "Stage manager · Calls, room readiness and show handoff.", status: "Called" },
+      { id: "example-crew-a1", name: "Priya Shah", detail: "Lectern, band inputs, playback and room mix.", status: "Called", role: "A1", call: "09:00", release: "22:30", contact: "priya@example.com" },
+      { id: "example-crew-v1", name: "Jonah Ellis", detail: "Camera 1, Camera 2, IMAG screens and playback sting.", status: "Called", role: "V1", call: "10:30", release: "22:30", contact: "jonah@example.com" },
+      { id: "example-crew-sm", name: "Riley Cho", detail: "Calls, room readiness and show handoff.", status: "Called", role: "Stage manager", call: "08:30", release: "23:00", contact: "riley@example.com" },
     ],
     tasks: [
       { id: "example-task-audio", name: "Line check the lectern and band", detail: "A1 · Host mic, band inputs and playback L/R in the room mix.", status: "Open" },

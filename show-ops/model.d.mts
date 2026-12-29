@@ -1,7 +1,9 @@
 export type Kind = "rooms" | "crew" | "tasks";
 export type Source = { id: string; origin: "saved" | "file"; importedAt: string; identity: string; raw: string };
 export type Provenance = { sourceId: string; itemId: string; snapshot: Record<string, string> };
-export type RecordRow = { id: string; name: string; detail: string; status: string; blocker?: string; source?: Provenance; taskSource?: Provenance; crewSource?: Provenance };
+export type RecordRow = { id: string; name: string; detail: string; status: string; blocker?: string; role?: string; call?: string; release?: string; contact?: string; source?: Provenance; taskSource?: Provenance; crewSource?: Provenance };
+/* Call times are 24 hour HH:MM at the venue. */
+export type CallDetails = { role?: string; call?: string; release?: string; contact?: string };
 import type { Schedule } from './timeline.mjs';
 export type Document = { schedule?: Schedule; schema: string; show: string; date: string; notes: string; rooms: RecordRow[]; crew: RecordRow[]; tasks: RecordRow[]; roomCheckSources: Source[]; taskBoardSources: Source[]; crewCallSources: Source[] };
 export type CopyPreview = { raw: string; meta: { showName: string; showDate: string; venue: string; room?: string }; available: Record<string, string>[]; alreadyCopied: number; excluded?: number };
@@ -16,7 +18,7 @@ export const MAX_CREW_CALL_BYTES: number;
 export const statuses: Record<Kind, string[]>;
 export function empty(): Document;
 export function validate(value: unknown): Document;
-export function addRecord(doc: Document, kind: Kind, name: string, detail?: string): Document;
+export function addRecord(doc: Document, kind: Kind, name: string, detail?: string, call?: CallDetails): Document;
 export function updateRecord(doc: Document, kind: Kind, id: string, field: string, value: string): Document;
 export function handoff(doc: Document): Record<Kind, RecordRow[]>;
 export function taskBlocker(row: RecordRow): string;
