@@ -1,4 +1,8 @@
 @media screen {
+ /* Twelve equal tabs cannot hold 16px labels from 1001 to 1279 px. */
+ @media(min-width:1001px) and (max-width:1279px) {
+  [data-av-viewport] .av-tabs button { padding-inline:4px; font-size:14px; }
+ }
  [data-av-viewport] .av-header h1 {color:var(--av-text);}
  [data-av-viewport] :is(.av-cue-operate,.av-cue-operate .av-items){display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);min-height:0;}
  [data-av-viewport] .av-cue-operate {grid-template-rows:minmax(0,1fr);}
