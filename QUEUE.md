@@ -30,14 +30,14 @@
   - `done_when:` All three readbacks recorded with the live `sourceCommit` from https://avbydave.com/source.json: (1) https://avbydave.com/blog/ canonical = `https://avbydave.com/blog/`; (2) Equipment Lab list >= 80 px at iPhone 13 landscape (750x342) in `/av/?app=equipment-lab`; (3) published Cartoni checklist carries `favicon.svg`, `favicon.ico`, `apple-touch-icon`.
   - `notes:` Verified live Dec 21 2026, 11:49 PM ET by grokbot:tally. Live `sourceCommit` `a8e11c82c1fe6c5cc6aa034af0b6f478ca4b8fa5` (https://avbydave.com/source.json). (1) PASS: https://avbydave.com/blog/ has `<link rel="canonical" href="https://avbydave.com/blog/">` and `og:url` `https://avbydave.com/blog/`. (2) PASS: headless Chromium (Playwright) at 750x342, iPhone UA, `/av/?app=equipment-lab`: `.lab-list` height 101 px (clientHeight 101, scrollHeight 2502, 46 cards, 2 visible), visible and fully in viewport; `.lab-library` rows `63px 101px`. (3) PASS: published Cartoni checklists https://avbydave.com/equipment-lab/data/models/cartoni.maxima30.reference/checklist.html and https://avbydave.com/equipment-lab/viewers/ion/camera/assets/cartoni.maxima30.reference/checklist.html both link `/favicon.svg`, `/favicon.ico`, `/apple-touch-icon.png`; all three icons return 200. #11 merged Dec 21 2026, 5:16 PM ET (`32fc0247`).
 
-- [ ] **Q-003** — Field Notes single-repo repoint
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+- [x] **Q-003** — Field Notes single-repo repoint
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:48:03-05:00`
+  - `lease_until:` `2026-12-29T09:48:03-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Dave's decision recorded; if retiring: the outside Codex publisher task is identified and targets only `DaveHomeAssist/avbydave`; Matrix updates/removes dual-publish steps in `system-by-dave/docs/engineering-daily.md`; Notion `REF | AV by Dave | Video Engineering Daily` updated.
-  - `notes:` needs Dave: retire systembydave.com/demos/engineering-daily/ or keep dual-publishing, and identify outside Codex publisher task. 057 and 058 landed in both repos; both `release.json` identical (latest 058). Legacy files stay in place.
+  - `notes:` needs Dave: retire systembydave.com/demos/engineering-daily/ or keep dual-publishing, and identify outside Codex publisher task. 057 and 058 landed in both repos; both `release.json` identical (latest 058). Legacy files stay in place. Decided Dec 29, easy to change: keep publishing to both sites. Notes 056 to 064 landed in both repositories, and the systembydave.com copy names avbydave.com/blog/ as its canonical page.
 
 - [ ] **Q-004** — Notion status catch-up on `PRJ | AV by Dave` and `DB | AV by Dave | Issues`
   - `status:` `open`
@@ -50,14 +50,14 @@
 
 ## Phase 2 — Verify the Field Notes publisher on one repo (after Q-003; ~Dec 23 – Dec 29)
 
-- [ ] **Q-005** — Verify Field Note 059 single-repo run + `system-by-dave` clean check + Matrix cleanup handoff
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+- [x] **Q-005** — Verify Field Note 059 single-repo run + `system-by-dave` clean check + Matrix cleanup handoff
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:48:05-05:00`
+  - `lease_until:` `2026-12-29T09:48:05-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Field Note 059 lands only in `DaveHomeAssist/avbydave`, checks green, live at `avbydave.com/blog/`, `av-search/catalog.json` updated; `system-by-dave` main has no new commit touching `demos/engineering-daily/`, `docs/engineering-daily.md` or `CHANGELOG.md` since the repoint and `av-search/` is still absent there. Cleanup handoff to Matrix only after both pass and Dave approves deletion. If Dave keeps dual-publishing, record that and drop this task.
-  - `notes:` depends on Q-003 and Dave's deletion approval. No deletion without Dave's yes.
+  - `notes:` depends on Q-003 and Dave's deletion approval. No deletion without Dave's yes. Dropped Dec 29 by its own rule, because dual publishing stays (Q-003). Nothing was deleted.
 
 ## Phase 3 — Roadmap 46/50 → 50/50 (Venue-Neutral plan; needs Dave's device/time)
 
@@ -117,23 +117,23 @@
   - `done_when:` Equipment Lab data is lazy-loaded out of the ~1.57 MB `/av/` entry bundle (~40% Equipment Lab gear JSON), checks green, deployed, and PSI mobile for `/av/` re-measured with before/after recorded.
   - `notes:` Merged & deployed live Dec 22 2026, 1:28 AM ET (PR #16 `65bbefc4` + test-race fix PR #17 `c08018e516840ac6b2c56e2fdc1440e724c0ed68`; Deploy Pages run `50988395233` passed all 10 jobs; live `source.json` verified `c08018e5`, 848 files). Live `/av/assets/av-suite.js` dropped from 1,621,453 B raw (~391 KB transferred) to 977,971 B raw (~304 KB transferred; -40% raw / -22% wire); lazy chunk `av-suite-equipment-lab-data.js` (624,697 B) verified NOT fetched on `/av/` and fetched on `/av/?app=equipment-lab` with 0 console/page errors. Mobile Lighthouse 12.8.2 on `https://avbydave.com/av/` (2 runs, simulated throttling, `/var/tmp/q011/`; unauthenticated PSI API returns 429 from box IP): Performance 68/80 → 93/93, FCP 3.1s/3.1s → 1.1s/1.1s, LCP 4.2s/3.8s → 3.2s/3.2s, TBT 490ms/200ms → 50ms/50ms, Accessibility 99/99, CLS 0/0, page weight 542 KiB → 458 KiB (caveat: box CPU benchmark was higher on the after runs, ~2700 vs 1550/1743).
 
-- [ ] **Q-012** — C5 Console Guide → Equipment Lab link
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+- [x] **Q-012** — C5 Console Guide → Equipment Lab link
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:31:26-05:00`
+  - `lease_until:` `2026-12-29T09:31:26-05:00`
+  - `branch_or_pr:` `1e2ea2d`
   - `done_when:` Dave's decision recorded; if linking, Console Guide links to Equipment Lab and the link is verified live.
-  - `notes:` needs Dave: Ion Xe vs classic Ion (Console Guide desk list has Ion Xe; Lab models the classic Ion). Whether to link the family or leave it.
+  - `notes:` needs Dave: Ion Xe vs classic Ion (Console Guide desk list has Ion Xe; Lab models the classic Ion). Whether to link the family or leave it. Done Dec 29: both Ion Xe rows link to the original Ion model in Equipment Lab, labeled as the older desk. Easy to change.
 
-- [ ] **Q-013** — Job relink rename behavior
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+- [x] **Q-013** — Job relink rename behavior
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:31:22-05:00`
+  - `lease_until:` `2026-12-29T09:31:22-05:00`
+  - `branch_or_pr:` `1e2ea2d`
   - `done_when:` Dave's decision recorded in `docs/job-links.md`; code only after that.
-  - `notes:` needs Dave: offer rename on relink to second job or keep current name.
+  - `notes:` needs Dave: offer rename on relink to second job or keep current name. Decided Dec 29, easy to change: a relink keeps the plan name, and a Rename plan button offers the new job's name. Recorded in docs/job-links.md.
 
 ## Phase 5 — Backlog hygiene and lower-priority items (if capacity remains)
 
@@ -160,9 +160,9 @@
   - `claimed_by:` `none`
   - `claimed_at:` `none`
   - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `ad2798d`
   - `done_when:` Dave decides each row: PixelForge domain ownership (GitHub PixelForge #92), production error collection (DIAG-1), beehiiv subscribe URL, DMARC/CAA/security.txt (registrar access), rollback runbook/required checks on main (branch protection approval).
-  - `notes:` No action until Dave decides. Analytics row stays as is (never remove analytics; analytics decisions are Dave's).
+  - `notes:` No action until Dave decides. Analytics row stays as is (never remove analytics; analytics decisions are Dave's). Dec 29: rollback runbook done in `docs/rollback.md`. PixelForge stays where it is, with avbydave.com/pixelforge redirecting to it. No outside error collection, because the site says it uploads nothing. Left: registrar sign in for DMARC and CAA, the beehiiv address, and a branch protection setting on main.
 
 ## Phase 6 — User journey gaps (added Dec 24 at Dave's request; not sized against the Jan 4 window)
 
@@ -249,32 +249,32 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Crew entries have a call time field, the printed page is a call sheet with show name, times, roles and contacts, and an .ics file downloads.
   - `notes:` Shipped in `c3903e4` and live 2026-12-29 at `2c991f8` ([run](https://github.com/DaveHomeAssist/avbydave/actions/runs/52491371760), all jobs passed; `source.json` read back). Contract: `docs/crew-call-sheet.md`. The first run failed on a timing race in `scripts/av_show_site.test.mjs`, fixed in `2c991f8`.
 
-- [ ] **Q-026** — (P2) Add clean print to every pack and shorten the Cue Sheet print
-  - `status:` `claimed`
+- [x] **Q-026** — (P2) Add clean print to every pack and shorten the Cue Sheet print
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T06:30:50-05:00`
   - `lease_until:` `2026-12-29T08:30:50-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `1689645`
   - `done_when:` Audio, Video, Lighting, Infrastructure, The Shop, Show Control and Front Office each have a Print button whose output has no app controls, and an 8 cue Cue Sheet prints on two pages or fewer.
-  - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24.
+  - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24. Done Dec 29 at 1689645, live. Eight departments have a Print button in the header and Menu that opens a plain sheet (`apps/shared/av-console/printSheet.ts`, each pack's `src/print.ts`). Cue Sheet prints 8 cues on one landscape page. Proven by `npm run test:av-print-browser` in run 52513241083.
 
-- [ ] **Q-027** — (P2) Link Learn and the simple tools from home, add work samples and a brief form
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `#33` (merged as `e3c759c` for the links slice)
+- [x] **Q-027** — (P2) Link Learn and the simple tools from home, add work samples and a brief form
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:32:03-05:00`
+  - `lease_until:` `2026-12-29T09:32:03-05:00`
+  - `branch_or_pr:` `1e2ea2d`
   - `done_when:` Home links directly to Learn, Teleprompter, Show Timer, Cue Sheet and StagePlotter; work samples and a show brief form are live.
-  - `notes:` Links slice shipped Dec 28 by grokbot:tally: `e3c759c`, Deploy Pages run 52394355350 10/10 green, live `source.json` = e3c759c; home Tools section links `/learn/`, `/teleprompter.html`, `/show-timer.html`, `/cue-sheet.html`, `/stage-plot.html`, all verified 200 on desktop 1440x900 and mobile 390x844. Remaining work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go. Do not mark done until those ship.
+  - `notes:` Links slice shipped Dec 28 by grokbot:tally: `e3c759c`, Deploy Pages run 52394355350 10/10 green, live `source.json` = e3c759c; home Tools section links `/learn/`, `/teleprompter.html`, `/show-timer.html`, `/cue-sheet.html`, `/stage-plot.html`, all verified 200 on desktop 1440x900 and mobile 390x844. Remaining work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go. Do not mark done until those ship. Done Dec 29: Contact has a brief form that opens the visitor's own email app to avbydave@gmail.com or copies the text, beside links to work already public. Show photos can be added when Dave picks them.
 
-- [ ] **Q-028** — (P3) Clean up small page defects
-  - `status:` `claimed`
+- [x] **Q-028** — (P3) Clean up small page defects
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T06:43:24-05:00`
   - `lease_until:` `2026-12-29T08:43:24-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `1c9710e`
   - `done_when:` Tool text is 12 px or larger, `/stickers/` and `/privacy-policy.html` do not scroll at page level at 1440x900, `/console-guide/` opens offline after a first visit, and the StagePlotter title no longer says System by Dave.
-  - `notes:` Overlaps the under 12 px text and accessibility findings in Q-014; fix once.
+  - `notes:` Overlaps the under 12 px text and accessibility findings in Q-014; fix once. Done Dec 29: live, run 52520551516 passed 10 of 10.
 
 ## Phase 7 — Documentation from the user journey audit (added Dec 24)
 
@@ -296,52 +296,61 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Both files exist and match how this repo is built, checked and released, and the full claim protocol is readable from the repo.
   - `notes:` Merged Dec 27 2026, 11:57 PM ET (`0500a5690194ae216de5e5f1e711d811e7e6795d`, PR #25). Added root `AGENTS.md`, `CLAUDE.md` (verified against `package.json`, `.github/workflows/pages.yml`, and local leftover-branch-deletion guardrail), and verbatim `docs/claim-protocol.md` from `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Verified: `npm run verify`, `npm run build` (844 files, 43 sitemap URLs; agent docs not published), hosted `contract` CI green (`52227578651`).
 
-- [ ] **Q-031** — (P2) Move or link the 13 docs that live only in `system-by-dave`
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+- [x] **Q-031** — (P2) Move or link the 13 docs that live only in `system-by-dave`
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:29:21-05:00`
+  - `lease_until:` `2026-12-29T09:29:21-05:00`
+  - `branch_or_pr:` `9765fddd69791a7f03fb4857999b6f99e32cb998`
   - `done_when:` Each doc path that avbydave files mention resolves here or links to its real location.
-  - `notes:` av-console, av-suite-consolidation-stage0, av-suite-shell, av-workspace, fmp-model-catalog-contract, gear-reference-contract, kb-contract, launch/README, launch/analytics, launch/checkout, launch/email, teleprompter-remote, throwline-catalog-contract.
+  - `notes:` av-console, av-suite-consolidation-stage0, av-suite-shell, av-workspace, fmp-model-catalog-contract, gear-reference-contract, kb-contract, launch/README, launch/analytics, launch/checkout, launch/email, teleprompter-remote, throwline-catalog-contract. Done Dec 29: 12 docs copied here and maintained here; fmp-model-catalog-contract is a pointer to system-by-dave, where the FMP models live. Links inside them that stayed behind point to system-by-dave on GitHub.
 
-- [ ] **Q-032** — (P2) Correct `CLAUDE.md` in `system-by-dave`
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+- [x] **Q-032** — (P2) Correct `CLAUDE.md` in `system-by-dave`
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:47:27-05:00`
+  - `lease_until:` `2026-12-29T09:47:27-05:00`
+  - `branch_or_pr:` `system-by-dave@a7b73d18`
   - `done_when:` It no longer describes AV source that moved to avbydave on Dec 15, and points here instead.
-  - `notes:` File is in Matrix's lane; coordinate there.
+  - `notes:` File is in Matrix's lane; coordinate there. Done Dec 29: CLAUDE.md there points here, and the documents that moved carry a superseded note.
 
-- [ ] **Q-033** — (P2) Fill the TBD fields in `catalog.project.json`
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+- [x] **Q-033** — (P2) Fill the TBD fields in `catalog.project.json`
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:30:08-05:00`
+  - `lease_until:` `2026-12-29T09:30:08-05:00`
+  - `branch_or_pr:` `37eb839`
   - `done_when:` Roadmap, known issues, changelog and status hold current facts with no TBD left, or an unknown is stated plainly.
-  - `notes:` Take facts from this queue and the docs; do not invent any.
+  - `notes:` Take facts from this queue and the docs; do not invent any. Done Dec 29. Hardware requirements say Not measured, because nobody has measured them.
 
 - [ ] **Q-034** — (P2) Mark the September spec and UX audit as superseded
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
-  - `done_when:` The September consolidation spec in `system-by-dave` and the September UX and screenflow audit in Notion each open with a superseded note naming the current source.
-  - `notes:` Both predate the current console.
-
-- [ ] **Q-035** — (P2) Settle the two roadmaps
   - `status:` `blocked`
   - `claimed_by:` `none`
   - `claimed_at:` `none`
   - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `system-by-dave@a7b73d18`
+  - `done_when:` The September consolidation spec in `system-by-dave` and the September UX and screenflow audit in Notion each open with a superseded note naming the current source.
+  - `notes:` Both predate the current console. Repository half done Dec 29. Left: the superseded note on the Notion audit page, which needs Dave to say Notion may be edited.
+
+- [x] **Q-035** — (P2) Settle the two roadmaps
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:31:17-05:00`
+  - `lease_until:` `2026-12-29T09:31:17-05:00`
+  - `branch_or_pr:` `37eb839`
   - `done_when:` One roadmap is named as governing, and the other says so.
-  - `notes:` needs Dave: say which governs, the A0 to A6 phases or the 46 of 50 venue neutral ledger.
+  - `notes:` needs Dave: say which governs, the A0 to A6 phases or the 46 of 50 venue neutral ledger. Decided Dec 29, easy to change: this queue governs the work, the 50 item venue neutral plan governs acceptance, and the A0 to A6 phases are history. Recorded in docs/roadmap.md. The Notion pages are not updated yet.
 
 ## Scheduled publishing
+
+- [ ] **Q-044** (P2) Publish the December 29 Field Note on the blog
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-29T08:08:29-05:00`
+  - `lease_until:` `2026-12-29T10:08:29-05:00`
+  - `branch_or_pr:` `verify/avbd-field-note-065`
+  - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
+  - `notes:` December 29, 2026. Preserve all earlier editions and the December 25 gap.
 
 - [x] **Q-041** (P2) Publish the December 28 Field Note on the blog
   - `status:` `done`
@@ -416,3 +425,12 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 - LED viewing rule (B4): the Issues row says Dave must pick between the LED Wall Calculator rule and the Field Kit acuity rule, but `c56e7a09` (Dec 21, 8:58 PM ET, Claude) moved the LED Wall Calculator to the Field Kit acuity figure (pitch × 3438 mm). Not confirmed whether Dave chose that; flag, don't re-ask until checked.
 - Out of Tally's lane, listed only: systembydave.com header/"moved" pages (Matrix), Throwline engine loading (3D bot).
 - Capacity/ownership: no capacity stated in any source; the two-week fit is an estimate. Ownership: Tally for avbydave.com; Sentinel for the Vite patch; Matrix for `system-by-dave` files; the Field Notes publisher is an outside Codex task.
+
+- [x] **Q-043** — (P1) Changing the open show must change everything or nothing
+  - `status:` `done`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:43:52-05:00`
+  - `lease_until:` `2026-12-29T09:43:52-05:00`
+  - `branch_or_pr:` `42b27dd`
+  - `done_when:` When browser storage fails while switching, creating or duplicating a named show, the saved departments, drafts and show list are exactly as they were, proven by a test that fails every write in turn.
+  - `notes:` Found while closing Q-040. Before the fix, a failed switch left the list pointing at the new show with the old show's departments loaded, and the next sync could overwrite the new show. Done Dec 29: live as 7d1cee1, run 52525565831 passed 10 of 10.

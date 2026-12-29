@@ -9,7 +9,7 @@ import { ConsoleWorkspace, useConsoleWorkspace } from "../../shared/av-console/W
 import { readLayout, writeLayout, type LayoutState } from "../../shared/av-console/drafts";
 import { overlaps, type Panel, type View } from "../../shared/av-console/layout";
 import { CONTEXT_KEYS, showContext, type Pack, type PackHost } from "../../shared/av-console/pack";
-import { findJob, JOB_STORE, jobLabel, listJobs, cleanJobId } from "../../shared/av-console/job";
+import { findJob, JOB_STORE, jobLabel, listJobs, cleanJobId, nameDiffers } from "../../shared/av-console/job";
 import { collectIssues, railIssueCounts, type Issue, type Severity } from "../../shared/av-console/issues";
 import { revealIssueRecord } from "../../shared/av-console/issueReveal";
 import { IssuesPanel } from "./IssuesPanel";
@@ -463,6 +463,12 @@ export function App() {
     activePack.job.link(activeJob);
     setStatus({ app: activePack.label, text: `Plan linked to ${jobLabel(activeJob)}. Save to keep the change. Front Office was not changed.`, error: false });
   }
+  const renameTo = activePack && !activePack.blocked && linkedJob && nameDiffers(activePack.title, linkedJob) ? linkedJob : undefined;
+  function renamePlan() {
+    if (!activePack?.job || !renameTo) return;
+    activePack.job.link(renameTo, true);
+    setStatus({ app: activePack.label, text: `Plan renamed to ${renameTo.name}. Save to keep the change.`, error: false });
+  }
   const offer = activePack?.recovery.offer;
   const dirtyApps = packs.filter(pack => pack.dirty).map(pack => pack.label);
   function loadExampleShow() {
@@ -523,6 +529,7 @@ export function App() {
             <p data-job-link>{linkText}</p>
             <button type="button" disabled={!packJob || !activeJob || activePack?.blocked || packJob.id === activeJob.id} onClick={() => linkPlan(false)}>Link to active job</button>
             <button type="button" disabled={!packJob?.id || activePack?.blocked} onClick={() => linkPlan(true)}>Unlink</button>
+            {renameTo && <button type="button" data-job-rename onClick={renamePlan}>Rename plan to {renameTo.name}</button>}
           </> },
           { name: "Appearance", description: "Palette, system theme and focus", content: <>
             <label className="theme-label"><span>Palette</span><select aria-label="Palette" value={theme === "system" ? systemPalette : theme} onChange={e => changeTheme(e.target.value as Palette)}><option value="light">Light</option><option value="dark">Dark</option><option value="white">White</option><option value="black">Black</option></select></label>

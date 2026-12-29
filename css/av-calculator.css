@@ -196,7 +196,7 @@
   .brand-text span{
     color:var(--muted);
     font-family:var(--mono);
-    font-size:11px;
+    font-size:12px;
   }
   .top-actions{
     display:flex;
@@ -266,7 +266,7 @@
     margin:0 0 10px;
     color:var(--calc-hero-accent);
     font-family:var(--mono);
-    font-size:11px;
+    font-size:12px;
     letter-spacing:.12em;
     text-transform:uppercase;
   }
@@ -302,7 +302,7 @@
     background:rgba(255,255,255,.055);
     color:var(--calc-hero-muted);
     font-family:var(--mono);
-    font-size:10px;
+    font-size:12px;
     letter-spacing:.07em;
     text-transform:uppercase;
   }
@@ -429,13 +429,13 @@
     border-radius:6px;
     background:var(--card-accent-soft);
     color:var(--card-accent);
-    font-size:9px;
+    font-size:12px;
     letter-spacing:0;
   }
   .card-head > span{
     color:var(--av-dim);
     font-family:var(--mono);
-    font-size:11px;
+    font-size:12px;
   }
   .card-body{
     display:grid;
@@ -453,7 +453,7 @@
   .field label{
     color:var(--muted);
     font-family:var(--mono);
-    font-size:11px;
+    font-size:12px;
     letter-spacing:.08em;
     text-transform:uppercase;
   }
@@ -479,7 +479,7 @@
     margin-bottom:5px;
     color:var(--dim);
     font-family:var(--mono);
-    font-size:10px;
+    font-size:12px;
     letter-spacing:.08em;
     text-transform:uppercase;
   }
@@ -579,7 +579,7 @@
     margin:0;
     color:var(--av-purple);
     font-family:var(--mono);
-    font-size:10px;
+    font-size:12px;
     font-weight:800;
     letter-spacing:.12em;
     text-transform:uppercase;
@@ -622,7 +622,7 @@
     padding:0;
     color:var(--av-text);
     font-family:var(--mono);
-    font-size:11px;
+    font-size:12px;
     font-weight:800;
     letter-spacing:.09em;
     text-transform:uppercase;
@@ -640,7 +640,7 @@
     color:var(--av-text);
     text-align:left;
     font-family:var(--mono);
-    font-size:11px;
+    font-size:12px;
     font-weight:800;
     letter-spacing:.035em;
     text-transform:none;
@@ -661,7 +661,7 @@
     margin-left:auto;
     color:var(--av-muted);
     font-family:var(--sans);
-    font-size:11px;
+    font-size:12px;
     font-weight:500;
     letter-spacing:0;
     text-transform:none;
@@ -677,7 +677,7 @@
   .field-note{
     margin:0;
     color:var(--av-dim);
-    font-size:11px;
+    font-size:12px;
     line-height:1.4;
   }
   .led-stage{
@@ -725,7 +725,7 @@
   .led-stage-axis{
     color:#aeb9c9;
     font-family:var(--mono);
-    font-size:9px;
+    font-size:12px;
     font-weight:800;
     letter-spacing:.1em;
     text-transform:uppercase;
@@ -799,7 +799,7 @@
     background:rgba(8,12,20,.72);
     color:#fff;
     font-family:var(--mono);
-    font-size:8px;
+    font-size:12px;
     font-weight:800;
     letter-spacing:.12em;
   }
@@ -812,7 +812,7 @@
     margin:0;
     color:#d0b9ff;
     font-family:var(--mono);
-    font-size:9px;
+    font-size:12px;
     font-weight:800;
     letter-spacing:.13em;
     text-transform:uppercase;
@@ -845,7 +845,7 @@
     border-color:#3c4960;
     background:#151e2b;
     color:#d5dde7;
-    font-size:11px;
+    font-size:12px;
   }
   .led-view-toggle button[aria-pressed="true"]{
     border-color:#b59af4;
@@ -860,7 +860,7 @@
     align-items:center;
     color:#d5dde7;
     font-family:var(--mono);
-    font-size:9px;
+    font-size:12px;
     letter-spacing:.06em;
     text-transform:uppercase;
   }
@@ -898,7 +898,7 @@
     margin-bottom:8px;
     color:var(--av-dim);
     font-family:var(--mono);
-    font-size:10px;
+    font-size:12px;
     letter-spacing:.08em;
     text-transform:uppercase;
   }
@@ -914,7 +914,7 @@
     display:block;
     margin-top:7px;
     color:var(--av-muted);
-    font-size:11px;
+    font-size:12px;
     line-height:1.4;
   }
   .led-result.good{box-shadow:inset 0 3px 0 var(--av-success)}
@@ -941,7 +941,7 @@
     cursor:pointer;
     color:var(--av-text);
     font-family:var(--mono);
-    font-size:11px;
+    font-size:12px;
     font-weight:800;
     letter-spacing:.08em;
     text-transform:uppercase;
@@ -997,7 +997,7 @@
     left:10px;
     color:var(--av-focus);
     font-family:var(--mono);
-    font-size:9px;
+    font-size:12px;
     font-weight:800;
     letter-spacing:.07em;
   }
@@ -1142,7 +1142,7 @@
 .calc-jump .calc-jump-feature{margin-left:auto;border-color:var(--av-accent-line);background:var(--av-accent-soft);color:var(--av-accent-strong)}
 .calc-jump a:focus-visible,.button-link:focus-visible{outline:3px solid var(--av-focus);outline-offset:3px}
 .led-page-status{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:12px 16px;border:1px solid var(--av-line);border-radius:10px;background:var(--av-surface);color:var(--av-text)}
-.led-page-status #saveStatus{flex:none;font-family:var(--mono);font-size:11px;font-weight:800;text-transform:uppercase;color:var(--av-accent)}
+.led-page-status #saveStatus{flex:none;font-family:var(--mono);font-size:12px;font-weight:800;text-transform:uppercase;color:var(--av-accent)}
 .led-page-status #actionStatus{font-size:13px}
 .led-page-status #actionStatus.error{color:var(--av-danger)}
 .led-page-status #actionStatus.success{color:var(--av-success)}
@@ -1150,7 +1150,7 @@ html[data-av-tool="led-wall-calculator"] .led-suite{margin-top:0}
 html[data-av-tool="led-wall-calculator"] .hero{margin-bottom:18px}
 @media (min-width:1800px){main{max-width:2160px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.led-input-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:680px){.calc-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.calc-jump a{width:100%}.calc-jump .calc-jump-feature{grid-column:1/-1;margin-left:0}.button-link{flex:1}.led-page-status{align-items:flex-start;flex-direction:column}}
-.theme-toggle{min-height:44px;white-space:nowrap;font-family:var(--mono);font-size:11px;font-weight:700}
+.theme-toggle{min-height:44px;white-space:nowrap;font-family:var(--mono);font-size:12px;font-weight:700}
 .calc-card{scroll-margin-top:92px}
 @media (max-width:680px){.top-actions{align-items:center}.theme-toggle{flex:1 1 auto}}
 

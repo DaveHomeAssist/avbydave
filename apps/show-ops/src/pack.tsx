@@ -201,7 +201,7 @@ export function useShowOpsPack(host: PackHost): Pack {
     render, quick: LIBRARY.map(panel => ({ type: panel.type, label: panel.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { setDoc(d => ({ ...d, workspace: { version: 1, views: next } })); notify(text); },
     layout: recovery.layout,
-    job: { id: doc.jobId ?? null, link: (job: JobRef | null) => { if (!blocked) setDoc(d => job ? { ...d, jobId: job.id, show: unnamed(d.show) ? job.name : d.show } : unlinked(d)); } },
+    job: { id: doc.jobId ?? null, link: (job: JobRef | null, rename = false) => { if (!blocked) setDoc(d => job ? { ...d, jobId: job.id, show: rename || unnamed(d.show) ? job.name : d.show } : unlinked(d)); } },
   };
 }
 

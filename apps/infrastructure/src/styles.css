@@ -30,7 +30,7 @@ legend { font-size: 12px; color: var(--av-muted); }
 .infra-app .console-body { container-type: inline-size; }
 .infra-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--av-line); }
 .infra-header > div:first-child { min-width: 0; }
-.infra-header small { font-size: 10px; letter-spacing: .1em; color: var(--av-muted); }
+.infra-header small { font-size: 12px; letter-spacing: .1em; color: var(--av-muted); }
 .infra-header h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .infra-header p { color: var(--av-muted); font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 65vw; }
 .infra-actions { display: flex; gap: 6px; flex-shrink: 0; }
@@ -82,17 +82,17 @@ legend { font-size: 12px; color: var(--av-muted); }
   .infra-header { gap: 6px; padding: 6px 8px; }
   .infra-header h1 { font-size: 17px; }
   .infra-header small { display: none; }
-  .infra-header p { max-width: 39vw; font-size: 10px; }
+  .infra-header p { max-width: 39vw; font-size: 12px; }
   .infra-actions { gap: 4px; }
   .infra-actions button { padding: 4px 7px; font-size: 12px; }
-  .infra-summary { padding: 5px 10px; gap: 8px; font-size: 11px; }
-  .infra-status { padding: 4px 10px; max-height: 52px; font-size: 11px; }
+  .infra-summary { padding: 5px 10px; gap: 8px; font-size: 12px; }
+  .infra-status { padding: 4px 10px; max-height: 52px; font-size: 12px; }
   .infra-app .console-quick { justify-content: flex-start; }
   .infra-app .console-quick button { flex: 0 0 auto; min-width: 52px; }
   .infra-app .console-strip { flex-wrap: nowrap; overflow: hidden; gap: 2px; }
   .infra-app .console-views { flex: 1; }
   .infra-app .console-tools { gap: 2px; }
-  .infra-app .console-tools button { font-size: 11px; padding: 4px; }
+  .infra-app .console-tools button { font-size: 12px; padding: 4px; }
 }
 @media (max-height: 500px) {
   .infra-summary, .infra-header small, .infra-header p { display: none; }
@@ -101,7 +101,7 @@ legend { font-size: 12px; color: var(--av-muted); }
   .infra-app .console-strip { flex-wrap: nowrap; padding: 0 4px; gap: 2px; }
   .infra-app .console-views { flex: 1; }
   .infra-app .console-tools { gap: 2px; }
-  .infra-app .console-tools button { padding-inline: 4px; font-size: 11px; }
+  .infra-app .console-tools button { padding-inline: 4px; font-size: 12px; }
   .infra-app .console-quick { flex: none; margin: 0; padding: 0 4px; border-left: 0; border-top: 1px solid var(--av-line); justify-content: flex-start; }
   .infra-app .console-quick button { flex: 0 0 auto; font-size: 12px; padding: 4px 6px; }
   .infra-app .console-grid { padding: 0 4px; }

@@ -124,7 +124,7 @@ html[data-sbd-embed="panel"] .sbd-site-header {
   height: 32px;
   border: 1px solid rgba(255, 255, 255, 0.34);
   color: #e08a4f;
-  font: 800 11px/1 "SFMono-Regular", Consolas, monospace;
+  font: 800 12px/1 "SFMono-Regular", Consolas, monospace;
   letter-spacing: -0.08em;
 }
 
@@ -149,7 +149,7 @@ html[data-sbd-embed="panel"] .sbd-site-header {
   padding: 0 10px;
   border-radius: 7px;
   color: rgba(243, 244, 247, 0.68);
-  font: 700 11px/1 "SFMono-Regular", Consolas, monospace;
+  font: 700 12px/1 "SFMono-Regular", Consolas, monospace;
   letter-spacing: 0.055em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -257,7 +257,7 @@ html[data-sbd-embed="panel"] .sbd-site-header {
   .sbd-section-nav a {
     min-width: 0;
     padding: 0 4px;
-    font-size: 10px;
+    font-size: 12px;
     white-space: normal;
     text-align: center;
   }

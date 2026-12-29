@@ -30,7 +30,7 @@ legend { font-size: 12px; color: var(--av-muted); }
 .shop-app .console-body { container-type: inline-size; }
 .shop-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--av-line); }
 .shop-header > div:first-child { min-width: 0; }
-.shop-header small { font-size: 10px; letter-spacing: .1em; color: var(--av-muted); }
+.shop-header small { font-size: 12px; letter-spacing: .1em; color: var(--av-muted); }
 .shop-header h1 { font-size: 22px; }
 .shop-header p { color: var(--av-muted); font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 65vw; }
 .shop-actions { display: flex; gap: 6px; flex-shrink: 0; }
@@ -83,17 +83,17 @@ legend { font-size: 12px; color: var(--av-muted); }
   .shop-header { gap: 6px; padding: 6px 8px; }
   .shop-header h1 { font-size: 17px; }
   .shop-header small { display: none; }
-  .shop-header p { max-width: 39vw; font-size: 10px; }
+  .shop-header p { max-width: 39vw; font-size: 12px; }
   .shop-actions { gap: 4px; }
   .shop-actions button { padding: 4px 7px; font-size: 12px; }
-  .shop-summary { padding: 5px 10px; gap: 8px; font-size: 11px; }
-  .shop-status { padding: 4px 10px; max-height: 52px; font-size: 11px; }
+  .shop-summary { padding: 5px 10px; gap: 8px; font-size: 12px; }
+  .shop-status { padding: 4px 10px; max-height: 52px; font-size: 12px; }
   .shop-app .console-quick { justify-content: flex-start; }
   .shop-app .console-quick button { flex: 0 0 auto; min-width: 52px; }
   .shop-app .console-strip { flex-wrap: nowrap; overflow: hidden; gap: 2px; }
   .shop-app .console-views { flex: 1; }
   .shop-app .console-tools { gap: 2px; }
-  .shop-app .console-tools button { font-size: 11px; padding: 4px; }
+  .shop-app .console-tools button { font-size: 12px; padding: 4px; }
 }
 @media (max-height: 500px) {
   .shop-summary, .shop-header small, .shop-header p { display: none; }
@@ -102,7 +102,7 @@ legend { font-size: 12px; color: var(--av-muted); }
   .shop-app .console-strip { flex-wrap: nowrap; padding: 0 4px; gap: 2px; }
   .shop-app .console-views { flex: 1; }
   .shop-app .console-tools { gap: 2px; }
-  .shop-app .console-tools button { padding-inline: 4px; font-size: 11px; }
+  .shop-app .console-tools button { padding-inline: 4px; font-size: 12px; }
   .shop-app .console-quick { flex: none; margin: 0; padding: 0 4px; border-left: 0; border-top: 1px solid var(--av-line); justify-content: flex-start; }
   .shop-app .console-quick button { flex: 0 0 auto; font-size: 12px; padding: 4px 6px; }
   .shop-app .console-grid { padding: 0 4px; }

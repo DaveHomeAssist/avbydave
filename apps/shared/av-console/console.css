@@ -11,7 +11,7 @@
 .console-quick{display:flex;gap:4px;margin-left:8px;padding-left:10px;border-left:1px solid var(--av-line);min-width:0;overflow-x:auto;scrollbar-width:none}
 .console-quick button{display:flex;align-items:center;gap:6px;padding:8px 11px;white-space:nowrap;background:transparent;border-color:var(--av-line)}
 .console-quick button[aria-pressed=true]{border-color:var(--av-accent-line);color:var(--av-text);background:var(--av-accent-soft)}
-.console-badge{background:var(--av-raised);border-radius:20px;padding:1px 7px;font-size:11px}
+.console-badge{background:var(--av-raised);border-radius:20px;padding:1px 7px;font-size:12px}
 .console-tools{display:flex;gap:6px;margin-left:auto;flex-shrink:0}
 .console-tools button{white-space:nowrap;background:transparent}
 .console-tools button[aria-pressed=true]{border-color:var(--av-warning-line);color:var(--av-warning)}
@@ -72,7 +72,7 @@ html[data-av-theme="black"] .console-grid{--av-dot:rgba(255,255,255,.13)}
 .console-menu button,.console-choice-actions button{text-align:left;background:transparent}
 .console-menu button.danger{color:var(--av-danger)}
 .console-menu-title{font-weight:700;color:var(--av-text)!important}
-.console-menu-note{font-size:11px}
+.console-menu-note{font-size:12px}
 /* Options menus: clear hover, focus and pressed states; destructive items sit below a separator.
    One dismiss control, in the title row. A press outside, Escape or the trigger also closes the menu. */
 .console-menu-head{display:flex;align-items:center;gap:8px;min-width:0;margin:-6px -6px -2px 0}
@@ -85,11 +85,11 @@ html[data-av-theme="black"] .console-grid{--av-dot:rgba(255,255,255,.13)}
 .console-menu>button.danger{margin-top:4px;box-shadow:0 -5px 0 -4px var(--av-line)}
 .console-icon[aria-expanded=true]{border-color:var(--av-focus-line,var(--av-line-strong));background:var(--av-focus-soft,var(--av-surface-2))}
 @media(forced-colors:active){.console-menu [role=menuitem]:focus-visible{outline:3px solid Highlight}}
-.console-sec{margin:2px 2px 6px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--av-muted)}
+.console-sec{margin:2px 2px 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--av-muted)}
 .console-featured-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
 .console-featured-row button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;text-align:left;background:var(--av-surface-2);border-color:color-mix(in srgb,var(--av-accent,#e48a4c) 45%,var(--av-line))}
-.console-featured-row button span{font-size:11px;font-weight:400;color:var(--av-muted)}
-.console-groups.is-tiles button small{display:block;font-weight:400;letter-spacing:0;text-transform:none;color:var(--av-muted);font-size:10.5px}
+.console-featured-row button span{font-size:12px;font-weight:400;color:var(--av-muted)}
+.console-groups.is-tiles button small{display:block;font-weight:400;letter-spacing:0;text-transform:none;color:var(--av-muted);font-size:12px}
 .console-groups{display:flex;gap:4px}
 .console-groups button{flex:1;background:transparent}
 .console-groups button[aria-current=true]{border-color:var(--av-accent);background:var(--av-accent-soft)}
@@ -101,8 +101,8 @@ html[data-av-theme="black"] .console-grid{--av-dot:rgba(255,255,255,.13)}
 .console-groups.is-tiles button span{min-width:0;overflow-wrap:anywhere}
 .console-group-icon{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 /* A narrow sheet keeps each name on one line: "Infrastructure" is the longest. */
-@media(max-width:480px){.console-groups.is-tiles button{gap:8px;padding:6px 10px;font-size:11px;letter-spacing:.03em}}
-@media(max-width:374px){.console-groups.is-tiles button{gap:6px;padding:6px;font-size:10px;letter-spacing:.01em}.console-group-icon{width:18px;height:18px}}
+@media(max-width:480px){.console-groups.is-tiles button{gap:8px;padding:6px 10px;font-size:12px;letter-spacing:.03em}}
+@media(max-width:374px){.console-groups.is-tiles button{gap:6px;padding:6px;font-size:12px;letter-spacing:.01em}.console-group-icon{width:18px;height:18px}}
 /* The chooser rises from where it opened until its options fit (Workspace.tsx sets --pop-top).
    Only when the screen itself is too short does a long group scroll, inside its own list. */
 .console-chooser{max-height:calc(100dvh - var(--pop-top,8px) - 8px)}

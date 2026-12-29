@@ -35,6 +35,9 @@ Menu, Job in the console header:
   "Untitled ..." takes the job's name, and an empty venue field takes the job's
   venue. Nothing is saved until Save.
 - **Unlink** removes the field.
+- **Rename plan to** (the job's name) shows only while a linked plan goes by another
+  name. Relinking never renames a plan by itself; this button does, and Save keeps it.
+  Decided 2026-12-29 (Q-013), and easy to change.
 
 Linking never writes to Front Office.
 
@@ -56,9 +59,8 @@ once the console has cached itself, Link, Save and reload need no network.
 - the same flow in phone and tablet windows (375, 680 and 900 wide);
 - link, save and reload offline.
 
-It does not assert what a plan is called after it is relinked to a second job. A
-name filled from the first job currently stays; whether a relink should offer to
-rename is an open product decision.
+It also checks that relinking to a second job keeps the plan's name, and that the
+rename button then gives it the second job's name.
 
 The check runs in Chromium with emulated window sizes. Safari and a physical phone
 are not covered by it.

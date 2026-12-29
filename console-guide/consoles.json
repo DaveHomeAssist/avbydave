@@ -155,7 +155,12 @@
    "source": "https://www.etcconnect.com/Products/Consoles/Eos-Consoles/Ion-Xe/Tech-Specs.aspx",
    "productUrl": "https://www.etcconnect.com/Products/Consoles/Eos-Consoles/Ion-Xe/Features.aspx",
    "fieldSources": {},
-   "id": "etc-ion-xe"
+   "id": "etc-ion-xe",
+   "lab": {
+    "id": "I01",
+    "label": "3D model: original Ion",
+    "note": "the older desk, not the Ion Xe"
+   }
   },
   {
    "brand": "ETC Eos",
@@ -177,7 +182,12 @@
    "source": "https://www.etcconnect.com/Products/Consoles/Eos-Consoles/Ion-Xe/Tech-Specs.aspx",
    "productUrl": "https://www.etcconnect.com/Products/Consoles/Eos-Consoles/Ion-Xe/Features.aspx",
    "fieldSources": {},
-   "id": "etc-ion-xe-20"
+   "id": "etc-ion-xe-20",
+   "lab": {
+    "id": "I01",
+    "label": "3D model: original Ion",
+    "note": "the older desk, not the Ion Xe"
+   }
   },
   {
    "brand": "ETC Eos",

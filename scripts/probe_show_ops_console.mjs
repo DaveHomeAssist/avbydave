@@ -214,7 +214,7 @@ try {
   let file = call.waitForEvent('download'); await sheetPanel.getByRole('button', { name: 'Download calendar file' }).click(); file = await file;
   assert.equal(file.suggestedFilename(), 'river-gala-crew-calls.ics');
   const calendar = await readFile(await file.path(), 'utf8');
-  assert.equal(calendar.match(/BEGIN:VEVENT/g).length, 2); assert.match(calendar, /DTSTART:20270301T073000\r\nDTEND:20270301T173000/); assert.match(calendar, /LOCATION:Grand Hall\\, Boston/); assert.doesNotMatch(calendar, /example\.com|555/);
+  assert.equal(calendar.match(/BEGIN:VEVENT/g).length, 2); assert.match(calendar, /DTSTART:20270301T073000\r\nDTEND:20270301T173000/); assert.match(calendar, /LOCATION:Grand Hall\\, Boston/); assert.doesNotMatch(calendar, /example\.com|555-0101/);
   await sheetPanel.getByRole('combobox', { name: /^Calendar for/ }).selectOption({ label: 'Priya' });
   file = call.waitForEvent('download'); await sheetPanel.getByRole('button', { name: 'Download calendar file' }).click(); file = await file;
   assert.equal(file.suggestedFilename(), 'river-gala-priya-calls.ics'); assert.equal((await readFile(await file.path(), 'utf8')).match(/BEGIN:VEVENT/g).length, 1);

@@ -252,6 +252,13 @@
     './js/av-length-core.js',
     './js/av-formulas.mjs',
     './js/av-formulas-core.js',
+    './css/public-viewport.css',
+    './css/av-reader.css',
+    './js/public-viewport.js',
+    './js/av-theme-toggle.js',
+    './console-guide/index.html',
+    './console-guide/console-guide.js',
+    './console-guide/consoles.json',
     './console-guide/protocols/',
     './console-guide/protocols/protocols.mjs',
     './console-guide/protocols/protocols.css',
@@ -534,7 +541,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261229-clean-print',
+    version:'v20261229-show-switch',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

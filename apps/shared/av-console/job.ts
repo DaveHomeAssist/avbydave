@@ -7,7 +7,7 @@ export const JOB_STORE = "sbd.frontOffice.document.v1";
 export type JobRef = { id: string; name: string; client: string; venue: string; location: string; stage: string };
 export type JobList = { jobs: JobRef[]; error: string };
 /* A pack document's link to a job, and the only way the shell changes it. */
-export type JobLink = { id: string | null; link: (job: JobRef | null) => void };
+export type JobLink = { id: string | null; link: (job: JobRef | null, rename?: boolean) => void };
 
 const str = (value: unknown, max = 500) => typeof value === "string" ? value.slice(0, max) : "";
 type Row = Record<string, unknown>;
@@ -68,5 +68,11 @@ export function unlinked<T extends { jobId?: string }>(doc: T): T {
   const { jobId: _dropped, ...rest } = doc;
   return rest as T;
 }
+/* True when a linked plan goes by another name, so the shell can offer the job's. Plans cap
+   their name length, so a cut copy of a long job name still counts as the same name. */
+export const nameDiffers = (planName: string, job: JobRef) => {
+  const name = planName.trim();
+  return name !== job.name && !(name.length >= 119 && job.name.startsWith(name));
+};
 /* A name the operator has not chosen yet may be filled from the job. */
 export const unnamed = (value: string | undefined) => !value?.trim() || /^Untitled\b/i.test(value.trim());

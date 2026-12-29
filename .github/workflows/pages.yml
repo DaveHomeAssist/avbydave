@@ -103,6 +103,13 @@ jobs:
           CHROME_CHANNEL: chrome
         run: npm run test:rehearsal-capture-browser
 
+      - name: Verify readable text, still pages and the offline console guide
+        env:
+          CHROME_CHANNEL: chrome
+        run: |
+          npm run build
+          npm run test:av-page-defects-browser
+
   av-video:
     name: AV Video and the console shell
     if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' }}

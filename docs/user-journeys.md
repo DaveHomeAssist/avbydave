@@ -28,15 +28,16 @@ Updates since that recheck, each proven by its own check:
 - Journeys 14 and 20, December 28, [`ac1ce61`](https://github.com/DaveHomeAssist/avbydave/commit/ac1ce613a6c6f7f7e76a7a26d26e365daae10226): plain word search (Q-023).
 - Journey 16, December 29, [`37a22e5`](https://github.com/DaveHomeAssist/avbydave/commit/37a22e58a19854c34ebbac47183be88880099573): edit, remove and dates in Front Office (Q-024).
 - Journey 15, December 29, [`c3903e4`](https://github.com/DaveHomeAssist/avbydave/commit/c3903e41a636a4d301c127eded43fbb503cf380a): crew call sheet and calendar file (Q-025).
+- Journeys 4 and 8, December 29, [`1689645`](https://github.com/DaveHomeAssist/avbydave/commit/1689645e1d96f363e001953582fd00757d94ef39): a clean print for every department and a one page Cue Sheet (Q-026).
 
 Status: 🟩 completes, 🟨 partial or unproven, 🟥 not possible.
 
 | | 🟩 | 🟨 | 🟥 |
 | --- | --- | --- | --- |
 | Audit, December 24 | 10 | 11 | 3 |
-| Current, December 29 | 17 | 6 | 1 |
+| Current, December 29 | 20 | 3 | 1 |
 
-Journeys 3, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
+Journeys 3, 4, 8, 10, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved down.
 
 ## The five people (simulated)
 
@@ -57,11 +58,11 @@ Journeys 3, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 1 | B, C | Home, Console tab, pick a gig type, start its checklist | A checklist to print and follow | 🟩 | 🟩 | Works, including added phases and the printable page |
 | 2 | A, B | Load a gig sample, then open Audio or Video | The whole show is filled in | 🟨 | 🟨 | A gig sample still fills only Show Ops. The separate example show (journey 3) fills Show Ops, Audio and Video |
 | 3 | All | Try a demo from an empty console | A working example in place | 🟨 | 🟩 | **Load example show** fills three departments without leaving `/av/` (Q-022) |
-| 4 | A, E | Build a video plan, save, reopen, print | A clean document | 🟨 | 🟨 | Saves and reopens. Video has no Print button, and a browser print includes app controls (Q-026) |
+| 4 | A, E | Build a video plan, save, reopen, print | A clean document | 🟨 | 🟩 | Saves and reopens. Print in the header opens a plain sheet with no app controls |
 | 5 | A | Plan a projector in Throwline, then deliver it | A job sheet or file for the crew | 🟩 | 🟩 | Job sheet, handoff page, CSV and model files are produced |
 | 6 | A | Size an LED wall, send it to Video | The wall appears in the video plan | 🟩 | 🟩 | Works through Import LED wall in Displays |
 | 7 | C, A | Write cues, import to Show Control, log each Go | A saved run log | 🟩 | 🟩 | Works. The import is a reviewed copy, not a live link |
-| 8 | C | Print the cue sheet | One or two pages | 🟨 | 🟨 | 12 pages for 8 cues at default print settings (Q-026) |
+| 8 | C | Print the cue sheet | One or two pages | 🟨 | 🟩 | 8 cues print on one landscape page. It was 12 pages in the audit |
 | 9 | B, C | Read a script on the Teleprompter | Smooth scrolling text | 🟩 | 🟩 | Scrolls on an emulated phone |
 | 10 | C | Control the Teleprompter from a second window | Remote control with a clear reader | 🟨 | 🟩 | Works, and the false "changed in another tab" banner is gone (Q-020) |
 | 11 | B, C | Control the Teleprompter from a phone | Pair, then drive the reader | 🟥 | 🟥 | Still not possible: no relay is deployed. The page no longer offers it (Q-021) |
@@ -75,8 +76,8 @@ Journeys 3, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 19 | E | Build a pull and pack list | Items tracked to loaded | 🟩 | 🟩 | Works |
 | 20 | B, C, D | Search in plain words | The right tool or article | 🟨 | 🟩 | All 11 phrases listed in Q-023 reach a relevant page. Where no tool exists, as with "invoice", the result says so. Other everyday words may still find nothing |
 | 21 | B, C | Learn a concept or look up equipment | A clear answer | 🟩 | 🟩 | 15 articles and 46 equipment entries are listed in search |
-| 22 | A, B | Load a tool, then lose the internet | It still opens | 🟩 | 🟩 | Cue Sheet, Teleprompter, Show Timer, Learn and Equipment Lab reopen. The Console Spec Guide does not (Q-028) |
-| 23 | D | Decide on Dave and send a brief | Proof of work, then a simple form | 🟨 | 🟨 | Home has a prefilled email link and a phone number. No form or work samples (Q-027) |
+| 22 | A, B | Load a tool, then lose the internet | It still opens | 🟩 | 🟩 | Cue Sheet, Teleprompter, Show Timer, Learn and Equipment Lab reopen. The Console Spec Guide now does too (Q-028) |
+| 23 | D | Decide on Dave and send a brief | Proof of work, then a simple form | 🟨 | 🟩 | Contact has a short brief form that opens the visitor's email app or copies the text, beside links to production experience, a rehearsal review, a projection study and Field Notes (Q-027) |
 | 24 | A, B | Buy the $12 Field Kit | Payment, then the files | 🟨 | 🟨 | The page and payment link open. No purchase has been made, so payment and delivery are unproven |
 
 ## The check that proves each journey
@@ -90,11 +91,11 @@ Journeys 3, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 1 | Full | `scripts/av_gig_templates.test.mjs` | |
 | 2 | None | none | `scripts/av_gig_templates.test.mjs` proves only the Show Ops half |
 | 3 | Full | `npm run test:av-example-show-browser` | |
-| 4 | Part | `npm run test:av-video-browser` | Saves and reopens only. Print: none |
+| 4 | Full | `npm run test:av-video-browser` and `npm run test:av-print-browser` | |
 | 5 | Full | `npm run test:throwline-browser` | |
 | 6 | Part | `npm run test:av-planner-imports-browser` | The wall is seeded as saved data, not typed into the calculator |
 | 7 | Part | `scripts/probe_show_control_console.mjs`, through `npm run test:av-retained-browser` | Cues are seeded, not typed in Cue Sheet, and it runs on the retained standalone build |
-| 8 | None | none | `scripts/probe_cue_viewport.cjs` checks that cues print, not how many pages |
+| 8 | Full | `npm run test:av-print-browser` | Letter and A4 in Chromium. Not checked on a physical printer |
 | 9 | Part | `npm run probe:teleprompter-remote` | Play starts the reader. Scrolling is not measured |
 | 10 | Full | `npm run probe:teleprompter-remote` | |
 | 11 | None | none | `npm run probe:teleprompter-remote` proves the offer is hidden, and that pairing works against a local test relay |
@@ -109,10 +110,10 @@ Journeys 3, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 20 | Part | `scripts/av_search_share.test.mjs` | Holds the 11 phrases, not every everyday word |
 | 21 | Full | `npm run test:learn-browser` and `npm run test:equipment-lab-browser` | |
 | 22 | Part | `npm run test:av-workspace` and `scripts/av_show_site.test.mjs` | LED calculator, Throwline and the console. The tools named in journey 22: none |
-| 23 | None | none | |
+| 23 | Full | `npm run test:av-home-browser` | The form and links. Not checked: an email arriving |
 | 24 | None | none | `scripts/field_kit_launch.test.mjs` guards the link and page rules. `npm run smoke:field-kit-checkout` is run by hand and never buys |
 
-Ten journeys have full proof, eight have part and six have none.
+Thirteen journeys have full proof, seven have part and four have none.
 
 ## Limits
 

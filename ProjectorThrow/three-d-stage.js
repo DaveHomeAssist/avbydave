@@ -120,7 +120,7 @@
       background: var(--overlay, var(--case, #fff));
       color: var(--chalk, #1a1915);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: .05em;
@@ -141,7 +141,7 @@
       bottom: 16px;
       z-index: 2;
       max-width: min(48%, 560px);
-      font: 600 10px/1.5 var(--mono, ui-monospace, monospace);
+      font: 600 12px/1.5 var(--mono, ui-monospace, monospace);
       letter-spacing: .06em;
       text-transform: uppercase;
       color: var(--dim, #4c535d);
@@ -166,7 +166,7 @@
       border-radius: var(--r, 4px);
       background: var(--overlay, var(--case, #fff));
       color: var(--chalk, #1a1915);
-      font: 700 10px/1 var(--mono, ui-monospace, monospace);
+      font: 700 12px/1 var(--mono, ui-monospace, monospace);
       letter-spacing: .07em;
       text-transform: uppercase;
       cursor: pointer;
@@ -185,7 +185,7 @@
       border-radius: var(--r, 4px);
       background: var(--overlay, var(--case, #fff));
       color: var(--dim, #4c535d);
-      font: 600 10px/1.55 var(--mono, ui-monospace, monospace);
+      font: 600 12px/1.55 var(--mono, ui-monospace, monospace);
       letter-spacing: .04em;
       text-transform: none;
       box-shadow: 0 10px 28px rgba(0,0,0,.16);
@@ -217,7 +217,7 @@
       border-radius: 999px;
       background: var(--overlay, var(--case, #fff));
       color: var(--hazard, #8a6400);
-      font: 700 10px/1 var(--mono, ui-monospace, monospace);
+      font: 700 12px/1 var(--mono, ui-monospace, monospace);
       letter-spacing: .07em;
       text-transform: uppercase;
       pointer-events: none;
@@ -242,7 +242,7 @@
       border-radius: var(--r, 4px);
       background: var(--overlay, var(--case, #fff));
       color: var(--chalk, #1a1915);
-      font: 700 9px/1.35 var(--mono, ui-monospace, monospace);
+      font: 700 12px/1.35 var(--mono, ui-monospace, monospace);
       letter-spacing: .045em;
       text-transform: uppercase;
       white-space: nowrap;
@@ -329,7 +329,7 @@
       .dimension-badge {
         max-width: min(172px, calc(100% - 20px));
         padding: 4px 6px;
-        font-size: 8px;
+        font-size: 12px;
       }
       .dimension-badge:nth-child(n + 6) { display: none; }
     }

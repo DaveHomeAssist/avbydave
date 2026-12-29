@@ -210,16 +210,31 @@ function snapshotLive(storage: Store): { records: ShowRecords; show: ShowPayload
   return { records, show: payloadFromRecords(records) };
 }
 
+/* Every key a switch can touch, as it was. */
+const switchState = (storage: Store) => Object.fromEntries([...LIVE_KEYS, ...DRAFT_KEYS, NAMED_SHOWS_KEY].map(key => [key, storage.getItem(key)]));
+
 function applyRecords(storage: Store, records: ShowRecords) {
-  const before = Object.fromEntries([...LIVE_KEYS, ...DRAFT_KEYS].map(key => [key, storage.getItem(key)]));
+  const before = switchState(storage);
   try {
     for (const key of LIVE_KEYS) writeKey(storage, key, records[key] ?? null);
     for (const key of DRAFT_KEYS) writeKey(storage, key, null);
   } catch (error) {
-    try {
-      for (const [key, value] of Object.entries(before)) writeKey(storage, key, value);
-    } catch { /* original failure is reported below */ }
+    rollBack(storage, before);
     throw error instanceof Error ? error : new Error("The named show could not be opened. Saved departments were left as they were.");
+  }
+}
+
+/* Point the registry at a show and load its departments, or change neither. A
+   registry left pointing at a show whose departments never loaded would have that
+   show overwritten by the next sync. */
+function activateShow(storage: Store, registry: NamedShowsRegistry, records: ShowRecords) {
+  const before = switchState(storage);
+  try {
+    writeRegistry(storage, registry);
+    applyRecords(storage, records);
+  } catch (error) {
+    rollBack(storage, before);
+    throw error;
   }
 }
 
@@ -318,8 +333,7 @@ export function createNamedShow(storage: Store, name?: string, at?: string): Nam
     activeId: created.id,
     shows: [...registry.shows, created],
   };
-  writeRegistry(storage, next);
-  applyRecords(storage, created.records);
+  activateShow(storage, next, created.records);
   return created;
 }
 
@@ -340,8 +354,7 @@ export function duplicateNamedShow(storage: Store, name?: string, at?: string): 
     activeId: created.id,
     shows: [...registry.shows, created],
   };
-  writeRegistry(storage, next);
-  applyRecords(storage, created.records);
+  activateShow(storage, next, created.records);
   return created;
 }
 
@@ -351,8 +364,7 @@ export function switchNamedShow(storage: Store, id: string, at?: string): NamedS
   if (!target) fail("That show is not in this browser. Nothing was changed.");
   if (target.id === registry.activeId) return target;
   const next: NamedShowsRegistry = { ...registry, activeId: target.id };
-  writeRegistry(storage, next);
-  applyRecords(storage, target.records);
+  activateShow(storage, next, target.records);
   return target;
 }
 
