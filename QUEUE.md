@@ -241,10 +241,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Shipped in `37a22e5` and live 2026-12-29 ([run](https://github.com/DaveHomeAssist/avbydave/actions/runs/52470663108), all jobs passed; `source.json` read back). Removing a client or venue keeps its jobs with that field empty; removing a job names linked saved plans and leaves them unchanged. Checks: `front-office/model.test.mjs`, `job.test.ts`, `probe_front_office_console.mjs`.
 
 - [ ] **Q-025** — (P2) Build a crew call sheet with a calendar file
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T03:46:33-05:00`
+  - `lease_until:` `2026-12-29T05:46:33-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Crew entries have a call time field, the printed page is a call sheet with show name, times, roles and contacts, and an .ics file downloads.
   - `notes:` Today call time is free text and the print is the app screen, titled "Untitled show".
