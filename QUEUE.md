@@ -306,10 +306,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` av-console, av-suite-consolidation-stage0, av-suite-shell, av-workspace, fmp-model-catalog-contract, gear-reference-contract, kb-contract, launch/README, launch/analytics, launch/checkout, launch/email, teleprompter-remote, throwline-catalog-contract. Done Dec 29: 12 docs copied here and maintained here; fmp-model-catalog-contract is a pointer to system-by-dave, where the FMP models live. Links inside them that stayed behind point to system-by-dave on GitHub.
 
 - [ ] **Q-032** — (P2) Correct `CLAUDE.md` in `system-by-dave`
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:47:27-05:00`
+  - `lease_until:` `2026-12-29T09:47:27-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` It no longer describes AV source that moved to avbydave on Dec 15, and points here instead.
   - `notes:` File is in Matrix's lane; coordinate there.
