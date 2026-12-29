@@ -223,10 +223,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Merged Dec 28 2026, 12:36 AM ET (`67cd4c068ec7001682771a044e789af755f4cd9e`, PR #30). Added **Load example show** on the `/av/` first-visit intro and in Menu › Project: one click fills Show Ops, Audio, and Video with the fictional Northline Recital at Cedar Hall (2027-03-14) without leaving `/av/`, integrated with Q-018 whole-show payload and Q-019 named-shows registry. Empty consoles load immediately; existing saved work requires explicit confirmation listing what will be replaced (Cancel leaves saved work untouched). Verified: `npm run verify`, `npm run build`, `typecheck:av-suite`, `test:av-video`, `test:av-example-show-browser`, `test:av-named-shows-browser`, `test:av-whole-show-browser`, `test:av-export-label-browser`, `test:av-suite-browser`, `test:show-ops-browser`, `test:av-home-browser`, hosted `contract` CI green (`52232652919`).
 
 - [ ] **Q-023** — (P2) Add plain word synonyms to search
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-28T19:16:12-05:00`
+  - `lease_until:` `2026-12-28T21:16:12-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` In `/av-search/`, each of these returns a relevant result: church, rider, floor plan, packing list, livestream, crew schedule, invoice, inventory, hdmi not working, wireless mic frequencies, how big a screen. A test holds the list.
   - `notes:` All of these returned nothing on Dec 24. Where no tool exists, point to the nearest honest answer.
