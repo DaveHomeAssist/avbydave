@@ -94,8 +94,12 @@ test('a phone can repair the show-site cache, retain it through an interrupted u
     const keys=await caches.keys();
     return keys.includes('sbd-av-suite-test-generation-2')&&!keys.includes('sbd-av-suite-test-generation-1');
   };
-  if (!(await page.evaluate(upgraded))) assert.equal(await update(),'activated');
+  // The navigation above can start and finish this update before a watcher attaches,
+  // so ask for the update and wait for its result: the new cache alone. A failed
+  // install never reaches that state and times out below.
+  if (!(await page.evaluate(upgraded))) await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update();});
   await page.waitForFunction(upgraded,null,{timeout:45000});
+  await page.waitForFunction(async()=>(await navigator.serviceWorker.ready).active.state==='activated');
   await page.reload();
   await suiteTopic(page,'Show-site mode');
   await menu.getByRole('status').filter({hasText:full}).waitFor();
