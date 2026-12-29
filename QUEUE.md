@@ -30,14 +30,14 @@
   - `done_when:` All three readbacks recorded with the live `sourceCommit` from https://avbydave.com/source.json: (1) https://avbydave.com/blog/ canonical = `https://avbydave.com/blog/`; (2) Equipment Lab list >= 80 px at iPhone 13 landscape (750x342) in `/av/?app=equipment-lab`; (3) published Cartoni checklist carries `favicon.svg`, `favicon.ico`, `apple-touch-icon`.
   - `notes:` Verified live Dec 21 2026, 11:49 PM ET by grokbot:tally. Live `sourceCommit` `a8e11c82c1fe6c5cc6aa034af0b6f478ca4b8fa5` (https://avbydave.com/source.json). (1) PASS: https://avbydave.com/blog/ has `<link rel="canonical" href="https://avbydave.com/blog/">` and `og:url` `https://avbydave.com/blog/`. (2) PASS: headless Chromium (Playwright) at 750x342, iPhone UA, `/av/?app=equipment-lab`: `.lab-list` height 101 px (clientHeight 101, scrollHeight 2502, 46 cards, 2 visible), visible and fully in viewport; `.lab-library` rows `63px 101px`. (3) PASS: published Cartoni checklists https://avbydave.com/equipment-lab/data/models/cartoni.maxima30.reference/checklist.html and https://avbydave.com/equipment-lab/viewers/ion/camera/assets/cartoni.maxima30.reference/checklist.html both link `/favicon.svg`, `/favicon.ico`, `/apple-touch-icon.png`; all three icons return 200. #11 merged Dec 21 2026, 5:16 PM ET (`32fc0247`).
 
-- [ ] **Q-003** — Field Notes single-repo repoint
-  - `status:` `claimed`
+- [x] **Q-003** — Field Notes single-repo repoint
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T07:48:03-05:00`
   - `lease_until:` `2026-12-29T09:48:03-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Dave's decision recorded; if retiring: the outside Codex publisher task is identified and targets only `DaveHomeAssist/avbydave`; Matrix updates/removes dual-publish steps in `system-by-dave/docs/engineering-daily.md`; Notion `REF | AV by Dave | Video Engineering Daily` updated.
-  - `notes:` needs Dave: retire systembydave.com/demos/engineering-daily/ or keep dual-publishing, and identify outside Codex publisher task. 057 and 058 landed in both repos; both `release.json` identical (latest 058). Legacy files stay in place.
+  - `notes:` needs Dave: retire systembydave.com/demos/engineering-daily/ or keep dual-publishing, and identify outside Codex publisher task. 057 and 058 landed in both repos; both `release.json` identical (latest 058). Legacy files stay in place. Decided Dec 29, easy to change: keep publishing to both sites. Notes 056 to 064 landed in both repositories, and the systembydave.com copy names avbydave.com/blog/ as its canonical page.
 
 - [ ] **Q-004** — Notion status catch-up on `PRJ | AV by Dave` and `DB | AV by Dave | Issues`
   - `status:` `open`
@@ -50,14 +50,14 @@
 
 ## Phase 2 — Verify the Field Notes publisher on one repo (after Q-003; ~Dec 23 – Dec 29)
 
-- [ ] **Q-005** — Verify Field Note 059 single-repo run + `system-by-dave` clean check + Matrix cleanup handoff
-  - `status:` `claimed`
+- [x] **Q-005** — Verify Field Note 059 single-repo run + `system-by-dave` clean check + Matrix cleanup handoff
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T07:48:05-05:00`
   - `lease_until:` `2026-12-29T09:48:05-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Field Note 059 lands only in `DaveHomeAssist/avbydave`, checks green, live at `avbydave.com/blog/`, `av-search/catalog.json` updated; `system-by-dave` main has no new commit touching `demos/engineering-daily/`, `docs/engineering-daily.md` or `CHANGELOG.md` since the repoint and `av-search/` is still absent there. Cleanup handoff to Matrix only after both pass and Dave approves deletion. If Dave keeps dual-publishing, record that and drop this task.
-  - `notes:` depends on Q-003 and Dave's deletion approval. No deletion without Dave's yes.
+  - `notes:` depends on Q-003 and Dave's deletion approval. No deletion without Dave's yes. Dropped Dec 29 by its own rule, because dual publishing stays (Q-003). Nothing was deleted.
 
 ## Phase 3 — Roadmap 46/50 → 50/50 (Venue-Neutral plan; needs Dave's device/time)
 
@@ -156,13 +156,13 @@
   - `notes:` Requested by Dave Dec 23 2026 (ship the top unblocked revenue move). Done Dec 23 2026 by claude:mickey in `3bf1db5f193e11233585e0bc523ebbec362c8809`; Deploy Pages 51468592585 green (10 of 10 jobs), live `sourceCommit` matches. Read back live 7:17 PM ET at 1440x900 and 390x844: four previews loaded, 14-day refund line shown, both Buy buttons go to the same Stripe link, price $12, no page errors. All four Learn cards live with their pictures loaded. `npm run smoke:field-kit-checkout` PASS. Live `js/sbd-events.js` and `js/sbd-launch-config.js` match `ce9e647` byte for byte. Follow-up `2d6820a360e3054bdc1126506938da114c36f7e5`: the Buy, download and Console Guide buttons had near-black text on dark green in light mode (2.9:1, older than this item); they now use `--av-brand-ink`, 6.24:1 read back live 8:20 PM ET, and `probe:field-kit` checks it. Its Deploy Pages run 51471985378 passed on attempt 2; attempt 1 hung in "Install browsers" until the 30-minute limit. No test purchase was made. `test:av-accessibility` keyboard journey fails on Mickey with or without this change; it passed in CI.
 
 - [ ] **Q-015** — Held-for-Dave backlog rows
-  - `status:` `claimed`
-  - `claimed_by:` `claude:av-by-dave-thread`
-  - `claimed_at:` `2026-12-29T07:48:07-05:00`
-  - `lease_until:` `2026-12-29T09:48:07-05:00`
-  - `branch_or_pr:` `none`
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `ad2798d`
   - `done_when:` Dave decides each row: PixelForge domain ownership (GitHub PixelForge #92), production error collection (DIAG-1), beehiiv subscribe URL, DMARC/CAA/security.txt (registrar access), rollback runbook/required checks on main (branch protection approval).
-  - `notes:` No action until Dave decides. Analytics row stays as is (never remove analytics; analytics decisions are Dave's).
+  - `notes:` No action until Dave decides. Analytics row stays as is (never remove analytics; analytics decisions are Dave's). Dec 29: rollback runbook done in `docs/rollback.md`. PixelForge stays where it is, with avbydave.com/pixelforge redirecting to it. No outside error collection, because the site says it uploads nothing. Left: registrar sign in for DMARC and CAA, the beehiiv address, and a branch protection setting on main.
 
 ## Phase 6 — User journey gaps (added Dec 24 at Dave's request; not sized against the Jan 4 window)
 
