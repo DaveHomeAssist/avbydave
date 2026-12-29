@@ -127,10 +127,10 @@
   - `notes:` needs Dave: Ion Xe vs classic Ion (Console Guide desk list has Ion Xe; Lab models the classic Ion). Whether to link the family or leave it.
 
 - [ ] **Q-013** — Job relink rename behavior
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:31:22-05:00`
+  - `lease_until:` `2026-12-29T09:31:22-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Dave's decision recorded in `docs/job-links.md`; code only after that.
   - `notes:` needs Dave: offer rename on relink to second job or keep current name.
