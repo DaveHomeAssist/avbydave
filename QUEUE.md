@@ -314,14 +314,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` It no longer describes AV source that moved to avbydave on Dec 15, and points here instead.
   - `notes:` File is in Matrix's lane; coordinate there.
 
-- [ ] **Q-033** — (P2) Fill the TBD fields in `catalog.project.json`
-  - `status:` `claimed`
+- [x] **Q-033** — (P2) Fill the TBD fields in `catalog.project.json`
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T07:30:08-05:00`
   - `lease_until:` `2026-12-29T09:30:08-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `37eb839`
   - `done_when:` Roadmap, known issues, changelog and status hold current facts with no TBD left, or an unknown is stated plainly.
-  - `notes:` Take facts from this queue and the docs; do not invent any.
+  - `notes:` Take facts from this queue and the docs; do not invent any. Done Dec 29. Hardware requirements say Not measured, because nobody has measured them.
 
 - [ ] **Q-034** — (P2) Mark the September spec and UX audit as superseded
   - `status:` `open`
