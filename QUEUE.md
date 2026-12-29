@@ -240,14 +240,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Clients, venues and jobs can be edited and removed, removing a linked record warns first, jobs have a date, older files still import, and tests cover it.
   - `notes:` Shipped in `37a22e5` and live 2026-12-29 ([run](https://github.com/DaveHomeAssist/avbydave/actions/runs/52470663108), all jobs passed; `source.json` read back). Removing a client or venue keeps its jobs with that field empty; removing a job names linked saved plans and leaves them unchanged. Checks: `front-office/model.test.mjs`, `job.test.ts`, `probe_front_office_console.mjs`.
 
-- [ ] **Q-025** — (P2) Build a crew call sheet with a calendar file
-  - `status:` `claimed`
+- [x] **Q-025** — (P2) Build a crew call sheet with a calendar file
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T03:46:33-05:00`
   - `lease_until:` `2026-12-29T05:46:33-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `c3903e4`
   - `done_when:` Crew entries have a call time field, the printed page is a call sheet with show name, times, roles and contacts, and an .ics file downloads.
-  - `notes:` Today call time is free text and the print is the app screen, titled "Untitled show".
+  - `notes:` Shipped in `c3903e4` and live 2026-12-29 at `2c991f8` ([run](https://github.com/DaveHomeAssist/avbydave/actions/runs/52491371760), all jobs passed; `source.json` read back). Contract: `docs/crew-call-sheet.md`. The first run failed on a timing race in `scripts/av_show_site.test.mjs`, fixed in `2c991f8`.
 
 - [ ] **Q-026** — (P2) Add clean print to every pack and shorten the Cue Sheet print
   - `status:` `open`
