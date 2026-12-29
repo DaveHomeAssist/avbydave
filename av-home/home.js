@@ -79,7 +79,7 @@
     updateFilm();
     if (!window.gsap || reduceMotion.matches) return;
     const copy = section.querySelector('.hero-copy, .section-copy');
-    const visual = section.querySelector('.film, .showcase-grid, .demo-film, .switcher, .contact');
+    const visual = section.querySelector('.film, .showcase-grid, .demo-film, .switcher, .brief-side');
     timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
     timeline.from(copy.children, { y: 24, opacity: 0, duration: .7, stagger: .075, clearProps: 'transform,opacity' })
       .from(visual, { clipPath: 'inset(10% 5% 10% 5% round 18px)', opacity: .3, duration: 1.05, clearProps: 'clipPath,opacity' }, 0);
@@ -137,6 +137,35 @@
       showToolPanel(toolTabs[(index + step + toolTabs.length) % toolTabs.length], true);
     });
   });
+
+  // The brief is built in the page and handed to the visitor's own email app; nothing is sent or saved here.
+  const briefForm = document.querySelector('#briefForm');
+  const briefSend = document.querySelector('#briefSend');
+  const briefCopy = document.querySelector('#briefCopy');
+  const briefStatus = document.querySelector('#briefStatus');
+  const briefAddress = 'avbydave@gmail.com';
+  function briefText() {
+    return [...briefForm.elements].filter(field => field.name)
+      .map(field => field.labels[0].firstChild.textContent.trim() + ': ' + field.value.trim()).join('\n') + '\n';
+  }
+  function updateBrief() {
+    const date = briefForm.elements.date.value.trim();
+    briefSend.href = 'mailto:' + briefAddress + '?subject=' + encodeURIComponent('Show brief' + (date ? ': ' + date : '')) +
+      '&body=' + encodeURIComponent(briefText().replace(/\n/g, '\r\n'));
+  }
+  briefForm.hidden = false;
+  briefCopy.hidden = false;
+  briefForm.addEventListener('input', updateBrief);
+  briefForm.addEventListener('submit', event => event.preventDefault());
+  briefCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(briefText());
+      briefStatus.textContent = 'Brief copied. Paste it into an email to ' + briefAddress + '.';
+    } catch {
+      briefStatus.textContent = 'Copy did not work here. Use Email your brief, or write to ' + briefAddress + '.';
+    }
+  });
+  updateBrief();
 
   const sourceNames = { ptz: 'PTZ 1', bars: 'BARS' };
   const presets = [...document.querySelectorAll('[data-preset]')];

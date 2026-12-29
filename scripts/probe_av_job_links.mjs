@@ -140,7 +140,7 @@ try {
     });
 
     // Two jobs: the active job is only a preference. Changing it never relinks a plan; Link does.
-    // What the plan is called after a relink is not asserted here: that behavior is undecided.
+    // A relinked plan keeps its name until the operator takes the offer to rename it (Q-013).
     await session(pack, [1440, 900], twoJobs, async ({ family, page, read, open, menu, line, link, pick, savedJob }) => {
       await suiteTopic(page, 'Job');
       await pick('j1'); await link().click();
@@ -155,7 +155,13 @@ try {
       assert.match(await line(), /linked to Spring Gala · Grand Hall/);
       await link().click();
       assert.match(await line(), /linked to Fall Summit · River Room/);
+      const planName = async () => (await page.locator('.suite-plan').textContent()).trim();
+      assert.match(await planName(), /^Spring Gala/, `${pack} relink alone never renames the plan`);
+      await button(menu, 'Rename plan to Fall Summit').click();
+      assert.match(await planName(), /^Fall Summit · Unsaved/, `${pack} takes the second job's name when asked`);
+      assert.equal(await menu.locator('[data-job-rename]').count(), 0, 'no rename offer once the names match');
       await closeTopics(page); await savePack(page); await savedJob('j2');
+      assert.ok(!(await read(family.key)).includes('Spring Gala'), `${pack} saves the new name`);
       await suiteTopic(page, 'Job'); await pick('');
       assert.equal(await read(JOB_PREF), null);
       assert.equal(await link().isDisabled(), true, 'no link without an active job');

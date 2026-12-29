@@ -85,7 +85,7 @@ export function useAudioPack(host: PackHost): Pack {
     dirty, blocked, save: store, exportDoc: exportFile, printDoc: () => printDoc(doc), status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     layout: recovery.layout,
-    job: { id: doc.jobId ?? null, link: (job: JobRef | null) => setDoc((d: AudioDoc) => job ? { ...d, jobId: job.id, title: unnamed(d.title) ? job.name : d.title } : unlinked(d)) },
+    job: { id: doc.jobId ?? null, link: (job: JobRef | null, rename = false) => setDoc((d: AudioDoc) => job ? { ...d, jobId: job.id, title: rename || unnamed(d.title) ? job.name : d.title } : unlinked(d)) },
     render, quick: LIBRARY.map(x=>({type:x.type,label:x.name})), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { setViews(next); setDoc((d: AudioDoc)=>({...d,workspace:{version:1,views:next}})); notify(text); },
   };

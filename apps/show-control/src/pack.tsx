@@ -156,7 +156,7 @@ export function useShowControlPack(host: PackHost): Pack {
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { if (!blocked) setRun(r => ({ ...r, workspace: { version: 1, views: next } })); notify(blocked ? 'Recover the saved run before storing views.' : text, blocked); },
     layout: recovery.layout,
-    job: { id: run.jobId ?? null, link: (job: JobRef | null) => { if (!blocked) setRun(r => job ? { ...r, jobId: job.id, title: unnamed(r.title) ? job.name.slice(0, 200) : r.title } : unlinked(r)); } },
+    job: { id: run.jobId ?? null, link: (job: JobRef | null, rename = false) => { if (!blocked) setRun(r => job ? { ...r, jobId: job.id, title: rename || unnamed(r.title) ? job.name.slice(0, 200) : r.title } : unlinked(r)); } },
   };
 }
 

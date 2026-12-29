@@ -123,6 +123,26 @@ try {
       assert.ok(target.x >= 0 && target.x + target.width <= width + 0.5, `${tool.name} sits inside the viewport at ${width}`);
     }
     await assertNoOverflow(page, width, 'tools');
+
+    // Contact: the brief form writes the visitor's email and sends nothing itself.
+    await page.getByRole('link', { name: 'Contact', exact: true }).click();
+    const send = page.getByRole('link', { name: /^Email your brief/ });
+    await send.waitFor({ state: 'visible', timeout: 5000 });
+    await page.getByLabel('Show date').fill('March 3 & 4');
+    await page.getByLabel('Role needed').fill('Projection + LED');
+    await page.getByLabel('What the show needs from video').fill('Two screens\nOne camera');
+    const mail = new URL(await send.getAttribute('href'));
+    const mailField = (name) => decodeURIComponent(mail.search.match(new RegExp(`[?&]${name}=([^&]*)`))[1]);
+    assert.equal(mail.protocol + mail.pathname, 'mailto:avbydave@gmail.com', 'the brief goes to the public address');
+    assert.equal(mailField('subject'), 'Show brief: March 3 & 4');
+    assert.match(mailField('body'), /Role needed: Projection \+ LED\r\n/);
+    assert.match(mailField('body'), /needs from video: Two screens/);
+    for (const name of ['Production experience', 'Rehearsal review', 'Projection study', 'Field Notes']) {
+      assert.ok(await page.getByRole('navigation', { name: 'Work you can open' }).getByRole('link', { name }).isVisible(), `${name} is offered at ${width}`);
+    }
+    await page.getByRole('button', { name: 'Copy brief' }).click();
+    await page.waitForFunction(() => /^(Brief copied|Copy did not work)/.test(document.querySelector('#briefStatus').textContent));
+    await assertNoOverflow(page, width, 'contact');
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), SHOWS_KEY), SHOWS_VALUE, `saved shows stay intact at ${width}`);
     assert.deepEqual(errors, [], `no console errors on home at ${width}`);
 

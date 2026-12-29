@@ -310,7 +310,7 @@ export function useVideoPack(host: PackHost): Pack {
     id: "video", label: "Video", title: doc.title, summary: `${doc.routes.length} routes · ${doc.displays.length} destinations · ${doc.shots.length} shots · ${doc.cues.length} cues · ${dirty ? "Unsaved changes" : baseline.current ? "Saved in this browser" : "New plan"}`,
     dirty, blocked: Boolean(initial.error), save, exportDoc, printDoc: () => printDoc(doc, controlCues), status: message, problem: problem || Object.values(recoveryProblems).some(Boolean), notify,
     recovery: { offer: draftOffer ? { at: draftOffer.at, baseline: draftOffer.baseline } : null, restore: restoreDraft, discard: discardDraft, errors: Object.values(recoveryProblems).filter(Boolean) },
-    job: { id: doc.jobId ?? null, link: (job: JobRef | null) => update(job ? { ...doc, jobId: job.id, title: unnamed(doc.title) ? job.name : doc.title, meta: doc.meta.venue || !job.venue ? doc.meta : { ...doc.meta, venue: job.venue } } : unlinked(doc)) },
+    job: { id: doc.jobId ?? null, link: (job: JobRef | null, rename = false) => update(job ? { ...doc, jobId: job.id, title: rename || unnamed(doc.title) ? job.name : doc.title, meta: doc.meta.venue || !job.venue ? doc.meta : { ...doc.meta, venue: job.venue } } : unlinked(doc)) },
     render: renderPanel, dialogs, actions, quick, library, views, storeViews, layout: layoutPersist,
   };
 }

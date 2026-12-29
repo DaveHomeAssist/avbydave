@@ -160,7 +160,7 @@ export function useLightingPack(host: PackHost): Pack {
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { if (editable) setPlan(p => ({ ...p, workspace: { version: 1, views: next } })); notify(editable ? text : 'Recover the saved plan before storing views.', !editable); },
     layout: recovery.layout,
-    job: { id: plan.jobId ?? null, link: (job: JobRef | null) => { if (editable) setPlan(p => job ? { ...p, jobId: job.id, meta: { ...p.meta, showName: unnamed(p.meta.showName) ? job.name.slice(0, 120) : p.meta.showName, venue: p.meta.venue || job.venue.slice(0, 120) } } : unlinked(p)); } },
+    job: { id: plan.jobId ?? null, link: (job: JobRef | null, rename = false) => { if (editable) setPlan(p => job ? { ...p, jobId: job.id, meta: { ...p.meta, showName: rename || unnamed(p.meta.showName) ? job.name.slice(0, 120) : p.meta.showName, venue: p.meta.venue || job.venue.slice(0, 120) } } : unlinked(p)); } },
   };
 }
 

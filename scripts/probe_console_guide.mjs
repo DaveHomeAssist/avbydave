@@ -111,9 +111,15 @@ try {
     await page.waitForSelector('#cg-body tr');
     if ((await count()) !== rows.filter((r) => r.brand === 'MA Lighting (grandMA)').length) fail(`${label}: brand from URL not applied`);
 
+    await page.goto(`${BASE}/console-guide/?q=ion+xe`);
+    await page.waitForSelector('#cg-body tr');
+    const lab = await page.locator('#cg-body a[href*="equipment-lab"]').evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute('href')]));
+    if (lab.length !== 2 || lab.some(([t, h]) => t !== '3D model: original Ion' || h !== '../equipment-lab/?equipment=I01')) fail(`${label}: Ion Xe rows link to the original Ion model, got ${JSON.stringify(lab)}`);
+    if (!JSON.parse(fs.readFileSync(path.join(ROOT, 'equipment-lab/data/catalog.json'), 'utf8')).entries.some((e) => e.inventoryId === 'I01' && /ETC Ion \(original/.test(e.name))) fail('I01 is no longer the original Ion');
+
     const cta = await page.getAttribute('.cg-cta a', 'href');
     if (!/^https:\/\/avbydave\.com\/field-kit\//.test(cta || '')) fail(`${label}: Field Kit CTA href is ${cta}`);
-    const links = await page.locator('#cg-body a').evaluateAll((as) => as.map((a) => [a.href, a.target, a.rel]));
+    const links = await page.locator('#cg-body a[target]').evaluateAll((as) => as.map((a) => [a.href, a.target, a.rel]));
     if (links.some(([h, t, r]) => !h.startsWith('https://') || t !== '_blank' || !/noopener/.test(r))) fail(`${label}: an outbound link is not https/_blank/noopener`);
     if (errors.length) fail(`${label}: console errors: ${errors.join(' | ')}`);
     if (offsite.length) fail(`${label}: off-site requests: ${[...new Set(offsite)].join(', ')}`);

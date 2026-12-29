@@ -35,9 +35,9 @@ Status: 🟩 completes, 🟨 partial or unproven, 🟥 not possible.
 | | 🟩 | 🟨 | 🟥 |
 | --- | --- | --- | --- |
 | Audit, December 24 | 10 | 11 | 3 |
-| Current, December 29 | 19 | 4 | 1 |
+| Current, December 29 | 20 | 3 | 1 |
 
-Journeys 3, 4, 8, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
+Journeys 3, 4, 8, 10, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved down.
 
 ## The five people (simulated)
 
@@ -77,7 +77,7 @@ Journeys 3, 4, 8, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 20 | B, C, D | Search in plain words | The right tool or article | 🟨 | 🟩 | All 11 phrases listed in Q-023 reach a relevant page. Where no tool exists, as with "invoice", the result says so. Other everyday words may still find nothing |
 | 21 | B, C | Learn a concept or look up equipment | A clear answer | 🟩 | 🟩 | 15 articles and 46 equipment entries are listed in search |
 | 22 | A, B | Load a tool, then lose the internet | It still opens | 🟩 | 🟩 | Cue Sheet, Teleprompter, Show Timer, Learn and Equipment Lab reopen. The Console Spec Guide now does too (Q-028) |
-| 23 | D | Decide on Dave and send a brief | Proof of work, then a simple form | 🟨 | 🟨 | Home has a prefilled email link and a phone number. No form or work samples (Q-027) |
+| 23 | D | Decide on Dave and send a brief | Proof of work, then a simple form | 🟨 | 🟩 | Contact has a short brief form that opens the visitor's email app or copies the text, beside links to production experience, a rehearsal review, a projection study and Field Notes (Q-027) |
 | 24 | A, B | Buy the $12 Field Kit | Payment, then the files | 🟨 | 🟨 | The page and payment link open. No purchase has been made, so payment and delivery are unproven |
 
 ## The check that proves each journey
@@ -110,10 +110,10 @@ Journeys 3, 4, 8, 10, 15, 16, 17, 18 and 20 moved to 🟩. Nothing moved down.
 | 20 | Part | `scripts/av_search_share.test.mjs` | Holds the 11 phrases, not every everyday word |
 | 21 | Full | `npm run test:learn-browser` and `npm run test:equipment-lab-browser` | |
 | 22 | Part | `npm run test:av-workspace` and `scripts/av_show_site.test.mjs` | LED calculator, Throwline and the console. The tools named in journey 22: none |
-| 23 | None | none | |
+| 23 | Full | `npm run test:av-home-browser` | The form and links. Not checked: an email arriving |
 | 24 | None | none | `scripts/field_kit_launch.test.mjs` guards the link and page rules. `npm run smoke:field-kit-checkout` is run by hand and never buys |
 
-Twelve journeys have full proof, seven have part and five have none.
+Thirteen journeys have full proof, seven have part and four have none.
 
 ## Limits
 

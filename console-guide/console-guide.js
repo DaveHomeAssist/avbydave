@@ -90,6 +90,13 @@
         s.setAttribute('aria-label', 'Spec source for ' + r.model + ' (opens in a new tab)');
         links.appendChild(s);
       }
+      if (r.lab) {
+        var m = el('a', null, r.lab.label);
+        m.href = '../equipment-lab/?equipment=' + encodeURIComponent(r.lab.id);
+        m.title = 'Opens Equipment Lab: ' + r.lab.note;
+        m.setAttribute('aria-label', r.lab.label + ' in Equipment Lab, ' + r.lab.note);
+        links.appendChild(m);
+      }
       var extra = Object.keys(r.fieldSources || {});
       if (extra.length) {
         var fs = safeUrl(r.fieldSources[extra[0]]);
