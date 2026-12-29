@@ -305,14 +305,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Each doc path that avbydave files mention resolves here or links to its real location.
   - `notes:` av-console, av-suite-consolidation-stage0, av-suite-shell, av-workspace, fmp-model-catalog-contract, gear-reference-contract, kb-contract, launch/README, launch/analytics, launch/checkout, launch/email, teleprompter-remote, throwline-catalog-contract. Done Dec 29: 12 docs copied here and maintained here; fmp-model-catalog-contract is a pointer to system-by-dave, where the FMP models live. Links inside them that stayed behind point to system-by-dave on GitHub.
 
-- [ ] **Q-032** — (P2) Correct `CLAUDE.md` in `system-by-dave`
-  - `status:` `claimed`
+- [x] **Q-032** — (P2) Correct `CLAUDE.md` in `system-by-dave`
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T07:47:27-05:00`
   - `lease_until:` `2026-12-29T09:47:27-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `system-by-dave@a7b73d18`
   - `done_when:` It no longer describes AV source that moved to avbydave on Dec 15, and points here instead.
-  - `notes:` File is in Matrix's lane; coordinate there.
+  - `notes:` File is in Matrix's lane; coordinate there. Done Dec 29: CLAUDE.md there points here, and the documents that moved carry a superseded note.
 
 - [x] **Q-033** — (P2) Fill the TBD fields in `catalog.project.json`
   - `status:` `done`
@@ -324,13 +324,13 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Take facts from this queue and the docs; do not invent any. Done Dec 29. Hardware requirements say Not measured, because nobody has measured them.
 
 - [ ] **Q-034** — (P2) Mark the September spec and UX audit as superseded
-  - `status:` `claimed`
-  - `claimed_by:` `claude:av-by-dave-thread`
-  - `claimed_at:` `2026-12-29T07:47:30-05:00`
-  - `lease_until:` `2026-12-29T09:47:30-05:00`
-  - `branch_or_pr:` `none`
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `system-by-dave@a7b73d18`
   - `done_when:` The September consolidation spec in `system-by-dave` and the September UX and screenflow audit in Notion each open with a superseded note naming the current source.
-  - `notes:` Both predate the current console.
+  - `notes:` Both predate the current console. Repository half done Dec 29. Left: the superseded note on the Notion audit page, which needs Dave to say Notion may be edited.
 
 - [x] **Q-035** — (P2) Settle the two roadmaps
   - `status:` `done`
