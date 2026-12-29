@@ -90,16 +90,20 @@ test('a phone can repair the show-site cache, retain it through an interrupted u
   assert.equal(await page.locator('#ledProfileSelect option').count()>3,true);
   await context.setOffline(false);fail=false;
   await page.goto(base+'/av/?app=show-ops');
-  const upgraded=async()=>{
-    const keys=await caches.keys();
-    return keys.includes('sbd-av-suite-test-generation-2')&&!keys.includes('sbd-av-suite-test-generation-1');
-  };
   // The navigation above can start and finish this update before a watcher attaches,
-  // so ask for the update and wait for its result: the new cache alone. A failed
-  // install never reaches that state and times out below.
-  if (!(await page.evaluate(upgraded))) await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update();});
-  await page.waitForFunction(upgraded,null,{timeout:45000});
-  await page.waitForFunction(async()=>(await navigator.serviceWorker.ready).active.state==='activated');
+  // so ask for the update and wait for its result: the new cache alone, served by an
+  // activated worker. A failed install never gets there. waitForFunction does not
+  // wait on an async check, so poll inside the page.
+  assert.equal(await page.evaluate(async()=>{
+    const registration=await navigator.serviceWorker.getRegistration();
+    const done=async()=>{
+      const keys=await caches.keys();
+      return keys.includes('sbd-av-suite-test-generation-2')&&!keys.includes('sbd-av-suite-test-generation-1')&&registration.active?.state==='activated';
+    };
+    if(!(await done())) await registration.update();
+    for(const deadline=Date.now()+45000;Date.now()<deadline;await new Promise(resolve=>setTimeout(resolve,50))) if(await done()) return true;
+    return false;
+  }),true,'the interrupted upgrade completes');
   await page.reload();
   await suiteTopic(page,'Show-site mode');
   await menu.getByRole('status').filter({hasText:full}).waitFor();
