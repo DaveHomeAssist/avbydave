@@ -5,8 +5,8 @@
   "tagline": "Browser-based show console, AV tools and field references for live-show crews.",
   "shortDescription": "AV by Dave (avbydave.com) is a set of browser tools for live event video, projection and show control. Its console at /av/ puts video, audio, show control, show ops, front office, shop, infrastructure, lighting and specialist tools in one workspace of resizable panels. The site also publishes free guides, including the Lighting Console Spec Guide and Learn explainers, and sells the Sync & Signal Field Kit as a $12 digital download.",
   "targetAudience": "Live-show AV crews working video, audio, lighting, projection and show control.",
-  "status": "TBD",
-  "version": "TBD",
+  "status": "Live",
+  "version": "1.0.0 in package.json. The site has no numbered releases: each change to main is published, and https://avbydave.com/source.json names the live commit.",
   "techStack": [
     "HTML, CSS and JavaScript",
     "TypeScript and React (Vite builds for the console panels and Equipment Lab)",
@@ -107,18 +107,18 @@
   ],
   "systemRequirements": {
     "minimum": {
-      "os": "TBD",
-      "cpu": "TBD",
-      "ram": "TBD",
-      "storage": "TBD",
+      "os": "Any that runs a current browser. No minimum version has been tested",
+      "cpu": "Not measured",
+      "ram": "Not measured",
+      "storage": "Not measured",
       "dependencies": "A web browser with JavaScript enabled (the console and Equipment Lab require JavaScript)"
     },
     "recommended": {
-      "os": "TBD",
-      "cpu": "TBD",
-      "ram": "TBD",
-      "storage": "TBD",
-      "dependencies": "TBD"
+      "os": "No recommendation. Automated checks run on Linux",
+      "cpu": "Not measured",
+      "ram": "Not measured",
+      "storage": "Not measured",
+      "dependencies": "A current Chromium browser, which the full browser checks use. WebKit has smoke checks only. A WebGL capable browser for the 3D views"
     }
   },
   "quickStart": [
@@ -144,45 +144,101 @@
   "roadmap": {
     "now": [
       {
-        "title": "TBD",
-        "status": "TBD",
-        "note": "TBD"
+        "title": "Clear the remaining user journey gaps",
+        "status": "In progress",
+        "note": "Tracked in QUEUE.md. docs/user-journeys.md lists 24 journeys, their status and the check that proves each."
       }
     ],
     "next": [
       {
-        "title": "TBD",
-        "status": "TBD",
-        "note": "TBD"
+        "title": "Walkthrough on a physical phone with a screen reader",
+        "status": "Waiting on a person with the devices",
+        "note": "Roadmap items 1, 44 and 48 (Q-006)."
+      },
+      {
+        "title": "Print proof and operator review of the Field Kit card packs",
+        "status": "Waiting on a physical print",
+        "note": "Roadmap item 43 (Q-007)."
       }
     ],
     "later": [
       {
-        "title": "TBD",
-        "status": "TBD",
-        "note": "TBD"
+        "title": "Teleprompter phone remote",
+        "status": "Built, not deployed",
+        "note": "The relay in apps/teleprompter-relay needs a host. The page does not offer the phone remote until then."
+      },
+      {
+        "title": "Work samples on the home page",
+        "status": "Waiting on material",
+        "note": "Q-027."
       }
     ]
   },
   "knownIssues": [
     {
-      "summary": "TBD",
-      "workaround": "TBD",
-      "severity": "TBD"
+      "summary": "The Teleprompter cannot be controlled from a phone, because no relay is deployed.",
+      "workaround": "Open the remote in a second window on the same computer.",
+      "severity": "Medium"
+    },
+    {
+      "summary": "A gig sample fills only Show Ops, not Audio or Video.",
+      "workaround": "Use Load example show in the console, which fills Show Ops, Audio and Video.",
+      "severity": "Low"
+    },
+    {
+      "summary": "A stage plot does not move into another tool by itself.",
+      "workaround": "Export it from StagePlotter and import the file.",
+      "severity": "Low"
+    },
+    {
+      "summary": "Saved work stays in one browser on one device.",
+      "workaround": "Export the whole show and restore the file on the other device.",
+      "severity": "Medium"
     }
   ],
   "changelog": [
     {
-      "version": "TBD",
-      "date": "TBD",
+      "version": "Unnumbered",
+      "date": "2026-12-29",
       "added": [
-        "TBD"
+        "Plain word search",
+        "Crew call sheet and calendar file in Show Ops",
+        "Edit, remove and show dates in Front Office",
+        "Clean print for every department"
       ],
       "changed": [
-        "TBD"
+        "Cue Sheet prints a table: 8 cues fit on one page",
+        "Small tool text raised to 12 px or larger"
       ],
       "fixed": [
-        "TBD"
+        "Cue Sheet tab labels no longer clip at mid widths",
+        "The lighting console guide opens offline"
+      ]
+    },
+    {
+      "version": "Unnumbered",
+      "date": "2026-12-28",
+      "added": [
+        "Whole show export and restore",
+        "Named shows",
+        "A linked example show inside the console"
+      ],
+      "changed": [
+        "Home links straight to Learn and the simple show tools"
+      ],
+      "fixed": [
+        "A restore that fails now leaves the saved show unchanged"
+      ]
+    },
+    {
+      "version": "Unnumbered",
+      "date": "2026-12-27",
+      "added": [],
+      "changed": [
+        "The export button names the open department"
+      ],
+      "fixed": [
+        "False \"changed in another tab\" banner on the Teleprompter"
       ]
     }
   ],
@@ -192,8 +248,8 @@
     "issuesUrl": "https://github.com/DaveHomeAssist/avbydave/issues"
   },
   "contributing": {
-    "summary": "TBD",
-    "url": "TBD"
+    "summary": "Outside contributions are not set up, and the source is not licensed for reuse. Report a problem through GitHub issues or the support email. Work in the repository follows AGENTS.md and the claim protocol.",
+    "url": "https://github.com/DaveHomeAssist/avbydave/blob/main/AGENTS.md"
   },
   "tags": [
     "AV",
@@ -205,5 +261,5 @@
     "web app",
     "offline"
   ],
-  "updatedAt": "2026-12-22"
+  "updatedAt": "2026-12-29"
 }
