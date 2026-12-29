@@ -40,10 +40,10 @@
   - `notes:` needs Dave: retire systembydave.com/demos/engineering-daily/ or keep dual-publishing, and identify outside Codex publisher task. 057 and 058 landed in both repos; both `release.json` identical (latest 058). Legacy files stay in place. Decided Dec 29, easy to change: keep publishing to both sites. Notes 056 to 064 landed in both repositories, and the systembydave.com copy names avbydave.com/blog/ as its canonical page.
 
 - [ ] **Q-004** — Notion status catch-up on `PRJ | AV by Dave` and `DB | AV by Dave | Issues`
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T08:43:34-05:00`
+  - `lease_until:` `2026-12-29T10:43:34-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` `PRJ | AV by Dave` roadmap line (46/50) and Issues rows still marked "Awaiting deploy confirmation" reflect the current state.
   - `notes:` Unblocked Dec 24: there is no Notion write hold. Dave never asked for one.
