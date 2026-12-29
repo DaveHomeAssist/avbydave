@@ -16,6 +16,7 @@ import { sanitizeView, type Panel, type PanelDef, type View as ConsoleView } fro
 import { createDraftSession, draftSnapshot, DRAFT_INDEX, readLayout, writeLayout, type DraftResult } from "../../shared/av-console/drafts";
 import { download, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
 import { applyImport, emptyDocument, LEGACY, loadDocument, parseDocument, Module, newRoute, Preview, previewImport, Route, routeGaps, sampleDocument, saveDocument, STORE, uid, VideoDocument } from "./model";
+import { printDoc } from "./print";
 
 /* Video panel pack (docs/av-suite-shell.md): signal flow, patch, inspector,
    live switcher panels, displays, cameras, playback, checks and the Project
@@ -307,7 +308,7 @@ export function useVideoPack(host: PackHost): Pack {
   const actions = <div className="history-actions" aria-label="Edit history"><button type="button" onClick={undoEdit} disabled={!history.past.length} title="Undo (⌘/Ctrl Z)">↶ Undo</button><button type="button" onClick={redoEdit} disabled={!history.future.length} title="Redo (⌘/Ctrl Shift Z)">↷ Redo</button></div>;
   return {
     id: "video", label: "Video", title: doc.title, summary: `${doc.routes.length} routes · ${doc.displays.length} destinations · ${doc.shots.length} shots · ${doc.cues.length} cues · ${dirty ? "Unsaved changes" : baseline.current ? "Saved in this browser" : "New plan"}`,
-    dirty, blocked: Boolean(initial.error), save, exportDoc, status: message, problem: problem || Object.values(recoveryProblems).some(Boolean), notify,
+    dirty, blocked: Boolean(initial.error), save, exportDoc, printDoc: () => printDoc(doc, controlCues), status: message, problem: problem || Object.values(recoveryProblems).some(Boolean), notify,
     recovery: { offer: draftOffer ? { at: draftOffer.at, baseline: draftOffer.baseline } : null, restore: restoreDraft, discard: discardDraft, errors: Object.values(recoveryProblems).filter(Boolean) },
     job: { id: doc.jobId ?? null, link: (job: JobRef | null) => update(job ? { ...doc, jobId: job.id, title: unnamed(doc.title) ? job.name : doc.title, meta: doc.meta.venue || !job.venue ? doc.meta : { ...doc.meta, venue: job.venue } } : unlinked(doc)) },
     render: renderPanel, dialogs, actions, quick, library, views, storeViews, layout: layoutPersist,

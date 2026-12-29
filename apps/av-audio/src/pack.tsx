@@ -7,6 +7,7 @@ import type { Panel, PanelDef, View } from "../../shared/av-console/layout";
 import { download, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
 import { useRecovery } from "./recovery";
 import { apply, blank, channelStatus, editChannel, fieldsFor, statusConflicts, INPUT_STATUSES, LEGACY, LINE_CHECK_STATUSES, load, newRow, PATCH_STATUSES, preview, save, SPEAKER_STATUSES, type AudioDoc } from "./model";
+import { printDoc } from "./print";
 
 /* Audio panel pack (docs/av-suite-shell.md): inputs, patch, line check,
    speakers and the Audio document with its legacy sheet imports. */
@@ -81,7 +82,7 @@ export function useAudioPack(host: PackHost): Pack {
   }
   return {
     id:"audio", label:"Audio", title: doc.title, summary:`${doc.channels.length} channels · ${doc.speakers.length} speaker zones`,
-    dirty, blocked, save: store, exportDoc: exportFile, status: message, problem, notify,
+    dirty, blocked, save: store, exportDoc: exportFile, printDoc: () => printDoc(doc), status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     layout: recovery.layout,
     job: { id: doc.jobId ?? null, link: (job: JobRef | null) => setDoc((d: AudioDoc) => job ? { ...d, jobId: job.id, title: unnamed(d.title) ? job.name : d.title } : unlinked(d)) },

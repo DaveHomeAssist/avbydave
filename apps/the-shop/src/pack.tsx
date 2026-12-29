@@ -6,6 +6,7 @@ import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
 import { KEY, SOURCES, PHASES, STATUSES, stageLegacy, assertFreshSourceRows, countPair, type ShopItem, type SourceKind } from '../../../the-shop/model.mjs';
 import { DEFAULT_VIEWS, LIBRARY, filterItems, loadPlan, normalizeItemEdit, parsePlan, quantityLabel, readinessNote, savePlan, shopCounts, type Plan } from './model';
+import { printDoc } from './print';
 import { useRecovery } from './recovery';
 
 /* The Shop panel pack (docs/av-suite-shell.md): the phase worklist, the item
@@ -156,7 +157,7 @@ export function useShopPack(host: PackHost): Pack {
   const { working, held, markedReady: ready, dispatchReady } = shopCounts(plan.items);
   return {
     id: 'shop', label: 'The Shop', title: plan.name, summary: `${plan.items.length} items · ${working} working · ${held} held / blocked · ${ready} marked ready · ${dispatchReady} dispatch ready`,
-    dirty, blocked: !editable, pending: formDirty, save: store, exportDoc: () => exportPlan(), status: message, problem, notify,
+    dirty, blocked: !editable, pending: formDirty, save: store, exportDoc: () => exportPlan(), printDoc: () => printDoc(plan), status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { if (editable) setPlan(p => ({ ...p, workspace: { version: 1, views: next } })); notify(editable ? text : 'Recover the saved plan before storing views.', !editable); },

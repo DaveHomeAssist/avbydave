@@ -4,6 +4,7 @@ import type { Panel, PanelDef, View } from "./layout";
 import type { PanelRender } from "./Workspace";
 import type { JobLink } from "./job";
 import type { IssueSource } from "./issues";
+import type { PrintSheet } from "./printSheet";
 
 /* Panel pack (docs/av-suite-shell.md). An application exposes everything its
    standalone page held except the workspace and page chrome: its document,
@@ -44,6 +45,8 @@ export type Pack = {
   pending?: boolean;
   save: () => void | Promise<void>;
   exportDoc: () => void;
+  /* The open document as a plain sheet for paper (printSheet.ts). The shell owns the Print button. */
+  printDoc?: () => PrintSheet;
   status: string;
   problem: boolean;
   /* Show a message in this pack's status line (the standalone host routes

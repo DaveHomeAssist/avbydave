@@ -6,6 +6,7 @@ import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
 import { KEY, SCHEMA, TYPES, legacyPreview, mergeLegacy, counts, issueFor, pullFromPlans, PULL_SOURCES, type Kind, type RecordRow, type PullPack, type PullSummary } from '../../../infrastructure/model.mjs';
 import { DEFAULT_VIEWS, LIBRARY, fieldValue, loadPlan, newRecord, parsePlan, savePlan, updateRecord, type Plan } from './model';
+import { printDoc } from './print';
 import { useRecovery } from './recovery';
 
 /* Infrastructure panel pack (docs/av-suite-shell.md): power, network and cable
@@ -166,7 +167,7 @@ export function useInfrastructurePack(host: PackHost): Pack {
   const dialogs = <dialog ref={modal} className="infra-dialog" aria-label="Import source" onCancel={event => { event.preventDefault(); closeImport(); }}><header><h2>{purpose === 'backup' ? 'Restore backup' : 'Review source'}</h2><button aria-label="Close import" onClick={closeImport}>Close</button></header><div className="infra-import-body" data-web2-scroll><p>{purpose === 'backup' ? 'Choose an Infrastructure JSON backup. Preview before replacing working records.' : 'Choose a Power Plan, Network Plan or Cable Plan JSON export.'}</p><label>Import JSON<input id="infraImportFile" type="file" accept=".json,application/json" onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void readFile(file); }} /></label><div id="infraImportPreview" role="status"><p>{previewMessage}</p>{pending && <ul>{pending.plan.records.slice(pending.replacement ? 0 : plan.records.length).map((row, index) => <li key={index}><strong>{row.name.trim() || 'Unnamed record'}</strong><span>{TYPES[row.type].title} · {row.status}</span></li>)}</ul>}</div></div><button id="infraConfirmImport" className="primary" disabled={!pending} onClick={confirmImport}>Apply preview</button></dialog>;
   return {
     id: 'infrastructure', label: 'Power, Network & Cable', title: plan.name, summary: `${summary.total} records · ${summary.ready} marked ready · ${summary.issues} issues`,
-    dirty, blocked: !editable, save: store, exportDoc: () => exportPlan(), status: message, problem, notify,
+    dirty, blocked: !editable, save: store, exportDoc: () => exportPlan(), printDoc: () => printDoc(plan), status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { if (editable) setPlan(p => ({ ...p, workspace: { version: 1, views: next } })); notify(editable ? text : 'Recover the saved plan before storing views.', !editable); },

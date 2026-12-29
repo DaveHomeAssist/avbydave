@@ -6,6 +6,7 @@ import { download, errorText, showContext, type Pack, type PackDef, type PackHos
 import { KEY, ADVANCE_KEY, STAGES, emptyDocument, addClient, addVenue, addJob, updateJob, editClient, editVenue, editJob, jobsFor, removeClient, removeVenue, removeJob, parseShowAdvance, alreadyImportedAdvance, appendShowAdvance, type Advance, type Binding, type Client, type Job, type Venue } from '../../../front-office/model.mjs';
 import { plansLinkedTo } from '../../shared/av-console/job';
 import { DEFAULT_VIEWS, LIBRARY, loadPlan, parsePlan, savePlan, type Plan } from './model';
+import { printDoc } from './print';
 import { useRecovery } from './recovery';
 
 /* Front Office panel pack (docs/av-suite-shell.md): jobs, clients, venues,
@@ -272,7 +273,7 @@ export function useFrontOfficePack(host: PackHost): Pack {
     </div><button id="officeConfirmImport" className="primary" disabled={!preview} onClick={confirmImport}>Apply preview</button></dialog>;
   return {
     id: 'front-office', label: 'Front Office', title: `${plan.jobs.length} jobs`, summary: `${plan.jobs.length} jobs · ${plan.clients.length} clients · ${plan.venues.length} venues`,
-    dirty, blocked: !editable, pending: pendingForms, save: store, exportDoc: () => exportPlan(), status: message, problem, notify,
+    dirty, blocked: !editable, pending: pendingForms, save: store, exportDoc: () => exportPlan(), printDoc: () => printDoc(plan), status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { if (editable) setPlan(p => ({ ...p, workspace: { version: 1, views: next } })); notify(editable ? text : 'Recover the saved document before storing views.', !editable); },

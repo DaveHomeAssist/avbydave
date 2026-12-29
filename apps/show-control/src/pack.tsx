@@ -6,6 +6,7 @@ import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
 import { CUE_KEY, STORE, emptyRun, fromCueSheet, cueForgeLists, fromCueForge, keepCueIds, logEvent, cueState, calledCount, type CallingSource } from '../../../show-control/model.mjs';
 import { DEFAULT_VIEWS, LIBRARY, loadRun, parseRun, retainWorkspace, saveRun, type CallingRun } from './model';
+import { printDoc } from './print';
 import { useRecovery } from './recovery';
 
 /* Show Control panel pack (docs/av-suite-shell.md): the calling desk (On Deck,
@@ -150,7 +151,7 @@ export function useShowControlPack(host: PackHost): Pack {
   </dialog>;
   return {
     id: 'show-control', label: 'Show Control', title: run.title, summary: `${impact(run, false)} · ${run.held ? 'HOLD — resume before Go' : 'Human call log only'}`,
-    dirty, blocked, save: store, exportDoc: exportRun, status: message, problem, notify,
+    dirty, blocked, save: store, exportDoc: exportRun, printDoc: () => printDoc(run), status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { if (!blocked) setRun(r => ({ ...r, workspace: { version: 1, views: next } })); notify(blocked ? 'Recover the saved run before storing views.' : text, blocked); },

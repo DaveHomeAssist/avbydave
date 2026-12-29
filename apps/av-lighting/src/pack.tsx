@@ -6,6 +6,7 @@ import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
 import { KEY, FIELDS, STATUSES, MAX_IMPORT_BYTES, PLOTFORGE_KIND, blank, fixture, fromPlotForge, conflicts, hasConflict, footprintOf, unknownFootprint, type Field } from '../../../av-lighting/model.mjs';
 import { DEFAULT_VIEWS, LIBRARY, loadPlan, parsePlan, savePlan, type Plan } from './model';
+import { printDoc } from './print';
 import { useRecovery } from './recovery';
 
 /* Lighting panel pack (docs/av-suite-shell.md): fixture records, focus and the
@@ -154,7 +155,7 @@ export function useLightingPack(host: PackHost): Pack {
   const issues = plan.items.filter(row => row.status === 'issue' || hasConflict(row, conflictMap)).length;
   return {
     id: 'lighting', label: 'Lighting', title: plan.meta.showName, summary: `${plan.items.length} fixtures · ${ready} ready · ${issues} issues · ${duplicates} patch conflicts`,
-    dirty, blocked: !editable, save: store, exportDoc: () => exportPlan(), status: message, problem, notify,
+    dirty, blocked: !editable, save: store, exportDoc: () => exportPlan(), printDoc: () => printDoc(plan), status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { if (editable) setPlan(p => ({ ...p, workspace: { version: 1, views: next } })); notify(editable ? text : 'Recover the saved plan before storing views.', !editable); },

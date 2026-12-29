@@ -6,6 +6,7 @@ import type { Panel, View } from "../../shared/av-console/layout";
 import { download, errorText, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
 import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, taskBlocker, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview, type CallDetails } from "../../../show-ops/model.mjs";
 import { DEFAULT_VIEWS, LIBRARY, loadDocument, parseDocument, preserveWorkspace, saveDocument, type ShowDocument } from "./model";
+import { printDoc } from "./print";
 import { useTechRider } from "./TechRider";
 import { GigChecklist } from "./GigChecklist";
 import { GigTemplatePicker } from "./GigTemplatePicker";
@@ -195,7 +196,7 @@ export function useShowOpsPack(host: PackHost): Pack {
   }
   return {
     id: "show-ops", label: "Show Ops", title: doc.show || "Untitled show", summary: `${doc.date || "No date"} · ${open.rooms.length} rooms to check · ${open.crew.length} crew not released · ${open.tasks.length} tasks open`,
-    dirty, blocked, save: store, exportDoc: () => { download("show-ops-backup.json", JSON.stringify(doc, null, 2)); notify("Backup exported."); }, status: message, problem, notify,
+    dirty, blocked, save: store, exportDoc: () => { download("show-ops-backup.json", JSON.stringify(doc, null, 2)); notify("Backup exported."); }, printDoc: () => printDoc(doc), status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     render, quick: LIBRARY.map(panel => ({ type: panel.type, label: panel.name })), library: LIBRARY, views,
     storeViews: (next: View[], text: string) => { setDoc(d => ({ ...d, workspace: { version: 1, views: next } })); notify(text); },
