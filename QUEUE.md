@@ -397,6 +397,15 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` An invented show with every department restores to an independent expected state, and damaged, cut off or unsupported files and failed writes leave the saved show unchanged.
   - `notes:` Done Dec 28 2026 by claude:av-by-dave-thread in `5658060047efea5615eef9c296765ea1ab954c58`; Deploy Pages run 52237617122, live `sourceCommit` matches. Defect found and fixed: when storage filled up during a restore, the undo could fail and leave departments mixed, or leave the named show out of step. `restoreActiveShow` now changes both or neither. Tests: `apps/av-suite/src/showRestore.test.ts` (all departments, cut off, damaged, unsupported, full storage) and `test:av-whole-show-browser`. Not covered: the similar undo in `applyRecords`, used when switching shows.
 
+- [ ] **Q-042** — (P2) Cue Sheet tab labels clip at mid widths
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:tally`
+  - `claimed_at:` `2026-12-29T01:50:00-05:00`
+  - `lease_until:` `2026-12-29T05:50:00-05:00`
+  - `branch_or_pr:` `none`
+  - `done_when:` On `/cue-sheet.html` no tab label (e.g. "Connections") is clipped or overlapped from 1001 to 1279 px wide, tab height stays 44 px, and a browser check asserts it.
+  - `notes:` From Dave's Dec 29 screenshot. Tabs share the row equally (`css/av-viewport.css:5`, `flex:1; min-width:0`) so "Connections" needs 101 px but gets 77 px at 1015 px. Not in scope: theme (screenshot matched a saved `light` preference; default is dark and correct), the small left shift in the screenshot (did not reproduce), under-12 px labels (Q-028).
+
 ## Held / later (not in this window unless Dave lifts the hold)
 - Signal Path course (hold).
 - Field Kit $12 launch (hold, pending signed-out Drive access). Checked Dec 23 2026 by claude:mickey: checkout is live at $12, and the download folder opens signed out with all 7 files, so that condition is met.
