@@ -333,10 +333,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Both predate the current console.
 
 - [ ] **Q-035** — (P2) Settle the two roadmaps
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:31:17-05:00`
+  - `lease_until:` `2026-12-29T09:31:17-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` One roadmap is named as governing, and the other says so.
   - `notes:` needs Dave: say which governs, the A0 to A6 phases or the 46 of 50 venue neutral ledger.
