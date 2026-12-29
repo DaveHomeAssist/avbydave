@@ -315,10 +315,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` File is in Matrix's lane; coordinate there.
 
 - [ ] **Q-033** — (P2) Fill the TBD fields in `catalog.project.json`
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:30:08-05:00`
+  - `lease_until:` `2026-12-29T09:30:08-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Roadmap, known issues, changelog and status hold current facts with no TBD left, or an unknown is stated plainly.
   - `notes:` Take facts from this queue and the docs; do not invent any.
