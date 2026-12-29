@@ -1,6 +1,6 @@
 # AV by Dave launch: frame-sync demo
 
-> Moved here from `DaveHomeAssist/system-by-dave` on 2026-12-29 with the AV by Dave source. This copy is the maintained one. Links to `system-by-dave` point to files that stayed there. Dated passages describe the site as it was on their date.
+> Moved here from `DaveHomeAssist/system-by-dave` on 2026-12-29 with the AV by Dave source. This copy is the maintained one for the Field Kit. The demo, email and Reel parts are maintained in `system-by-dave`. Links to `system-by-dave` point to files that stayed there. Dated passages describe the site as it was on their date.
 
 The reversible, on-site parts of the frame-sync Reel launch (launch brief §2–§6).
 Analytics and the email form stay off. Field Kit checkout is open; the switch
