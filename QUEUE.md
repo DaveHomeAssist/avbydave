@@ -232,10 +232,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Done Dec 28 2026 by claude:av-by-dave-thread in `ac1ce613a6c6f7f7e76a7a26d26e365daae10226`; Deploy Pages run 52415699076 passed and all 11 phrases were read back live. Everyday words live in `data/av-search-plain-words.json`; run `npm run sync:av-search` after editing it. Where no tool exists (invoice, livestream, inventory, crew calendar) the result says what the page does not do. `scripts/av_search_share.test.mjs` holds the list. Journeys 14 and 20 updated in `docs/user-journeys.md`.
 
 - [ ] **Q-024** — (P2) Add edit, remove and dates in Front Office
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T02:01:00-05:00`
+  - `lease_until:` `2026-12-29T04:01:00-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Clients, venues and jobs can be edited and removed, removing a linked record warns first, jobs have a date, older files still import, and tests cover it.
   - `notes:` Today records can only be added; job updates work.
