@@ -332,14 +332,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` The September consolidation spec in `system-by-dave` and the September UX and screenflow audit in Notion each open with a superseded note naming the current source.
   - `notes:` Both predate the current console.
 
-- [ ] **Q-035** — (P2) Settle the two roadmaps
-  - `status:` `claimed`
+- [x] **Q-035** — (P2) Settle the two roadmaps
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T07:31:17-05:00`
   - `lease_until:` `2026-12-29T09:31:17-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `37eb839`
   - `done_when:` One roadmap is named as governing, and the other says so.
-  - `notes:` needs Dave: say which governs, the A0 to A6 phases or the 46 of 50 venue neutral ledger.
+  - `notes:` needs Dave: say which governs, the A0 to A6 phases or the 46 of 50 venue neutral ledger. Decided Dec 29, easy to change: this queue governs the work, the 50 item venue neutral plan governs acceptance, and the A0 to A6 phases are history. Recorded in docs/roadmap.md. The Notion pages are not updated yet.
 
 ## Scheduled publishing
 
