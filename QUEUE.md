@@ -156,10 +156,10 @@
   - `notes:` Requested by Dave Dec 23 2026 (ship the top unblocked revenue move). Done Dec 23 2026 by claude:mickey in `3bf1db5f193e11233585e0bc523ebbec362c8809`; Deploy Pages 51468592585 green (10 of 10 jobs), live `sourceCommit` matches. Read back live 7:17 PM ET at 1440x900 and 390x844: four previews loaded, 14-day refund line shown, both Buy buttons go to the same Stripe link, price $12, no page errors. All four Learn cards live with their pictures loaded. `npm run smoke:field-kit-checkout` PASS. Live `js/sbd-events.js` and `js/sbd-launch-config.js` match `ce9e647` byte for byte. Follow-up `2d6820a360e3054bdc1126506938da114c36f7e5`: the Buy, download and Console Guide buttons had near-black text on dark green in light mode (2.9:1, older than this item); they now use `--av-brand-ink`, 6.24:1 read back live 8:20 PM ET, and `probe:field-kit` checks it. Its Deploy Pages run 51471985378 passed on attempt 2; attempt 1 hung in "Install browsers" until the 30-minute limit. No test purchase was made. `test:av-accessibility` keyboard journey fails on Mickey with or without this change; it passed in CI.
 
 - [ ] **Q-015** — Held-for-Dave backlog rows
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:48:07-05:00`
+  - `lease_until:` `2026-12-29T09:48:07-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Dave decides each row: PixelForge domain ownership (GitHub PixelForge #92), production error collection (DIAG-1), beehiiv subscribe URL, DMARC/CAA/security.txt (registrar access), rollback runbook/required checks on main (branch protection approval).
   - `notes:` No action until Dave decides. Analytics row stays as is (never remove analytics; analytics decisions are Dave's).
