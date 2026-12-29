@@ -259,10 +259,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24. Done Dec 29 at 1689645, live. Eight departments have a Print button in the header and Menu that opens a plain sheet (`apps/shared/av-console/printSheet.ts`, each pack's `src/print.ts`). Cue Sheet prints 8 cues on one landscape page. Proven by `npm run test:av-print-browser` in run 52513241083.
 
 - [ ] **Q-027** — (P2) Link Learn and the simple tools from home, add work samples and a brief form
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:32:03-05:00`
+  - `lease_until:` `2026-12-29T09:32:03-05:00`
   - `branch_or_pr:` `#33` (merged as `e3c759c` for the links slice)
   - `done_when:` Home links directly to Learn, Teleprompter, Show Timer, Cue Sheet and StagePlotter; work samples and a show brief form are live.
   - `notes:` Links slice shipped Dec 28 by grokbot:tally: `e3c759c`, Deploy Pages run 52394355350 10/10 green, live `source.json` = e3c759c; home Tools section links `/learn/`, `/teleprompter.html`, `/show-timer.html`, `/cue-sheet.html`, `/stage-plot.html`, all verified 200 on desktop 1440x900 and mobile 390x844. Remaining work samples and brief form stay blocked on Dave: which work samples to show, and where submitted briefs go. Do not mark done until those ship.
