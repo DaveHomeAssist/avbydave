@@ -250,10 +250,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Shipped in `c3903e4` and live 2026-12-29 at `2c991f8` ([run](https://github.com/DaveHomeAssist/avbydave/actions/runs/52491371760), all jobs passed; `source.json` read back). Contract: `docs/crew-call-sheet.md`. The first run failed on a timing race in `scripts/av_show_site.test.mjs`, fixed in `2c991f8`.
 
 - [ ] **Q-026** — (P2) Add clean print to every pack and shorten the Cue Sheet print
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T06:30:50-05:00`
+  - `lease_until:` `2026-12-29T08:30:50-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Audio, Video, Lighting, Infrastructure, The Shop, Show Control and Front Office each have a Print button whose output has no app controls, and an 8 cue Cue Sheet prints on two pages or fewer.
   - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24.
