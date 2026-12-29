@@ -418,10 +418,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 - Capacity/ownership: no capacity stated in any source; the two-week fit is an estimate. Ownership: Tally for avbydave.com; Sentinel for the Vite patch; Matrix for `system-by-dave` files; the Field Notes publisher is an outside Codex task.
 
 - [ ] **Q-043** — (P1) Changing the open show must change everything or nothing
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:43:52-05:00`
+  - `lease_until:` `2026-12-29T09:43:52-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` When browser storage fails while switching, creating or duplicating a named show, the saved departments, drafts and show list are exactly as they were, proven by a test that fails every write in turn.
   - `notes:` Found while closing Q-040. Before the fix, a failed switch left the list pointing at the new show with the old show's departments loaded, and the next sync could overwrite the new show.
