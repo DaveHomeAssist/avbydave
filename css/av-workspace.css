@@ -19,7 +19,7 @@ html[data-av-workspace] body{margin:0;padding:var(--av-safe-top) var(--av-safe-r
 .av-page-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--av-gap);min-width:0}
 .av-page-nav button{flex:none;min-height:var(--av-touch);min-width:var(--av-touch);font:inherit;color:inherit;background:var(--av-surface,var(--case));border:1px solid var(--av-line,var(--line));border-radius:4px;padding:4px 12px}
 .av-page-nav output{min-width:0;font-size:12px;text-align:center;color:var(--av-text,var(--chalk))}
-.av-offline-status{font-size:11px;line-height:1.3;color:var(--av-text,var(--chalk))}
+.av-offline-status{font-size:12px;line-height:1.3;color:var(--av-text,var(--chalk))}
 
 .av-page-content .grp>div:has(>input),.av-page-content .grp>div:has(>select){display:inline-block;vertical-align:top;width:100%;break-inside:avoid}
 

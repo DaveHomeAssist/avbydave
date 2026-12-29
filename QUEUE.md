@@ -249,14 +249,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Crew entries have a call time field, the printed page is a call sheet with show name, times, roles and contacts, and an .ics file downloads.
   - `notes:` Shipped in `c3903e4` and live 2026-12-29 at `2c991f8` ([run](https://github.com/DaveHomeAssist/avbydave/actions/runs/52491371760), all jobs passed; `source.json` read back). Contract: `docs/crew-call-sheet.md`. The first run failed on a timing race in `scripts/av_show_site.test.mjs`, fixed in `2c991f8`.
 
-- [ ] **Q-026** — (P2) Add clean print to every pack and shorten the Cue Sheet print
-  - `status:` `claimed`
+- [x] **Q-026** — (P2) Add clean print to every pack and shorten the Cue Sheet print
+  - `status:` `done`
   - `claimed_by:` `claude:av-by-dave-thread`
   - `claimed_at:` `2026-12-29T06:30:50-05:00`
   - `lease_until:` `2026-12-29T08:30:50-05:00`
-  - `branch_or_pr:` `none`
+  - `branch_or_pr:` `1689645`
   - `done_when:` Audio, Video, Lighting, Infrastructure, The Shop, Show Control and Front Office each have a Print button whose output has no app controls, and an 8 cue Cue Sheet prints on two pages or fewer.
-  - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24.
+  - `notes:` Cue Sheet gave 12 pages for 8 cues at default Chromium PDF settings on Dec 24. Done Dec 29 at 1689645, live. Eight departments have a Print button in the header and Menu that opens a plain sheet (`apps/shared/av-console/printSheet.ts`, each pack's `src/print.ts`). Cue Sheet prints 8 cues on one landscape page. Proven by `npm run test:av-print-browser` in run 52513241083.
 
 - [ ] **Q-027** — (P2) Link Learn and the simple tools from home, add work samples and a brief form
   - `status:` `blocked`

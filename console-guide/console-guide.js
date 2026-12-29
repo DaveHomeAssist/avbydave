@@ -131,6 +131,9 @@
   }
   function reset() { setTimeout(function () { legacy.checked = true; wings.checked = true; render(); }, 0); }
 
+  // One visit is enough to open this guide later without a connection.
+  if (window.AVOffline) window.addEventListener('load', function () { window.AVOffline.prepare(); });
+
   fetch('consoles.json', { credentials: 'same-origin' })
     .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
     .then(function (data) {

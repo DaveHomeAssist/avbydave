@@ -34,21 +34,21 @@
 .led-wall-preview:not(.has-3d) canvas{display:none}
 .led-wall-preview canvas:active{cursor:grabbing}
 .led-wall-preview canvas:focus-visible{outline:2px solid var(--av-focus);outline-offset:-3px}
-.led-viewer-hint{margin:0;color:var(--av-muted);font-size:11px;line-height:1.35}
+.led-viewer-hint{margin:0;color:var(--av-muted);font-size:12px;line-height:1.35}
 .led-cabinet-inspector{padding:0 8px;border:1px solid #4b5870;border-radius:8px;background:#111b2a}
-.led-cabinet-inspector summary{display:flex;align-items:center;min-height:44px;color:#e5e9f2;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer}
+.led-cabinet-inspector summary{display:flex;align-items:center;min-height:44px;color:#e5e9f2;font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer}
 .led-cabinet-inspector summary:focus-visible{outline:2px solid var(--av-focus);outline-offset:2px}
 .led-cabinet-inspector[open]{padding-bottom:8px}
 .led-cabinet-inspector[open] .led-cabinet-coordinates{margin-bottom:6px}
 .led-cabinet-coordinates{display:flex;flex-wrap:wrap;gap:6px}
-.led-cabinet-coordinates label{display:flex;align-items:center;gap:5px;color:#d5dde7;font-family:var(--mono);font-size:10px}
+.led-cabinet-coordinates label{display:flex;align-items:center;gap:5px;color:#d5dde7;font-family:var(--mono);font-size:12px}
 .led-cabinet-coordinates input{width:58px;min-height:44px;padding:5px;border:1px solid #63718a;border-radius:5px;background:#1c2839;color:#fff}
 .led-cabinet-coordinates input:focus-visible{outline:2px solid var(--av-focus);outline-offset:2px}
-.led-cabinet-inspector p{margin:0;color:#e5e9f2;font-size:11px;line-height:1.35}
+.led-cabinet-inspector p{margin:0;color:#e5e9f2;font-size:12px;line-height:1.35}
 .led-chain-list{grid-column:1/-1;display:grid;gap:5px;max-height:190px;margin:0;padding:0;overflow-y:auto;list-style:none}
-.led-chain-list button{width:100%;min-height:44px;text-align:left;font-family:var(--mono);font-size:11px}
+.led-chain-list button{width:100%;min-height:44px;text-align:left;font-family:var(--mono);font-size:12px}
 .led-chain-list button:focus-visible{outline:2px solid var(--av-focus);outline-offset:2px}
-.led-chain-list-note{grid-column:1/-1;margin:0;color:var(--av-muted);font-size:11px}
+.led-chain-list-note{grid-column:1/-1;margin:0;color:var(--av-muted);font-size:12px}
 
 /* Shared shell primitives with the LED product's existing palette and state. */
 html[data-av-workspace=led] body{display:flex;flex-direction:column}
@@ -59,10 +59,10 @@ html[data-av-workspace=led] .brand{min-height:44px;min-width:44px}
 html[data-av-workspace=led] .brand-text span,html[data-av-workspace=led] .brand-mark{display:none}
 html[data-av-workspace=led] .brand-text strong{font-size:13px}
 html[data-av-workspace=led] .top-actions{display:flex;gap:4px;flex-wrap:nowrap}
-html[data-av-workspace=led] .top-link{min-height:44px;display:flex;align-items:center;font-size:11px}
+html[data-av-workspace=led] .top-link{min-height:44px;display:flex;align-items:center;font-size:12px}
 html[data-av-workspace=led] .top-link:first-child{display:none}
 html[data-av-workspace=led] main{display:flex;flex:1;flex-direction:column;min-height:0;width:100%;max-width:none;padding:4px 8px;gap:4px}
-html[data-av-workspace=led] .led-page-status{flex-direction:row;flex-wrap:nowrap;align-items:center;flex:none;min-height:18px;margin:0;padding:0;font-size:11px;display:flex;gap:8px}
+html[data-av-workspace=led] .led-page-status{flex-direction:row;flex-wrap:nowrap;align-items:center;flex:none;min-height:18px;margin:0;padding:0;font-size:12px;display:flex;gap:8px}
 html[data-av-workspace=led] #actionStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-av-workspace=led] .led-suite:not([data-active-section]){visibility:hidden}
 html[data-av-workspace=led] .led-suite{flex:1;display:grid;min-height:0;min-width:0;overflow:hidden;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:8px;padding:8px}
@@ -85,18 +85,18 @@ html[data-av-workspace=led] .field label{font-size:12px;line-height:1.3;margin-b
 html[data-av-workspace=led] .field input,html[data-av-workspace=led] .field select{min-height:44px;padding:6px}
 html[data-av-workspace=led] .led-result-strip{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;gap:4px;overflow:hidden;margin:0;padding:0}
 html[data-av-workspace=led] .led-result{padding:4px;min-width:0;min-height:0;border:0}
-html[data-av-workspace=led] .led-result span{font-size:10px;margin:0}
+html[data-av-workspace=led] .led-result span{font-size:12px;margin:0}
 html[data-av-workspace=led] .led-result strong{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
-html[data-av-workspace=led] .led-result small{font-size:10px;margin:0;line-height:1.2}
+html[data-av-workspace=led] .led-result small{font-size:12px;margin:0;line-height:1.2}
 html[data-av-workspace=led] .led-section-nav{grid-row:3;grid-column:1/-1;position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--av-touch),1fr));grid-auto-rows:var(--av-touch);gap:2px;padding:0;overflow:hidden;background:var(--av-surface)}
-html[data-av-workspace=led] .led-section-nav button{min-width:44px;min-height:44px;font-size:11px;padding:4px}
+html[data-av-workspace=led] .led-section-nav button{min-width:44px;min-height:44px;font-size:12px;padding:4px}
 html[data-av-workspace=led] .led-section-nav [aria-current]{background:var(--av-accent-soft);color:var(--av-accent-strong);border-color:var(--av-accent)}
 html[data-av-workspace=led] .led-detail-grid{display:block;min-height:0;padding:0;overflow:visible}
 html[data-av-workspace=led] .led-detail{margin-bottom:8px}
 html[data-av-workspace=led] .led-disclaimer{margin:0;padding:8px;font-size:12px}
 html[data-av-workspace=led] .sbd-nav{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:4px;padding:4px;left:var(--av-safe-left);right:var(--av-safe-right);bottom:var(--av-safe-bottom);max-height:none}
-html[data-av-workspace=led] .sbd-nav a{min-height:44px;min-width:44px;font-size:10px;padding:4px;justify-content:center}
-html[data-av-workspace=led] .sbd-nav a .sbd-nav-label{font-size:10px}
+html[data-av-workspace=led] .sbd-nav a{min-height:44px;min-width:44px;font-size:12px;padding:4px;justify-content:center}
+html[data-av-workspace=led] .sbd-nav a .sbd-nav-label{font-size:12px}
 html[data-av-workspace=led][data-workspace-shape=stack] .led-suite{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(100px,.65fr) minmax(0,1fr) auto auto}
 html[data-av-workspace=led][data-workspace-shape=stack] .led-stage{grid-column:1;grid-row:1;grid-template-columns:minmax(0,1fr) 90px;grid-template-rows:minmax(0,1fr);padding:4px}
 html[data-av-workspace=led][data-workspace-shape=stack] .led-stage-data{align-content:center}
@@ -114,17 +114,19 @@ html[data-av-workspace=led] .sbd-nav .sbd-nav-dept,html[data-av-workspace=led] .
 html[data-av-workspace=led] .led-result small{display:none}
 html[data-av-workspace=led] .led-result{min-height:40px}
 html[data-av-workspace=led] .led-result{background:var(--av-surface)}
-html[data-av-workspace=led] .av-page-nav output{font-size:11px;max-width:50%;line-height:1.1}
+html[data-av-workspace=led] .av-page-nav output{font-size:12px;max-width:50%;line-height:1.1}
 html[data-av-workspace=led] .led-suite[data-active-section=ledPreviewView] .led-stage{grid-column:1/-1;grid-row:1/3}
 html[data-av-workspace=led] .led-suite[data-active-section=ledPreviewView] .led-editor{display:none}
 html[data-av-workspace=led][data-workspace-shape=wide] .led-suite[data-active-section=ledPreviewView] .led-stage{grid-row:1}
 html[data-av-workspace=led][data-workspace-short=true] .led-suite[data-active-section=ledPreviewView] .led-stage{display:grid;grid-column:2;grid-row:1}
-html[data-av-workspace=led] .brand-text .planning-label{display:block;font-size:10px}
+html[data-av-workspace=led] .brand-text .planning-label{display:block;font-size:12px}
 html[data-av-workspace=led] #ledPowerResult small{display:block}
-html[data-av-workspace=led][data-workspace-short=true][data-workspace-shape=stack] .led-result-strip{grid-template-columns:minmax(0,1fr)}
-html[data-av-workspace=led][data-workspace-short=true][data-workspace-shape=stack] .led-result{padding:2px;min-height:0}
-html[data-av-workspace=led][data-workspace-short=true][data-workspace-shape=stack] .led-result strong{font-size:12px;line-height:1.1}
-html[data-av-workspace=led][data-workspace-short=true][data-workspace-shape=stack] .led-result span{line-height:1.1}
+html[data-av-workspace=led][data-workspace-short=true][data-workspace-shape=stack] .led-result-strip{grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:0}
+html[data-av-workspace=led][data-workspace-short=true][data-workspace-shape=stack] .led-result{padding:3px 2px 0;min-height:0}
+html[data-av-workspace=led][data-workspace-short=true][data-workspace-shape=stack] .led-result strong{font-family:var(--av-font-ui);font-size:12px;line-height:1.1}
+html[data-av-workspace=led][data-workspace-shape=stack] .led-result span{font-family:var(--av-font-ui);line-height:1.1;letter-spacing:0!important}
+@media(max-width:359px){html[data-av-workspace=led] .sbd-nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}html[data-av-workspace=led] .led-stage-axis{white-space:nowrap;letter-spacing:0}html[data-av-workspace=led][data-workspace-shape=stack] .led-result :is(small,strong){font-family:var(--av-font-ui);line-height:1.1}}
+html[data-av-workspace=led][data-workspace-short=true][data-workspace-shape=stack] #ledPowerResult small{display:none}
 
 </style>
 
@@ -154,7 +156,7 @@ html[data-av-workspace] body{margin:0;padding:var(--av-safe-top) var(--av-safe-r
 .av-page-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--av-gap);min-width:0}
 .av-page-nav button{flex:none;min-height:var(--av-touch);min-width:var(--av-touch);font:inherit;color:inherit;background:var(--av-surface,var(--case));border:1px solid var(--av-line,var(--line));border-radius:4px;padding:4px 12px}
 .av-page-nav output{min-width:0;font-size:12px;text-align:center;color:var(--av-text,var(--chalk))}
-.av-offline-status{font-size:11px;line-height:1.3;color:var(--av-text,var(--chalk))}
+.av-offline-status{font-size:12px;line-height:1.3;color:var(--av-text,var(--chalk))}
 
 .av-page-content .grp>div:has(>input),.av-page-content .grp>div:has(>select){display:inline-block;vertical-align:top;width:100%;break-inside:avoid}
 
@@ -236,7 +238,7 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
   });
 })();
 
-window.AVWorkspaceVersion="v20261229-clean-print";
+window.AVWorkspaceVersion="v20261229-readable-text";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';

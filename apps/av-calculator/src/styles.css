@@ -70,24 +70,24 @@ a { color: var(--av-accent); }
   .calculator-header h1 { font-size: 15px; margin-left: auto; }
   .calculator-header [data-control=themeToggle] button { width: 100%; }
   .calculator-embedded .calculator-header h1 { grid-column: 1 / -1; justify-self: start; margin-left: 0; }
-  .calculator-header button, .calculator-home { font-size: 11px; padding-inline: 6px; }
+  .calculator-header button, .calculator-home { font-size: 12px; padding-inline: 6px; }
   .calculator-app .console-strip { flex-wrap: nowrap; gap: 2px; padding: 2px 4px; }
   .calculator-app .console-views { flex: 1; }
   .calculator-app .console-tools { gap: 2px; }
-  .calculator-app .console-tools button { font-size: 11px; padding: 4px; }
+  .calculator-app .console-tools button { font-size: 12px; padding: 4px; }
   .calculator-app .console-quick button { flex: 0 0 auto; font-size: 12px; padding: 4px 6px; }
 }
 @media (max-height: 500px) {
   .calculator-app .console-strip { flex-wrap: nowrap; padding: 0 4px; gap: 2px; }
   .calculator-app .console-views { flex: 1; }
   .calculator-app .console-tools { gap: 2px; }
-  .calculator-app .console-tools button { padding-inline: 4px; font-size: 11px; }
+  .calculator-app .console-tools button { padding-inline: 4px; font-size: 12px; }
   .calculator-app .console-quick { flex: none; margin: 0; padding: 0 4px; border-left: 0; border-top: 1px solid var(--av-line); justify-content: flex-start; }
   .calculator-app .console-quick button { flex: 0 0 auto; font-size: 12px; padding: 4px 6px; }
   .calculator-app .console-grid { padding: 0 4px; }
   .calculator-app .console-bar { min-height: 44px; padding-block: 0; }
   .calculator-content { padding: 4px; gap: 2px; }
-  .calculator-content .hint { font-size: 11px; padding: 2px; }
+  .calculator-content .hint { font-size: 12px; padding: 2px; }
   .calculator-items { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .calculator-app .console-views > button[aria-label="Calculator controls"] { order: -1; }
 }

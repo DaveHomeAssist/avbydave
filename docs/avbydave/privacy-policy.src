@@ -42,6 +42,7 @@
       .policy-short { padding: 16px; margin: 0 0 24px; border-radius: var(--av-radius-card); background: var(--av-surface); border: 1px solid var(--av-line); }
       .policy-short p { margin: 0; color: var(--av-text-2); }
       .policy-section { padding-block: 18px; border-top: 1px solid var(--av-line); }
+      [data-public-panel] .policy-section:first-child, .public-pages > .policy-section:first-child { border-top: 0; padding-top: 0; }
       .policy-section h2 { margin: 0 0 8px; font-size: 20px; }
       .policy-section p, .policy-section li { color: var(--av-text-2); }
       .policy-section p { margin: 0 0 10px; max-width: 72ch; }
@@ -52,7 +53,10 @@
       footer { max-width: 880px; margin: 0 auto; padding: 20px 16px 40px; color: var(--av-muted); font-size: 13px; border-top: 1px solid var(--av-line); }
       footer a { color: var(--av-text-2); display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; margin-right: 14px; }
     </style>
+    <link rel="stylesheet" href="/css/public-viewport.css" />
+    <link rel="stylesheet" href="/css/av-reader.css" />
     <script src="/js/av-theme-toggle.js" defer></script>
+    <script src="/js/public-viewport.js" defer></script>
   </head>
   <body>
     <a class="sbd-skip-link" href="#policy">Skip to the privacy policy</a>
@@ -64,6 +68,7 @@
       <span class="sbd-site-return__current" aria-current="page">Privacy Policy</span>
     </nav>
     <main id="policy" tabindex="-1">
+      <section id="summary" data-public-panel="Summary" data-public-fit>
       <h1>Privacy Policy</h1>
       <p class="policy-lede">How AV by Dave (avbydave.com) handles information. AV by Dave is operated by Digital Footprints LLC.</p>
       <p class="policy-meta">Effective December 15, 2026</p>
@@ -72,6 +77,9 @@
         <p><strong>Short version:</strong> avbydave.com has no accounts and no sign-up forms, and it doesn't load analytics or advertising scripts. The show data you enter in the console and tools stays in your browser. If you buy the Field Kit, payment is handled by Stripe on Stripe's own checkout page.</p>
       </div>
 
+      </section>
+
+      <section id="collect" data-public-panel="What we collect" data-public-fit>
       <section class="policy-section" aria-labelledby="collect-title">
         <h2 id="collect-title">What we collect</h2>
         <p>AV by Dave doesn't ask you to create an account, and the site has no forms that send your details to us.</p>
@@ -82,12 +90,18 @@
         </ul>
       </section>
 
+      </section>
+
+      <section id="purchases" data-public-panel="Field Kit purchases" data-public-fit>
       <section class="policy-section" aria-labelledby="purchases-title">
         <h2 id="purchases-title">Field Kit purchases</h2>
         <p>The "Buy the Field Kit" button on the <a href="/field-kit/">Field Kit page</a> opens a checkout page run by <a href="https://stripe.com/" rel="noopener noreferrer">Stripe</a> (a Stripe Payment Link). You enter your payment details on Stripe's page, not on this site, and your card details never reach AV by Dave. Stripe emails your receipt.</p>
         <p>After payment, Stripe sends you back to the Field Kit download page with your download link. How Stripe handles your information is described in <a href="https://stripe.com/privacy" rel="noopener noreferrer">Stripe's privacy policy</a>.</p>
       </section>
 
+      </section>
+
+      <section id="device" data-public-panel="On your device" data-public-fit>
       <section class="policy-section" aria-labelledby="device-title">
         <h2 id="device-title">What stays on your device</h2>
         <p>The AV by Dave console and tools save your work in your browser's own storage (local storage and, for some tools, IndexedDB) on the device you use. That includes show documents, cue lists, patches, plans, preferences and theme choices. This data isn't uploaded to AV by Dave, and there is no account or server copy.</p>
@@ -95,6 +109,9 @@
         <p>To work offline, the console and some tools use a service worker, a browser feature that keeps copies of the site's own pages and files in the browser's cache.</p>
       </section>
 
+      </section>
+
+      <section id="shared-links" data-public-panel="Shared links" data-public-fit>
       <section class="policy-section" aria-labelledby="operator-link-title">
         <h2 id="operator-link-title">Operator names in shared links</h2>
         <p>Some links to AV by Dave tools can carry an operator name in the address, as <code>?sbdOperator=</code> followed by the name. If you open a link like that, the site reads the name without asking you first.</p>
@@ -103,6 +120,9 @@
         <p>To remove it, clear the Owner field on StagePlotter or use that page's Reset button. You can also clear site data for avbydave.com in your browser's settings, which removes it from both places. Clearing site data also removes your other saved work, so export a backup first if you want to keep it.</p>
       </section>
 
+      </section>
+
+      <section id="cookies" data-public-panel="Cookies and third parties" data-public-fit>
       <section class="policy-section" aria-labelledby="cookies-title">
         <h2 id="cookies-title">Cookies</h2>
         <p>avbydave.com doesn't set cookies. The site remembers your settings and saved work with browser storage instead, as described above.</p>
@@ -118,6 +138,9 @@
         </ul>
       </section>
 
+      </section>
+
+      <section id="choices" data-public-panel="Choices and contact" data-public-fit>
       <section class="policy-section" aria-labelledby="choices-title">
         <h2 id="choices-title">Your choices</h2>
         <ul>
@@ -141,9 +164,10 @@
         <h2 id="contact-title">Contact</h2>
         <p>Questions about this policy: <a href="mailto:avbydave@gmail.com">avbydave@gmail.com</a>.</p>
       </section>
+      <footer>
+        <a href="/">AV by Dave tools</a><a href="/field-kit/">Field Kit</a><a href="/privacy-policy.html" aria-current="page">Privacy</a>
+      </footer>
+      </section>
     </main>
-    <footer>
-      <a href="/">AV by Dave tools</a><a href="/field-kit/">Field Kit</a><a href="/privacy-policy.html" aria-current="page">Privacy</a>
-    </footer>
   </body>
 </html>

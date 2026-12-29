@@ -154,7 +154,7 @@
 .sbd-rail-dialog__badge,
 .sbd-rail-dialog__draft {
   color: var(--av-muted, #62594f);
-  font: 700 11px/1.35 'JetBrains Mono', ui-monospace, monospace;
+  font: 700 12px/1.35 'JetBrains Mono', ui-monospace, monospace;
   letter-spacing: .02em;
 }
 
