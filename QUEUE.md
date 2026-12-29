@@ -118,10 +118,10 @@
   - `notes:` Merged & deployed live Dec 22 2026, 1:28 AM ET (PR #16 `65bbefc4` + test-race fix PR #17 `c08018e516840ac6b2c56e2fdc1440e724c0ed68`; Deploy Pages run `50988395233` passed all 10 jobs; live `source.json` verified `c08018e5`, 848 files). Live `/av/assets/av-suite.js` dropped from 1,621,453 B raw (~391 KB transferred) to 977,971 B raw (~304 KB transferred; -40% raw / -22% wire); lazy chunk `av-suite-equipment-lab-data.js` (624,697 B) verified NOT fetched on `/av/` and fetched on `/av/?app=equipment-lab` with 0 console/page errors. Mobile Lighthouse 12.8.2 on `https://avbydave.com/av/` (2 runs, simulated throttling, `/var/tmp/q011/`; unauthenticated PSI API returns 429 from box IP): Performance 68/80 → 93/93, FCP 3.1s/3.1s → 1.1s/1.1s, LCP 4.2s/3.8s → 3.2s/3.2s, TBT 490ms/200ms → 50ms/50ms, Accessibility 99/99, CLS 0/0, page weight 542 KiB → 458 KiB (caveat: box CPU benchmark was higher on the after runs, ~2700 vs 1550/1743).
 
 - [ ] **Q-012** — C5 Console Guide → Equipment Lab link
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:31:26-05:00`
+  - `lease_until:` `2026-12-29T09:31:26-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Dave's decision recorded; if linking, Console Guide links to Equipment Lab and the link is verified live.
   - `notes:` needs Dave: Ion Xe vs classic Ion (Console Guide desk list has Ion Xe; Lab models the classic Ion). Whether to link the family or leave it.
