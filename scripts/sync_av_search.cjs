@@ -38,6 +38,13 @@ function buildIndex() {
   for(const edition of editions) add(edition.title,'/blog/#view=reader&edition='+edition.id+'&section=fact&month='+edition.date.slice(0,7),'Daily',edition.trackShort+' Edition '+edition.id+' '+edition.date);
   const gear=JSON.parse(read('equipment-lab/data/catalog.json'));
   for(const row of gear.entries)add(row.name,'/equipment-lab/?equipment='+encodeURIComponent(row.inventoryId),'Equipment',row.inventoryId+' '+row.role);
+  // Everyday words a visitor may type, and the honest nearest answer for each.
+  for(const row of JSON.parse(read('data/av-search-plain-words.json'))) {
+    if(row.title)add(row.title,row.href,row.category,row.keywords);
+    const entry=entries.get(row.href);
+    if(!entry)throw Error('Plain words point at a page search does not list: '+row.href);
+    entry.plain=row.plain;
+  }
   return [...entries.values()];
 }
 function writeIndex(check=false) {

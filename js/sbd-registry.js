@@ -534,7 +534,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261228-home-tool-links',
+    version:'v20261228-plain-word-search',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

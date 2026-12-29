@@ -1,4 +1,5 @@
 #results{list-style:none;padding:0;display:grid;gap:0}
-#results li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:2px 0;border-bottom:1px solid var(--av-line)}
-#results a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+#results li{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;justify-content:space-between;padding:2px 0;border-bottom:1px solid var(--av-line)}
+#results a{flex:1 1 0;min-width:0;display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 #results span{font-size:.85rem;color:var(--av-muted)}
+#results p{flex-basis:100%;margin:0 0 10px;font-size:.9rem;line-height:1.4;color:var(--av-muted)}

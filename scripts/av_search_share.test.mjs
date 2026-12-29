@@ -27,6 +27,46 @@ test('site search reaches public guides, equipment and Daily, with categories an
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 });
 
+test('plain words reach the nearest honest answer',async t=>{
+  const {site,browser}=await openBrowserFixture(t);
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  page.setDefaultTimeout(7000);
+  await page.goto(site.base+'/av-search/');
+  const query=page.getByRole('searchbox'),results=page.locator('#results');
+  // What a visitor types, a result that must be listed, and what its note must say.
+  const expected=[
+    ['church','Gig checklists and tech rider',/Worship/],
+    ['rider','Gig checklists and tech rider',/tech rider/],
+    ['floor plan','StagePlotter',/room/],
+    ['packing list','The Shop',/pack/],
+    ['livestream','Video',/does not send the stream/],
+    ['crew schedule','Show Ops',/no calendar/],
+    ['invoice','Front Office',/does not write invoices/],
+    ['inventory','The Shop',/does not keep shop-wide stock/],
+    ['hdmi not working','HDMI Handshake Walkthrough',/source and screen/],
+    ['wireless mic frequencies','Wireless RF Coordination',/frequencies/],
+    ['how big a screen','Back-row Legibility',/back row/],
+  ];
+  for(const [typed,title,note] of expected) {
+    await query.fill(typed);
+    const row=results.getByRole('listitem').filter({has:page.getByRole('link',{name:title,exact:true})});
+    assert.equal(await row.count(),1,typed+' lists '+title);
+    assert.match(await row.locator('p').innerText(),note,typed);
+    const names=await results.getByRole('link').allInnerTexts();
+    assert.ok(names.indexOf(title)<3,typed+' puts '+title+' near the top: '+names.slice(0,5).join(', '));
+    assert.ok(names.length<=12,typed+' stays short: '+names.length);
+  }
+  await query.fill('My HDMI is not working');
+  assert.ok(await results.getByRole('link',{name:'HDMI Handshake Walkthrough'}).count());
+  // Trade terms keep working, and carry no note.
+  await query.fill('EDID');
+  assert.ok(await results.getByRole('link',{name:'HDMI Handshake Walkthrough'}).count());
+  assert.equal(await results.locator('p').count(),0);
+  await query.fill('');
+  assert.equal(await results.locator('p').count(),0);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+});
+
 test('thirteen native result links recreate the displayed answer without saved show data or preference writes',async t=>{
   const {site,browser}=await openBrowserFixture(t);
   const source=await browser.newPage({viewport:{width:390,height:844}});

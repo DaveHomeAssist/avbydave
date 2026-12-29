@@ -62,7 +62,7 @@ After changing generated surfaces, rebuild and commit any output CI diffs:
 | AV Video, AV Audio, Show Ops, Show Control, Front Office, Lighting, Infrastructure, The Shop | matching `npm run build:*` | gitignored `apps/<app>/dist` fixtures | `av-video/`, `av-audio/`, `show-ops/`, `show-control/`, `front-office/`, `av-lighting/`, `infrastructure/`, `the-shop/` |
 | Learn articles in `data/kb/` | `npm run build:kb` | `learn/` | covered by `npm run verify:kb` |
 | Rehearsal Capture pin | `npm run build:rehearsal-capture` | `rehearsal-capture/`, `run-review/` | covered by `npm run verify:rehearsal-capture` |
-| Searchable public routes or Field Notes | `npm run sync:av-search` | `av-search/catalog.json` | covered by `npm run verify` |
+| Searchable public routes, Field Notes, or plain search words (`data/av-search-plain-words.json`) | `npm run sync:av-search` | `av-search/catalog.json` | covered by `npm run verify` |
 
 Retained browser probes serve the `apps/<app>/dist` fixtures. Department packs also ship inside the committed `av/` console build, so rebuild the suite after pack source changes. Do not hand-edit generated bundles, Learn pages, or Rehearsal Capture output. See [`docs/rehearsal-capture.md`](docs/rehearsal-capture.md) before changing that pin.
 

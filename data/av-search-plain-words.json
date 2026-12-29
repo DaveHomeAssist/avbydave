@@ -1,0 +1,116 @@
+[
+  {
+    "href": "/av/?app=show-ops&start=gig",
+    "title": "Gig checklists and tech rider",
+    "category": "Tool",
+    "keywords": "Pick a gig type, start its checklist, write advance questions or build a one-page tech rider in Show Ops.",
+    "plain": [
+      { "words": "church worship service house of worship sermon volunteer", "note": "Pick Worship for a ready checklist and starter tools." },
+      { "words": "tech rider technical rider hospitality rider band rider", "note": "Builds a one-page tech rider from your inputs, stage plot and needs." },
+      { "words": "school play theatre theater musical concert conference checklist", "note": "Pick a gig type for a ready checklist and starter tools." }
+    ]
+  },
+  {
+    "href": "/teleprompter.html",
+    "plain": [
+      { "words": "church sermon speech script autocue prompter", "note": "Scrolls a script or sermon for the person speaking." }
+    ]
+  },
+  {
+    "href": "/show-timer.html",
+    "plain": [
+      { "words": "church stopwatch clock speaker countdown sermon", "note": "A large countdown the speaker can see." }
+    ]
+  },
+  {
+    "href": "/cue-sheet.html",
+    "plain": [
+      { "words": "order of service running order run of show school play cue list", "note": "Lists what happens in order, cue by cue." }
+    ]
+  },
+  {
+    "href": "/stage-plot.html",
+    "plain": [
+      { "words": "floor plan floorplan room layout seating plan stage diagram stage map", "note": "Draws the room, stage, screens and seating." }
+    ]
+  },
+  {
+    "href": "/the-shop/",
+    "plain": [
+      { "words": "packing list pack list pull list load list truck pack", "note": "Tracks what to pull, pack and load for a show." },
+      { "words": "inventory stock gear list equipment list rental", "note": "Tracks the gear on one show's list. It does not keep shop-wide stock counts." }
+    ]
+  },
+  {
+    "href": "/gear-reference.html",
+    "plain": [
+      { "words": "inventory manual manuals gear info", "note": "Looks up what a device does. It does not count what you own." }
+    ]
+  },
+  {
+    "href": "/show-ops/",
+    "plain": [
+      { "words": "crew schedule crew list call sheet call times staff schedule volunteers rota", "note": "Lists crew and their call times. There is no calendar yet." }
+    ]
+  },
+  {
+    "href": "/front-office/",
+    "plain": [
+      { "words": "invoice invoicing billing bill quote customer booking bookings", "note": "Keeps clients, venues and jobs. It does not write invoices." }
+    ]
+  },
+  {
+    "href": "/av-video/",
+    "plain": [
+      { "words": "livestream live stream streaming webcast camera plan", "note": "Plans cameras, routes and outputs for a stream. It does not send the stream." }
+    ]
+  },
+  {
+    "href": "/field-kit/#bandwidth-fit",
+    "plain": [
+      { "words": "livestream live stream streaming internet speed", "note": "Checks whether a video signal fits a link. It is not an internet speed test." }
+    ]
+  },
+  {
+    "href": "/learn/video-extender-no-picture/",
+    "plain": [
+      { "words": "hdmi not working no picture black screen no signal blank screen", "note": "Steps to follow when an extender shows no picture." }
+    ]
+  },
+  {
+    "href": "/field-kit/troubleshooting/#handshake",
+    "plain": [
+      { "words": "hdmi not working no picture black screen no signal blank screen", "note": "Traces why a source and screen will not talk to each other." }
+    ]
+  },
+  {
+    "href": "/field-kit/#extender-check",
+    "plain": [
+      { "words": "hdmi not working no picture black screen no signal blank screen", "note": "Traces a missing picture from source to display." }
+    ]
+  },
+  {
+    "href": "/field-kit/troubleshooting/#audio",
+    "plain": [
+      { "words": "sound not working no sound mic not working microphone buzzing noise", "note": "Steps to follow when sound is missing or noisy." }
+    ]
+  },
+  {
+    "href": "/field-kit/references/#rf",
+    "plain": [
+      { "words": "wireless mic frequencies microphone frequency channels interference dropouts", "note": "Rules and practice for choosing wireless mic frequencies." }
+    ]
+  },
+  {
+    "href": "/field-kit/viewing/#back-row",
+    "plain": [
+      { "words": "how big a screen what size screen big enough tv size projection screen", "note": "Works out the image height the back row needs." }
+    ]
+  },
+  {
+    "href": "/ProjectorThrow/",
+    "plain": [
+      { "words": "how big a screen what size projection screen how far projector distance", "note": "Shows the image size a projector gives from a distance." }
+    ]
+  }
+]

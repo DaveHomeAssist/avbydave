@@ -39,7 +39,13 @@
     "title": "Extender won't pass picture",
     "href": "/learn/video-extender-no-picture/",
     "category": "Guide",
-    "keywords": "Power, link, then picture: an HDBaseT fault tree. hdbaset extender no picture link light edid hdcp"
+    "keywords": "Power, link, then picture: an HDBaseT fault tree. hdbaset extender no picture link light edid hdcp",
+    "plain": [
+      {
+        "words": "hdmi not working no picture black screen no signal blank screen",
+        "note": "Steps to follow when an extender shows no picture."
+      }
+    ]
   },
   {
     "title": "How a fiber camera chain fits together",
@@ -129,7 +135,13 @@
     "title": "Wireless RF Coordination",
     "href": "/field-kit/references/#rf",
     "category": "Guide",
-    "keywords": "Practice a three-mic scan and review US and UK regional rules. rf wireless microphone intermodulation antenna"
+    "keywords": "Practice a three-mic scan and review US and UK regional rules. rf wireless microphone intermodulation antenna",
+    "plain": [
+      {
+        "words": "wireless mic frequencies microphone frequency channels interference dropouts",
+        "note": "Rules and practice for choosing wireless mic frequencies."
+      }
+    ]
   },
   {
     "title": "Crew Intercom and IFB",
@@ -147,7 +159,13 @@
     "title": "HDMI Handshake Walkthrough",
     "href": "/field-kit/troubleshooting/#handshake",
     "category": "Guide",
-    "keywords": "Trace EDID, transport and protected playback in three signal paths. hdcp edid handshake video"
+    "keywords": "Trace EDID, transport and protected playback in three signal paths. hdcp edid handshake video",
+    "plain": [
+      {
+        "words": "hdmi not working no picture black screen no signal blank screen",
+        "note": "Traces why a source and screen will not talk to each other."
+      }
+    ]
   },
   {
     "title": "Fault-Finding Scenario Packs",
@@ -159,7 +177,13 @@
     "title": "No Audio or Hum",
     "href": "/field-kit/troubleshooting/#audio",
     "category": "Guide",
-    "keywords": "Trace a quiet mic, mute, record bus, gain or noisy audio interconnection. audio hum buzz phantom gain mute"
+    "keywords": "Trace a quiet mic, mute, record bus, gain or noisy audio interconnection. audio hum buzz phantom gain mute",
+    "plain": [
+      {
+        "words": "sound not working no sound mic not working microphone buzzing noise",
+        "note": "Steps to follow when sound is missing or noisy."
+      }
+    ]
   },
   {
     "title": "LED Wall Artifact Tree",
@@ -231,7 +255,13 @@
     "title": "Back-row Legibility",
     "href": "/field-kit/viewing/#back-row",
     "category": "Guide",
-    "keywords": "Check image height and pixel detail at the farthest seat. screen legibility discas element height back row"
+    "keywords": "Check image height and pixel detail at the farthest seat. screen legibility discas element height back row",
+    "plain": [
+      {
+        "words": "how big a screen what size screen big enough tv size projection screen",
+        "note": "Works out the image height the back row needs."
+      }
+    ]
   },
   {
     "title": "Camera Shot Width",
@@ -267,13 +297,25 @@
     "title": "Video Bandwidth Fit",
     "href": "/field-kit/#bandwidth-fit",
     "category": "Guide",
-    "keywords": "Compare picture data and wire rate with the available link. transport hdmi sdi ethernet ndi 2110 bandwidth"
+    "keywords": "Compare picture data and wire rate with the available link. transport hdmi sdi ethernet ndi 2110 bandwidth",
+    "plain": [
+      {
+        "words": "livestream live stream streaming internet speed",
+        "note": "Checks whether a video signal fits a link. It is not an internet speed test."
+      }
+    ]
   },
   {
     "title": "HDMI Extender Check",
     "href": "/field-kit/#extender-check",
     "category": "Guide",
-    "keywords": "Trace a missing picture from source to display. hdbaset hdmi loop-out edid extender"
+    "keywords": "Trace a missing picture from source to display. hdbaset hdmi loop-out edid extender",
+    "plain": [
+      {
+        "words": "hdmi not working no picture black screen no signal blank screen",
+        "note": "Traces a missing picture from source to display."
+      }
+    ]
   },
   {
     "title": "SDI Cable Reach",
@@ -297,7 +339,13 @@
     "title": "Video",
     "href": "/av-video/",
     "category": "Tool",
-    "keywords": "Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules. Video"
+    "keywords": "Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules. Video",
+    "plain": [
+      {
+        "words": "livestream live stream streaming webcast camera plan",
+        "note": "Plans cameras, routes and outputs for a stream. It does not send the stream."
+      }
+    ]
   },
   {
     "title": "Audio",
@@ -315,19 +363,41 @@
     "title": "Show Ops",
     "href": "/show-ops/",
     "category": "Tool",
-    "keywords": "Room readiness, crew calls, tasks and show handoff in one saved workspace. Rooms"
+    "keywords": "Room readiness, crew calls, tasks and show handoff in one saved workspace. Rooms",
+    "plain": [
+      {
+        "words": "crew schedule crew list call sheet call times staff schedule volunteers rota",
+        "note": "Lists crew and their call times. There is no calendar yet."
+      }
+    ]
   },
   {
     "title": "Front Office",
     "href": "/front-office/",
     "category": "Tool",
-    "keywords": "Working client, venue, job and advance panels with explicit Save and an independent local document. Client"
+    "keywords": "Working client, venue, job and advance panels with explicit Save and an independent local document. Client",
+    "plain": [
+      {
+        "words": "invoice invoicing billing bill quote customer booking bookings",
+        "note": "Keeps clients, venues and jobs. It does not write invoices."
+      }
+    ]
   },
   {
     "title": "The Shop",
     "href": "/the-shop/",
     "category": "Tool",
-    "keywords": "Configurable worklist, item inspector, plan/import and backup panels with source-preserving copies. Logistics"
+    "keywords": "Configurable worklist, item inspector, plan/import and backup panels with source-preserving copies. Logistics",
+    "plain": [
+      {
+        "words": "packing list pack list pull list load list truck pack",
+        "note": "Tracks what to pull, pack and load for a show."
+      },
+      {
+        "words": "inventory stock gear list equipment list rental",
+        "note": "Tracks the gear on one show's list. It does not keep shop-wide stock counts."
+      }
+    ]
   },
   {
     "title": "Infrastructure",
@@ -345,19 +415,37 @@
     "title": "Teleprompter",
     "href": "/teleprompter.html",
     "category": "Tool",
-    "keywords": "Script reader with formatting, saved scripts, cues, remote mode, rundown, and a compact read view. Show Flow"
+    "keywords": "Script reader with formatting, saved scripts, cues, remote mode, rundown, and a compact read view. Show Flow",
+    "plain": [
+      {
+        "words": "church sermon speech script autocue prompter",
+        "note": "Scrolls a script or sermon for the person speaking."
+      }
+    ]
   },
   {
     "title": "Show Timer",
     "href": "/show-timer.html",
     "category": "Tool",
-    "keywords": "Countdown, count up, clock mode, stage view, warning states, and keyboard control. Show Flow"
+    "keywords": "Countdown, count up, clock mode, stage view, warning states, and keyboard control. Show Flow",
+    "plain": [
+      {
+        "words": "church stopwatch clock speaker countdown sermon",
+        "note": "A large countdown the speaker can see."
+      }
+    ]
   },
   {
     "title": "Cue Sheet",
     "href": "/cue-sheet.html",
     "category": "Tool",
-    "keywords": "Browser based rundown control with preview, lightweight layered playback, monitor output, capture inputs, print, JSON, and CSV. Show Flow"
+    "keywords": "Browser based rundown control with preview, lightweight layered playback, monitor output, capture inputs, print, JSON, and CSV. Show Flow",
+    "plain": [
+      {
+        "words": "order of service running order run of show school play cue list",
+        "note": "Lists what happens in order, cue by cue."
+      }
+    ]
   },
   {
     "title": "PixelForge",
@@ -369,19 +457,37 @@
     "title": "Throwline",
     "href": "/ProjectorThrow/",
     "category": "Tool",
-    "keywords": "Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff. Video"
+    "keywords": "Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff. Video",
+    "plain": [
+      {
+        "words": "how big a screen what size projection screen how far projector distance",
+        "note": "Shows the image size a projector gives from a distance."
+      }
+    ]
   },
   {
     "title": "StagePlotter",
     "href": "/stage-plot.html",
     "category": "Tool",
-    "keywords": "Offline-capable room layout sketcher with illustrated stages, screens, cameras, speakers, mics, furniture, power, people, and cable paths. Planning"
+    "keywords": "Offline-capable room layout sketcher with illustrated stages, screens, cameras, speakers, mics, furniture, power, people, and cable paths. Planning",
+    "plain": [
+      {
+        "words": "floor plan floorplan room layout seating plan stage diagram stage map",
+        "note": "Draws the room, stage, screens and seating."
+      }
+    ]
   },
   {
     "title": "Gear Reference",
     "href": "/gear-reference.html",
     "category": "Tool",
-    "keywords": "Offline per-device field sheets with specifications, schematics, procedures, consumables, intake checks, and source confidence. Logistics"
+    "keywords": "Offline per-device field sheets with specifications, schematics, procedures, consumables, intake checks, and source confidence. Logistics",
+    "plain": [
+      {
+        "words": "inventory manual manuals gear info",
+        "note": "Looks up what a device does. It does not count what you own."
+      }
+    ]
   },
   {
     "title": "AV Calculator",
@@ -826,5 +932,25 @@
     "href": "/equipment-lab/?equipment=P03",
     "category": "Equipment",
     "keywords": "P03 Large-venue laser projector; inspection model"
+  },
+  {
+    "title": "Gig checklists and tech rider",
+    "href": "/av/?app=show-ops&start=gig",
+    "category": "Tool",
+    "keywords": "Pick a gig type, start its checklist, write advance questions or build a one-page tech rider in Show Ops.",
+    "plain": [
+      {
+        "words": "church worship service house of worship sermon volunteer",
+        "note": "Pick Worship for a ready checklist and starter tools."
+      },
+      {
+        "words": "tech rider technical rider hospitality rider band rider",
+        "note": "Builds a one-page tech rider from your inputs, stage plot and needs."
+      },
+      {
+        "words": "school play theatre theater musical concert conference checklist",
+        "note": "Pick a gig type for a ready checklist and starter tools."
+      }
+    ]
   }
 ]
