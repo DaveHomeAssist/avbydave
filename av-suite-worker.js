@@ -45,6 +45,7 @@ importScripts('./js/sbd-registry.js');
 // December 23: cache the PixelForge redirect pages that offer an old unsaved draft as a .pforge download first.
 // December 28: cache the console bundle whose whole show restore undoes itself when storage fills up.
 // December 28: cache the search page that understands plain words.
+// December 29: Front Office records can be edited, dated and removed.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

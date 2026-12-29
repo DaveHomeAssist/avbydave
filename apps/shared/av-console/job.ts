@@ -37,6 +37,14 @@ export function listJobs(storage: Pick<Storage, "getItem">): JobList {
 export const findJob = (list: JobList, id: string | null | undefined) => id ? list.jobs.find(job => job.id === id) : undefined;
 export const jobLabel = (job: JobRef) => [job.name, job.venue].filter(Boolean).join(" · ");
 
+/* Saved plans in this browser that point at a job, for a warning before the job goes. */
+const PLAN_STORES: [string, string][] = [["sbd.showOps.document.v1", "Show Ops"], ["sbd.avAudio.v1", "Audio"], ["sbd.avVideo.v1", "Video"], ["sbd.avLighting.v1", "Lighting"], ["sbd.infrastructure.v1", "Power, Network & Cable"], ["sbd.shop.v1", "The Shop"], ["sbd.showControl.v1", "Show Control"]];
+export function plansLinkedTo(storage: Pick<Storage, "getItem">, jobId: string): string[] {
+  return PLAN_STORES.filter(([key]) => {
+    try { return (JSON.parse(storage.getItem(key) || "null") as { jobId?: unknown } | null)?.jobId === jobId; } catch { return false; }
+  }).map(([, label]) => label);
+}
+
 export function cleanJobId(value: unknown): string | undefined {
   return typeof value === "string" && value.length > 0 && value.length <= 100 && value === value.trim() ? value : undefined;
 }

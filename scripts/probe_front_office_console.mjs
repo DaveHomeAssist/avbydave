@@ -40,11 +40,12 @@ const panel = (page, type) => page.locator(`.console-panel[data-panel="${type}"]
 const jsonFile = value => ({ name: 'synthetic.json', mimeType: 'application/json', buffer: Buffer.from(typeof value === 'string' ? value : JSON.stringify(value)) });
 const contexts = [], errors = [], passed = [];
 let browser, page;
+const asked = []; let refuse = false;
 async function fresh(viewport = { width: 1440, height: 900 }, init) {
   const context = await browser.newContext({ viewport, hasTouch: true, acceptDownloads: true }); contexts.push(context);
   if (init) await context.addInitScript(init);
   const page = await context.newPage(); page.setDefaultTimeout(10000);
-  page.on('pageerror', error => errors.push(error.message)); page.on('dialog', dialog => dialog.accept());
+  page.on('pageerror', error => errors.push(error.message)); page.on('dialog', dialog => { asked.push(dialog.message()); return refuse ? dialog.dismiss() : dialog.accept(); });
   await page.goto(`${base}/front-office/`); await page.locator('.console-shell').waitFor();
   return { page, context };
 }
@@ -117,6 +118,39 @@ try {
   await button(page,'View options').click();await page.getByRole('menuitem',{name:'Store as new view',exact:true}).click();await button(page,'View options').click();await page.getByRole('menuitem',{name:'Rename…',exact:true}).click();await page.getByLabel('View name').fill('Production desk');await page.getByRole('menuitem',{name:'Rename',exact:true}).click();await save(page);
   saved=JSON.parse(await read(page));assert.equal(saved.workspace.views.at(-1).name,'Production desk');assert.equal(saved.jobs.length,20);await page.reload();await page.getByRole('tab',{name:'Production desk',exact:true}).waitFor();
   pass('panel close/reopen, selection-safe pending updates, maximize, keyboard sizing/focus and named-view backup');
+
+  // Q-024: edit, date and remove records. The seed is a file written before show dates.
+  const edit=(await fresh()).page;
+  const small={...fixture,jobs:fixture.jobs.slice(0,2)};await seed(edit,small);
+  const people=panel(edit,'clients'),places=panel(edit,'venues'),work=panel(edit,'jobs'),details=panel(edit,'updates').locator('[data-kind="details"]');
+  assert.match(await work.locator('.office-job').first().textContent(),/No date/);
+  await button(people,'Edit client Synthetic client').click();
+  const clientForm=people.locator('[data-kind="client:c1"]');
+  await edit.waitForFunction(()=>document.activeElement.closest('[data-kind="client:c1"]')&&document.activeElement.tagName==='INPUT');
+  await clientForm.getByLabel('Client name').fill('Corrected client');
+  await edit.locator('#saveBtn').click();assert.match(await edit.locator('#footerMessage').textContent(),/unfinished forms/);assert.deepEqual(JSON.parse(await read(edit)),small);
+  await button(clientForm,'Update client').click();
+  await edit.waitForFunction(()=>document.activeElement.getAttribute('aria-label')==='Edit client Corrected client');
+  await button(people,'Edit client Second client').click();await people.locator('[data-kind="client:c2"]').getByLabel('Client notes').fill('Thrown away');await button(people,'Cancel edit').click();
+  await button(places,'Edit venue Synthetic venue').click();await places.locator('[data-kind="venue:v1"]').getByLabel('Location').fill('New location');await button(places,'Update venue').click();
+  await quick(edit,'Job updates');
+  await details.getByLabel('Job name').fill('Renamed show');await details.getByLabel('Show date').fill('2027-03-01');await button(details,'Update details').click();await save(edit);
+  let kept=JSON.parse(await read(edit));
+  assert.deepEqual(kept.clients,[{...small.clients[0],name:'Corrected client'},small.clients[1]]);assert.equal(kept.venues[0].location,'New location');
+  assert.equal(kept.jobs[0].name,'Renamed show');assert.equal(kept.jobs[0].date,'2027-03-01');assert.equal(kept.jobs[0].updates[0].body,'Renamed from Synthetic show 1 · Show date: 2027-03-01');assert.deepEqual(kept.jobs[1],small.jobs[1]);
+  await edit.evaluate(()=>localStorage.setItem('sbd.avVideo.v1',JSON.stringify({jobId:'j0'})));
+  refuse=true;asked.length=0;const beforeRemove=await exportPlan(edit);
+  await quick(edit,'Job updates');await button(details,'Remove job').click();
+  await edit.getByRole('tab',{name:'Desk',exact:true}).click();
+  await button(people,'Remove client Corrected client').click();await button(people,'Remove client Second client').click();
+  assert.match(asked[0],/Renamed show[\s\S]*dated update[\s\S]*Linked plans: Video\./);assert.match(asked[1],/linked to 2 jobs: “Renamed show”, “Synthetic show 2”/);assert.doesNotMatch(asked[2],/linked/);
+  assert.deepEqual(await exportPlan(edit),beforeRemove,'a refused removal changes nothing');
+  refuse=false;await edit.getByRole('tab',{name:'Desk',exact:true}).click();
+  await button(places,'Remove venue Synthetic venue').click();assert.match(await work.locator('.office-job').first().textContent(),/Mar 1, 2027.*No venue/);
+  await quick(edit,'Job updates');await details.getByRole('combobox',{name:/^Venue/}).selectOption({label:'Second venue'});await button(details,'Update details').click();
+  await edit.getByLabel('Selected job').selectOption('j1');await button(details,'Remove job').click();await save(edit);await edit.reload();
+  kept=JSON.parse(await read(edit));assert.deepEqual(kept.jobs.map(row=>[row.id,row.clientId,row.venueId]),[['j0','c1','v2']]);assert.deepEqual(kept.venues.map(row=>row.id),['v2']);assert.equal(kept.clients.length,2);
+  pass('records edited, dated and removed; linked jobs and plans named before removal; refusal and older files keep every record');
 
   const imports=(await fresh()).page;const raw=JSON.stringify(source,null,4);
   await importSource(imports,raw,true);assert.equal(await imports.getByLabel('Bind client').inputValue(),'__choose');assert.match(await imports.getByRole('dialog',{name:'Review import'}).textContent(),/Unrecognized source statuses retained: custom-status/);

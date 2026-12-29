@@ -8,6 +8,12 @@ Add client and venue records, attach jobs, update each stage and next action, re
 
 The Advance import panel offers a separate, one-way Show Advance copy. Review the current same-origin `show-advance.v1` document or choose a v1 JSON export, inspect its request count/statuses, choose existing or new client and venue identities, then confirm one new `Advance` job. This does not edit Show Advance or auto-save Front Office. Its exact source JSON stays in the Front Office backup and can be exported from the job; treat backups as containing private show details. Repeated sources are rejected. A changed source creates a separate job, not an update or sync. Other specialist tools do not pass data.
 
+### Correcting and removing records
+
+Edit on a client or venue opens that record in place. Job details in Job updates changes a job's name, show date, client and venue, and writes what changed into the job's dated history. Remove always asks first. For a client or venue it names the linked jobs, which are kept with that field empty until you choose another. For a job it counts the dated updates that go with it and names the saved plans linked to it, which are kept and then show "Linked job was removed". Everything stays in the working document until Save.
+
+A job may carry an optional `date` (`YYYY-MM-DD`). Files written before 2026-12-29 have none and open unchanged. An imported Show Advance fills it only when the source date is a real calendar date.
+
 ## Layout and theme
 
 Jobs, Clients, Venues, Job updates, Advance import and Backup are working panels. Arrange, maximize, lock and store named views with the shared AV console engine. Long records scroll inside labelled panels; the page stays fixed. Phone and short-height modes show one panel with a persistent panel switcher. Inside AV Video, duplicate navigation is omitted and Front Office still saves independently. Host show context is read-only and never binds client or venue identity.

@@ -11,6 +11,18 @@ const maxAdvanceBytes = 1_000_000;
 const maxBackupBytes = 2_000_000;
 const text = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 500;
 const optional = value => typeof value === 'string' && value.length <= 2000;
+// A show date is optional. Jobs written before 2026-12-29 have none.
+export function isShowDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const time = Date.parse(`${value}T00:00:00Z`);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value;
+}
+function dated(job, date) {
+  const { date: _previous, ...rest } = job;
+  if (!date) return rest;
+  if (!isShowDate(date)) throw new Error('Show date must be a real calendar date.');
+  return { ...rest, date };
+}
 const unique = rows => new Set(rows.map(row => row.id)).size === rows.length;
 const bytes = value => new TextEncoder().encode(value).length;
 function nameValue(value, kind) { if (typeof value !== 'string' || !text(value)) throw new Error(`${kind} name is required.`); return value.trim(); }
@@ -46,7 +58,7 @@ export function validateDocument(value) {
   if (!value.venues.every(row => text(row.id) && text(row.name) && optional(row.location) && optional(row.notes))) throw new Error('Invalid venue record.');
   const clients = new Set(value.clients.map(row => row.id));
   const venues = new Set(value.venues.map(row => row.id));
-  if (!value.jobs.every(row => text(row.id) && text(row.name) && clients.has(row.clientId) && venues.has(row.venueId) && STAGES.includes(row.stage) && optional(row.nextAction) && Array.isArray(row.updates) && row.updates.length <= 500 && row.updates.every(update => text(update.id) && text(update.body) && text(update.date)) && unique(row.updates))) throw new Error('Invalid job or broken client/venue reference.');
+  if (!value.jobs.every(row => text(row.id) && text(row.name) && (row.clientId === '' || clients.has(row.clientId)) && (row.venueId === '' || venues.has(row.venueId)) && (row.date === undefined || isShowDate(row.date)) && STAGES.includes(row.stage) && optional(row.nextAction) && Array.isArray(row.updates) && row.updates.length <= 500 && row.updates.every(update => text(update.id) && text(update.body) && text(update.date)) && unique(row.updates))) throw new Error('Invalid job or broken client/venue reference.');
   for (const job of value.jobs) {
     if (job.sourceAdvance === undefined) continue;
     const source = job.sourceAdvance;
@@ -58,7 +70,32 @@ export function validateDocument(value) {
 export function parseDocument(raw) { return validateDocument(JSON.parse(raw)); }
 export function addClient(doc, name, contact, notes) { return { ...doc, clients: [...doc.clients, { id: crypto.randomUUID(), name: nameValue(name, 'Client'), contact: contact.trim(), notes: notes.trim() }] }; }
 export function addVenue(doc, name, location, notes) { return { ...doc, venues: [...doc.venues, { id: crypto.randomUUID(), name: nameValue(name, 'Venue'), location: location.trim(), notes: notes.trim() }] }; }
-export function addJob(doc, name, clientId, venueId, nextAction) { return { ...doc, jobs: [...doc.jobs, { id: crypto.randomUUID(), name: nameValue(name, 'Job'), clientId, venueId, stage: 'Inquiry', nextAction: nextAction.trim(), updates: [] }] }; }
+export function addJob(doc, name, clientId, venueId, nextAction, date = '') {
+  if (!clientId || !venueId) throw new Error('Choose a client and a venue for this job.');
+  return { ...doc, jobs: [...doc.jobs, dated({ id: crypto.randomUUID(), name: nameValue(name, 'Job'), clientId, venueId, stage: 'Inquiry', nextAction: nextAction.trim(), updates: [] }, date)] };
+}
+const replace = (rows, id, change) => rows.map(row => row.id === id ? change(row) : row);
+const nameOf = (rows, id, none) => rows.find(row => row.id === id)?.name || none;
+export function editClient(doc, id, name, contact, notes) { return { ...doc, clients: replace(doc.clients, id, row => ({ ...row, name: nameValue(name, 'Client'), contact: contact.trim(), notes: notes.trim() })) }; }
+export function editVenue(doc, id, name, location, notes) { return { ...doc, venues: replace(doc.venues, id, row => ({ ...row, name: nameValue(name, 'Venue'), location: location.trim(), notes: notes.trim() })) }; }
+// Identity changes are history too, so a renamed, moved or rebooked job shows when it changed.
+export function editJob(doc, id, name, clientId, venueId, date, at) {
+  return { ...doc, jobs: replace(doc.jobs, id, job => {
+    const next = dated({ ...job, name: nameValue(name, 'Job'), clientId, venueId }, date);
+    const body = [
+      next.name !== job.name && `Renamed from ${job.name}`,
+      next.clientId !== job.clientId && `Client: ${nameOf(doc.clients, clientId, 'none')}`,
+      next.venueId !== job.venueId && `Venue: ${nameOf(doc.venues, venueId, 'none')}`,
+      next.date !== job.date && (next.date ? `Show date: ${next.date}` : 'Show date cleared'),
+    ].filter(Boolean).join(' · ').slice(0, 500);
+    return body ? { ...next, updates: [{ id: crypto.randomUUID(), date: at, body }, ...job.updates] } : next;
+  }) };
+}
+export const jobsFor = (doc, kind, id) => doc.jobs.filter(job => job[kind === 'client' ? 'clientId' : 'venueId'] === id);
+// Removing a client or venue keeps its jobs and leaves that field empty. Only removeJob removes a job.
+export function removeClient(doc, id) { return { ...doc, clients: doc.clients.filter(row => row.id !== id), jobs: doc.jobs.map(job => job.clientId === id ? { ...job, clientId: '' } : job) }; }
+export function removeVenue(doc, id) { return { ...doc, venues: doc.venues.filter(row => row.id !== id), jobs: doc.jobs.map(job => job.venueId === id ? { ...job, venueId: '' } : job) }; }
+export function removeJob(doc, id) { return { ...doc, jobs: doc.jobs.filter(job => job.id !== id) }; }
 // Every stage or next-action change leaves a dated history entry, with or without a note.
 export function updateJob(doc, id, stage, nextAction, note, date) {
   return { ...doc, jobs: doc.jobs.map(job => {
@@ -90,7 +127,7 @@ export function appendShowAdvance(doc, source, binding, importedAt = new Date().
     next = addVenue(next, binding.venueName, '', '');
     venueId = next.venues.at(-1).id;
   }
-  next = { ...next, jobs: [...next.jobs, { id: crypto.randomUUID(), name: nameValue(binding.jobName, 'Job'), clientId, venueId, stage: 'Advance', nextAction: '', updates: [], sourceAdvance: { schema: ADVANCE_SCHEMA, importedAt, raw: candidate.raw } }] };
+  next = { ...next, jobs: [...next.jobs, dated({ id: crypto.randomUUID(), name: nameValue(binding.jobName, 'Job'), clientId, venueId, stage: 'Advance', nextAction: '', updates: [], sourceAdvance: { schema: ADVANCE_SCHEMA, importedAt, raw: candidate.raw } }, isShowDate(candidate.meta.showDate) ? candidate.meta.showDate : '')] };
   validateDocument(next);
   if (bytes(JSON.stringify(next)) > maxBackupBytes) throw new Error('Resulting Front Office backup is larger than 2 MB.');
   return next;

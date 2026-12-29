@@ -22,6 +22,9 @@ before this change, and those plans load and save unchanged.
 - A plan's export file carries its `jobId`. A link to a job that is not in this
   browser is kept and shown as "Linked job was removed", with Unlink.
 
+- Removing a job in Front Office names the saved plans linked to it first
+  (`plansLinkedTo`, read-only). The plans are not changed.
+
 ## The control
 
 Menu, Job in the console header:
