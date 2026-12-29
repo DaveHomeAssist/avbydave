@@ -51,10 +51,10 @@
 ## Phase 2 — Verify the Field Notes publisher on one repo (after Q-003; ~Dec 23 – Dec 29)
 
 - [ ] **Q-005** — Verify Field Note 059 single-repo run + `system-by-dave` clean check + Matrix cleanup handoff
-  - `status:` `blocked`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:48:05-05:00`
+  - `lease_until:` `2026-12-29T09:48:05-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Field Note 059 lands only in `DaveHomeAssist/avbydave`, checks green, live at `avbydave.com/blog/`, `av-search/catalog.json` updated; `system-by-dave` main has no new commit touching `demos/engineering-daily/`, `docs/engineering-daily.md` or `CHANGELOG.md` since the repoint and `av-search/` is still absent there. Cleanup handoff to Matrix only after both pass and Dave approves deletion. If Dave keeps dual-publishing, record that and drop this task.
   - `notes:` depends on Q-003 and Dave's deletion approval. No deletion without Dave's yes.
