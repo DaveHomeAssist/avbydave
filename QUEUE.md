@@ -297,10 +297,10 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` Merged Dec 27 2026, 11:57 PM ET (`0500a5690194ae216de5e5f1e711d811e7e6795d`, PR #25). Added root `AGENTS.md`, `CLAUDE.md` (verified against `package.json`, `.github/workflows/pages.yml`, and local leftover-branch-deletion guardrail), and verbatim `docs/claim-protocol.md` from `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Verified: `npm run verify`, `npm run build` (844 files, 43 sitemap URLs; agent docs not published), hosted `contract` CI green (`52227578651`).
 
 - [ ] **Q-031** — (P2) Move or link the 13 docs that live only in `system-by-dave`
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:av-by-dave-thread`
+  - `claimed_at:` `2026-12-29T07:29:21-05:00`
+  - `lease_until:` `2026-12-29T09:29:21-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` Each doc path that avbydave files mention resolves here or links to its real location.
   - `notes:` av-console, av-suite-consolidation-stage0, av-suite-shell, av-workspace, fmp-model-catalog-contract, gear-reference-contract, kb-contract, launch/README, launch/analytics, launch/checkout, launch/email, teleprompter-remote, throwline-catalog-contract.
