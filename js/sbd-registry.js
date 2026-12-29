@@ -541,7 +541,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261229-show-switch',
+    version:'v20261229-led-labels',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
