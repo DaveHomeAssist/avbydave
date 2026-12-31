@@ -424,14 +424,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` On `/cue-sheet.html` no tab label (e.g. "Connections") is clipped or overlapped from 1001 to 1279 px wide, tab height stays 44 px, and a browser check asserts it.
   - `notes:` From Dave's Dec 29 screenshot. Tabs share the row equally (`css/av-viewport.css:5`, `flex:1; min-width:0`) so "Connections" needs 101 px but gets 77 px at 1015 px. Not in scope: theme (screenshot matched a saved `light` preference; default is dark and correct), the small left shift in the screenshot (did not reproduce), under-12 px labels (Q-028). Done Dec 29 2026 by grokbot:tally: squash-merged #34 as `05f7077b0dec26a21262321ac809997d2627b7cc`. Deploy Pages run 52468604862 passed 10 of 10 jobs (finished 2:07 AM ET). Live `source.json` `sourceCommit` = `05f7077b`, matching the merge commit. Live browser check on `/cue-sheet.html` with a fresh profile, Connections selected: at 1015x1010, 1180x900 and 1440x900 all 12 tabs have scrollWidth <= clientWidth, tab height 44 px (45.2 px at 1440), document scrollWidth = clientWidth, no console errors, opens dark; at 390x844 the tab row is the dropdown (Connections selected), no overflow, no console errors. `/stage-plot.html` smoke check at 1180 and 1440: 200, no clipped tabs, no overflow, no console errors.
 
-- [ ] **Q-046** — (P1) Fix the flaky show-site cache upgrade test blocking Deploy Pages
-  - `status:` `claimed`
+- [x] **Q-046** — (P1) Fix the flaky show-site cache upgrade test blocking Deploy Pages
+  - `status:` `done`
   - `claimed_by:` `grokbot:tally`
   - `claimed_at:` `2026-12-31T08:05:00-05:00`
-  - `lease_until:` `2026-12-31T12:05:00-05:00`
-  - `branch_or_pr:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `84d3d4b` (#36)
   - `done_when:` `scripts/av_show_site.test.mjs` "the interrupted upgrade completes" passes reliably, a push to main finishes Deploy Pages 10/10, and live `source.json` matches.
-  - `notes:` Deploy Pages 52772620091 (Dec 30, on QUEUE-only commit 090ac7a) failed this assertion; ed894a4 passed with identical code, so it is a race, not a content defect. No re-run; fix the test or worker race.
+  - `notes:` Deploy Pages 52772620091 (Dec 30, on QUEUE-only commit 090ac7a) failed this assertion; ed894a4 passed with identical code, so it is a race, not a content defect. No re-run; fix the test or worker race. Done Dec 31 2026 by grokbot:tally. Root cause: Chrome left the new service worker in `waiting` after install, so the old cache generation stayed active; #36 (`84d3d4b`) posts `SKIP_WAITING` to an installed worker from `js/av-offline.js` and bumps the cache generation to `v20261231-show-site-upgrade`. Deploy Pages run 52987319778 on `84d3d4b` passed 10 of 10 jobs. Live `source.json` `sourceCommit` is `84d3d4b0a70c12dc32bdfd08f514fb5b0416cc3e`, matching the merge commit. Failure rate on the CI command: 12/15 before, 20/20 after.
 
 ## Held / later (not in this window unless Dave lifts the hold)
 - Signal Path course (hold).
