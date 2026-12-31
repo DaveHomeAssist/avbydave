@@ -8,7 +8,28 @@
   const registryScript=document.querySelector('script[src*="sbd-registry.js"]');
   const base=registryScript?new URL('../',registryScript.src):new URL(isThrowline?'../':'./',location.href);
   let badge;
+  const watched=new WeakSet();
   function report(state,text){root.dataset.workspaceOffline=state;if(badge)badge.textContent=text;}
+  /* skipWaiting() during install can resolve while Chrome still leaves the new
+     worker in waiting. An open console would then keep the previous cache until
+     every tab closed. Ask an installed worker to take over immediately. */
+  function activateWaiting(registration){
+    const kick=worker=>{if(worker&&worker.state==='installed')worker.postMessage({type:'SKIP_WAITING'});};
+    kick(registration.waiting);
+    kick(registration.installing);
+  }
+  function watchRegistration(registration){
+    if(!registration||watched.has(registration))return;
+    watched.add(registration);
+    const consider=worker=>{
+      if(!worker)return;
+      worker.addEventListener('statechange',()=>activateWaiting(registration));
+      activateWaiting(registration);
+    };
+    registration.addEventListener('updatefound',()=>consider(registration.installing));
+    consider(registration.installing);
+    consider(registration.waiting);
+  }
   async function check(repair=false){
     if(!isSecureContext||!('serviceWorker' in navigator)||!('caches' in global)){report('unavailable','Offline cache unavailable');return false;}
     delete root.dataset.workspaceOfflineTotal;
@@ -16,6 +37,7 @@
     report('preparing','Preparing offline use');
     try{
       const registration=await navigator.serviceWorker.register(new URL('av-suite-worker.js',base));
+      watchRegistration(registration);
       if(!registration.active){
         let timer;
         try {
