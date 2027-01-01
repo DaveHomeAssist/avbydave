@@ -53,6 +53,7 @@ importScripts('./js/sbd-registry.js');
 // December 29: a named show change that fails puts everything back
 // December 29: Field Kit LED labels say what each limit means, and three gear sheets drop em dashes
 // December 31: an installed update asks waiting workers to skipWaiting so an open page is not pinned on the previous cache
+// Refresh the offline search catalog for Field Note 066.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();
