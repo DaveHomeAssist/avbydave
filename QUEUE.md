@@ -343,14 +343,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 
 ## Scheduled publishing
 
-- [ ] **Q-047** (P2) Publish the January 1 Field Note on the blog
-  - `status:` `claimed`
+- [x] **Q-047** (P2) Publish the January 1 Field Note on the blog
+  - `status:` `done`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2027-01-01T11:00:19-05:00`
   - `lease_until:` `2027-01-01T13:00:19-05:00`
-  - `branch_or_pr:` `verify/avbd-066-20270101`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/avbydave/pull/37`
   - `done_when:` Verify the homepage, January calendar, reader, source, search and story card on the AV site.
-  - `notes:` January 1, 2027. Preserve the existing date gaps and all published Field Notes.
+  - `notes:` 2027-01-01. Verified 066 on both sites, the source, channel swap, gray ramp and all 26 story files per site. Retired readers and card paths remain unavailable. [PR 37](https://github.com/DaveHomeAssist/avbydave/pull/37) merged at `bcea04ef92e0dcf664741c892eaac8b6481b379e`. [Pages 53165909593](https://github.com/DaveHomeAssist/avbydave/actions/runs/53165909593) passed. Confirmed the offline catalog upgrade.
 
 - [ ] **Q-045** (P2) Publish the December 30 Field Note on the blog
   - `status:` `claimed`
