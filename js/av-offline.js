@@ -4,6 +4,8 @@
   const root=document.documentElement;
   const isThrowline=location.pathname.includes('/ProjectorThrow/');
   const isLed=location.pathname.includes('led-wall-calculator');
+  // A page with no status badge opts in with a data-prepare attribute on this script.
+  const prepareOnLoad=Boolean(document.currentScript&&document.currentScript.hasAttribute('data-prepare'));
   // The site root is wherever js/sbd-registry.js was loaded from; /av/ and / both resolve there.
   const registryScript=document.querySelector('script[src*="sbd-registry.js"]');
   const base=registryScript?new URL('../',registryScript.src):new URL(isThrowline?'../':'./',location.href);
@@ -98,6 +100,13 @@
   global.AVOffline={prepare,persistStorage};
   navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(badge)prepare();});
   global.addEventListener('online',()=>{if(badge)prepare(true);});
-  function start(){persistStorage();badge=document.getElementById('workspaceOffline');if(badge)prepare();}
+  function start(){persistStorage();badge=document.getElementById('workspaceOffline');if(badge)prepare();else if(prepareOnLoad)prepareQuietly();}
+  /* One visit to a show tool saves it for later. Wait for the page to finish
+     loading, and leave a visitor who asked to save data alone. */
+  function prepareQuietly(){
+    if(navigator.connection&&navigator.connection.saveData)return;
+    if(document.readyState==='complete')prepare();
+    else global.addEventListener('load',()=>prepare(),{once:true});
+  }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window);

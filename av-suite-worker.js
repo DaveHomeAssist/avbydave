@@ -54,6 +54,7 @@ importScripts('./js/sbd-registry.js');
 // December 29: Field Kit LED labels say what each limit means, and three gear sheets drop em dashes
 // December 31: an installed update asks waiting workers to skipWaiting so an open page is not pinned on the previous cache
 // January 1: cache the console bundle whose tech rider reads the saved stage plot.
+// January 1: Cue Sheet, Teleprompter, Show Timer, StagePlotter and Equipment Lab save themselves on a first visit.
 // Refresh the offline search catalog for Field Note 066.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;

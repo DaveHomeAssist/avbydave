@@ -29,15 +29,17 @@ Updates since that recheck, each proven by its own check:
 - Journey 16, December 29, [`37a22e5`](https://github.com/DaveHomeAssist/avbydave/commit/37a22e58a19854c34ebbac47183be88880099573): edit, remove and dates in Front Office (Q-024).
 - Journey 15, December 29, [`c3903e4`](https://github.com/DaveHomeAssist/avbydave/commit/c3903e41a636a4d301c127eded43fbb503cf380a): crew call sheet and calendar file (Q-025).
 - Journeys 4 and 8, December 29, [`1689645`](https://github.com/DaveHomeAssist/avbydave/commit/1689645e1d96f363e001953582fd00757d94ef39): a clean print for every department and a one page Cue Sheet (Q-026).
+- Journey 14, January 1, [`d2ba217`](https://github.com/DaveHomeAssist/avbydave/commit/d2ba217): the tech rider reads the stage plot saved in this browser (Q-048).
+- Journeys 12 and 22, January 1: a browser check for each, and a fix. Cue Sheet, Teleprompter, Show Timer, StagePlotter and Equipment Lab used to work offline only after a visit to the console, the Console Spec Guide, Throwline or the LED calculator. Each now saves itself on its own first visit (Q-049).
 
 Status: 🟩 completes, 🟨 partial or unproven, 🟥 not possible.
 
 | | 🟩 | 🟨 | 🟥 |
 | --- | --- | --- | --- |
 | Audit, December 24 | 10 | 11 | 3 |
-| Current, December 29 | 20 | 3 | 1 |
+| Current, January 1 | 21 | 2 | 1 |
 
-Journeys 3, 4, 8, 10, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved down.
+Journeys 3, 4, 8, 10, 14, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved down.
 
 ## The five people (simulated)
 
@@ -66,9 +68,9 @@ Journeys 3, 4, 8, 10, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved dow
 | 9 | B, C | Read a script on the Teleprompter | Smooth scrolling text | 🟩 | 🟩 | Scrolls on an emulated phone |
 | 10 | C | Control the Teleprompter from a second window | Remote control with a clear reader | 🟨 | 🟩 | Works, and the false "changed in another tab" banner is gone (Q-020) |
 | 11 | B, C | Control the Teleprompter from a phone | Pair, then drive the reader | 🟥 | 🟥 | Still not possible: no relay is deployed. The page no longer offers it (Q-021) |
-| 12 | B, C | Run a countdown and stage view | A readable clock with warnings | 🟩 | 🟩 | The countdown runs. Stage view and warnings were last tried in the audit |
+| 12 | B, C | Run a countdown and stage view | A readable clock with warnings | 🟩 | 🟩 | The countdown, its warning, final seconds and overrun, and stage view all work on a desktop and a phone size |
 | 13 | A, D | Generate advance questions, make them a job | The job opens in Front Office | 🟩 | 🟩 | Works through a file download and import |
-| 14 | A, E | Build a tech rider from audio, stage plot and needs | A printable rider | 🟨 | 🟨 | The one page rider works and search finds it. The stage plot still moves by file |
+| 14 | A, E | Build a tech rider from audio, stage plot and needs | A printable rider | 🟨 | 🟩 | The one page rider works and search finds it. One button brings in the stage plot saved in this browser |
 | 15 | E, C | Add crew and print a call sheet | Times, roles and contacts on one page | 🟨 | 🟩 | Crew have a role, call time, release time and contact. The call sheet prints them under the show name, and an `.ics` file downloads |
 | 16 | E | Add a client, venue and job, keep them current | Records that can be corrected | 🟨 | 🟩 | Clients, venues and jobs can be edited and removed, and jobs have a show date. Removing names the linked jobs or plans first |
 | 17 | A, E | Keep two shows in one browser | Switch between them | 🟥 | 🟩 | Named shows can be created, duplicated, renamed and switched (Q-019) |
@@ -76,7 +78,7 @@ Journeys 3, 4, 8, 10, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved dow
 | 19 | E | Build a pull and pack list | Items tracked to loaded | 🟩 | 🟩 | Works |
 | 20 | B, C, D | Search in plain words | The right tool or article | 🟨 | 🟩 | All 11 phrases listed in Q-023 reach a relevant page. Where no tool exists, as with "invoice", the result says so. Other everyday words may still find nothing |
 | 21 | B, C | Learn a concept or look up equipment | A clear answer | 🟩 | 🟩 | 15 articles and 46 equipment entries are listed in search |
-| 22 | A, B | Load a tool, then lose the internet | It still opens | 🟩 | 🟩 | Cue Sheet, Teleprompter, Show Timer, Learn and Equipment Lab reopen. The Console Spec Guide now does too (Q-028) |
+| 22 | A, B | Load a tool, then lose the internet | It still opens | 🟩 | 🟩 | Cue Sheet, Teleprompter, Show Timer, StagePlotter, Equipment Lab and the Console Spec Guide reopen after one visit, and Learn is saved with them. Opening only a Learn article does not save it, so a reader is not sent the whole set, about 15 MB. A browser set to save data is skipped too |
 | 23 | D | Decide on Dave and send a brief | Proof of work, then a simple form | 🟨 | 🟩 | Contact has a short brief form that opens the visitor's email app or copies the text, beside links to production experience, a rehearsal review, a projection study and Field Notes (Q-027) |
 | 24 | A, B | Buy the $12 Field Kit | Payment, then the files | 🟨 | 🟨 | The page and payment link open. No purchase has been made, so payment and delivery are unproven |
 
@@ -99,9 +101,9 @@ Journeys 3, 4, 8, 10, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved dow
 | 9 | Part | `npm run probe:teleprompter-remote` | Play starts the reader. Scrolling is not measured |
 | 10 | Full | `npm run probe:teleprompter-remote` | |
 | 11 | None | none | `npm run probe:teleprompter-remote` proves the offer is hidden, and that pairing works against a local test relay |
-| 12 | None | none | `scripts/verify_av_suite.js` reads the page source only |
+| 12 | Full | `npm run test:av-simple-tools-browser` | Chromium. Not read from across a room |
 | 13 | Full | `scripts/av_gig_templates.test.mjs` | |
-| 14 | Part | `scripts/av_tech_rider.test.mjs` and `scripts/av_search_share.test.mjs` | The rider and finding it are proven. Moving the stage plot without a file does not exist |
+| 14 | Full | `scripts/av_tech_rider.test.mjs` and `scripts/av_search_share.test.mjs` | |
 | 15 | Full | `scripts/probe_show_ops_console.mjs`, through `npm run test:av-retained-browser`, and `show-ops/callsheet.test.mjs` | Crew call details, the printed sheet, the calendar file and older files. Not checked in a real calendar app |
 | 16 | Full | `scripts/probe_front_office_console.mjs`, through `npm run test:av-retained-browser`, and `front-office/model.test.mjs` | Adding, editing, dating, removing with its warnings, and files without dates |
 | 17 | Full | `npm run test:av-named-shows-browser` | |
@@ -109,11 +111,11 @@ Journeys 3, 4, 8, 10, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved dow
 | 19 | Part | `scripts/probe_the_shop_console.mjs`, through `npm run test:av-retained-browser` | Items are seeded, and moving one to loaded is not exercised |
 | 20 | Part | `scripts/av_search_share.test.mjs` | Holds the 11 phrases, not every everyday word |
 | 21 | Full | `npm run test:learn-browser` and `npm run test:equipment-lab-browser` | |
-| 22 | Part | `npm run test:av-workspace` and `scripts/av_show_site.test.mjs` | LED calculator, Throwline and the console. The tools named in journey 22: none |
+| 22 | Full | `npm run test:av-simple-tools-browser`, `npm run test:av-workspace` and `scripts/av_show_site.test.mjs` | Chromium with the server stopped. Not checked on a physical phone |
 | 23 | Full | `npm run test:av-home-browser` | The form and links. Not checked: an email arriving |
 | 24 | None | none | `scripts/field_kit_launch.test.mjs` guards the link and page rules. `npm run smoke:field-kit-checkout` is run by hand and never buys |
 
-Thirteen journeys have full proof, seven have part and four have none.
+Sixteen journeys have full proof, five have part and three have none.
 
 ## Limits
 

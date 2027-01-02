@@ -109,6 +109,7 @@ jobs:
         run: |
           npm run build
           npm run test:av-page-defects-browser
+          npm run test:av-simple-tools-browser
 
   av-video:
     name: AV Video and the console shell

@@ -27,6 +27,7 @@
     "test:av-suite-browser": "node scripts/probe_av_suite_shell.mjs --no-sandbox",
     "test:av-export-label-browser": "node scripts/probe_av_export_label.mjs --no-sandbox",
     "test:av-page-defects-browser": "node scripts/probe_av_page_defects.mjs --no-sandbox",
+    "test:av-simple-tools-browser": "node scripts/probe_av_simple_tools.mjs --no-sandbox",
     "test:av-print-browser": "node scripts/probe_av_print.mjs --no-sandbox",
     "test:av-whole-show-browser": "node scripts/probe_av_whole_show.mjs --no-sandbox",
     "test:av-named-shows-browser": "node scripts/probe_av_named_shows.mjs --no-sandbox",

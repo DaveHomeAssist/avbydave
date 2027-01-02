@@ -7,7 +7,7 @@ avbydave.com builds and deploys from this repository (`.github/workflows/pages.y
 | Job | Runs on | Checks |
 | --- | --- | --- |
 | `contract` | every push and pull request | publisher contract, `npm run verify` (stage check, AV Search index, Equipment Lab release / transport / catalog / stable keys, Rehearsal Capture pin, `verify:av`, unit tests), `npm run build` (stage and verify the published site), the home page entry in a browser |
-| `site-browser` | pushes to main, manual runs | AV themes, LED wall configurator, Field Notes archive probe and history tests, bounded workspaces, teleprompter remote, Rehearsal Capture first visit and saved data |
+| `site-browser` | pushes to main, manual runs | AV themes, LED wall configurator, Field Notes archive probe and history tests, bounded workspaces, teleprompter remote, Rehearsal Capture first visit and saved data, page defects, Show Timer states and stage view, show tools reopening offline |
 | `av-video` | pushes to main, manual runs | AV Video type check, tests, build, browser; AV Suite shell type check, build, browser, content tests, AV Search, canvas menus; committed builds match source |
 | `equipment-lab` | pushes to main, manual runs | Equipment Lab verify, type check, build, browser; committed build matches source |
 | `panels` | pushes to main, manual runs | AV Audio, Show Ops, Show Control, Front Office, Lighting and Calculator panels (type check, tests, build, browser); committed builds match source |
