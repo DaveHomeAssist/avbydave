@@ -341,6 +341,28 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` One roadmap is named as governing, and the other says so.
   - `notes:` needs Dave: say which governs, the A0 to A6 phases or the 46 of 50 venue neutral ledger. Decided Dec 29, easy to change: this queue governs the work, the 50 item venue neutral plan governs acceptance, and the A0 to A6 phases are history. Recorded in docs/roadmap.md. The Notion pages are not updated yet.
 
+## Phase 8 — Journeys still partial or unproven (added Jan 1, 2027)
+
+Source: the open rows in [`docs/user-journeys.md`](docs/user-journeys.md). Outside the holds on Signal Path, the Field Kit and the anticipatory UX features.
+
+- [ ] **Q-048** — (P2) Let the tech rider use the stage plot saved in this browser
+  - `status:` `claimed`
+  - `claimed_by:` `claude:cloud-thread`
+  - `claimed_at:` `2027-01-01T23:12:01-05:00`
+  - `lease_until:` `2027-01-02T01:12:01-05:00`
+  - `branch_or_pr:` `claude/project-thread-laakb8`
+  - `done_when:` In Show Ops, a button fills the rider from the plot saved by StagePlotter without a file, never changes that plot, and explains a missing, empty or unreadable plot. A browser test proves it with a plot made in StagePlotter.
+  - `notes:` Journey 14. Same pattern as the saved Audio plan button. Files: `apps/show-ops/src/TechRider.tsx`, `scripts/av_tech_rider.test.mjs`, the `av/` build.
+
+- [ ] **Q-049** — (P2) Prove the Show Timer stage view and the simple tools offline
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Browser checks that run on each push to main prove journey 12 (countdown, warning, danger and overrun states, stage view in and out) and journey 22 (Cue Sheet, Teleprompter, Show Timer, StagePlotter, Learn and Equipment Lab reopen offline after one visit). Any defect found is fixed.
+  - `notes:` Journeys 12 and 22 had no or partial automated proof. Chromium only; not a physical phone result.
+
 ## Scheduled publishing
 
 - [x] **Q-047** (P2) Publish the January 1 Field Note on the blog
@@ -353,13 +375,13 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `notes:` 2027-01-01. Verified 066 on both sites, the source, channel swap, gray ramp and all 26 story files per site. Retired readers and card paths remain unavailable. [PR 37](https://github.com/DaveHomeAssist/avbydave/pull/37) merged at `bcea04ef92e0dcf664741c892eaac8b6481b379e`. [Pages 53165909593](https://github.com/DaveHomeAssist/avbydave/actions/runs/53165909593) passed. Confirmed the offline catalog upgrade.
 
 - [ ] **Q-045** (P2) Publish the December 30 Field Note on the blog
-  - `status:` `claimed`
-  - `claimed_by:` `codex:air`
-  - `claimed_at:` `2026-12-30T09:42:11-05:00`
-  - `lease_until:` `2026-12-30T11:42:11-05:00`
-  - `branch_or_pr:` `verify/avbd-field-note-066`
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
-  - `notes:` December 30, 2026. Preserve earlier Field Notes and all date gaps.
+  - `notes:` December 30, 2026. Preserve earlier Field Notes and all date gaps. Lock released January 1, 2027: the claim expired December 30, its branch is not on GitHub, and no December 30 note is published (065 is December 29, 066 is January 1). Left for the Field Notes publisher, who holds the authoring file: publish it late or drop it and keep the gap.
 
 - [x] **Q-044** (P2) Publish the December 29 Field Note on the blog
   - `status:` `done`
@@ -397,14 +419,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
   - `notes:` 2026-12-26. Verified 062 on both sites, including the interactive countdown and all story hashes. [PR 23](https://github.com/DaveHomeAssist/avbydave/pull/23) merged as `4e32534397852c42f9cf16d0b85f5f509697f9c9`.
 
-- [ ] **Q-036** (P2) Publish the December 25 Field Note on the blog
-  - `status:` `claimed`
+- [x] **Q-036** (P2) Publish the December 25 Field Note on the blog
+  - `status:` `done`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2026-12-25T08:03:52-05:00`
   - `lease_until:` `2026-12-25T10:03:52-05:00`
-  - `branch_or_pr:` `verify/avbd-field-note-062`
+  - `branch_or_pr:` `none`
   - `done_when:` Verify the homepage, calendar, interactive reader, search and card on the production site.
-  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact.
+  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact. Dropped, nothing published: the claim expired December 25 and the published record runs from December 24 (061) to December 26 (062), so the gap stays. The shared task list already says Dropped. Checked against `release.json` at `ea8b199`, January 1, 2027.
 
 - [x] **Q-039** — (P1) Give live deploys their own concurrency queue
   - `status:` `done`
