@@ -31,6 +31,7 @@ Updates since that recheck, each proven by its own check:
 - Journeys 4 and 8, December 29, [`1689645`](https://github.com/DaveHomeAssist/avbydave/commit/1689645e1d96f363e001953582fd00757d94ef39): a clean print for every department and a one page Cue Sheet (Q-026).
 - Journey 14, January 1, [`d2ba217`](https://github.com/DaveHomeAssist/avbydave/commit/d2ba217): the tech rider reads the stage plot saved in this browser (Q-048).
 - Journeys 12 and 22, January 1: a browser check for each, and a fix. Cue Sheet, Teleprompter, Show Timer, StagePlotter and Equipment Lab used to work offline only after a visit to the console, the Console Spec Guide, Throwline or the LED calculator. Each now saves itself on its own first visit (Q-049).
+- Journey 9, January 2: the scroll is measured against the speed shown, with pause, resume and restart (Q-050).
 
 Status: 🟩 completes, 🟨 partial or unproven, 🟥 not possible.
 
@@ -98,7 +99,7 @@ Journeys 3, 4, 8, 10, 14, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved
 | 6 | Part | `npm run test:av-planner-imports-browser` | The wall is seeded as saved data, not typed into the calculator |
 | 7 | Part | `scripts/probe_show_control_console.mjs`, through `npm run test:av-retained-browser` | Cues are seeded, not typed in Cue Sheet, and it runs on the retained standalone build |
 | 8 | Full | `npm run test:av-print-browser` | Letter and A4 in Chromium. Not checked on a physical printer |
-| 9 | Part | `npm run probe:teleprompter-remote` | Play starts the reader. Scrolling is not measured |
+| 9 | Full | `npm run test:av-simple-tools-browser` and `npm run probe:teleprompter-remote` | Chromium. Speed measured against the number shown, not on a physical screen |
 | 10 | Full | `npm run probe:teleprompter-remote` | |
 | 11 | None | none | `npm run probe:teleprompter-remote` proves the offer is hidden, and that pairing works against a local test relay |
 | 12 | Full | `npm run test:av-simple-tools-browser` | Chromium. Not read from across a room |
@@ -115,7 +116,7 @@ Journeys 3, 4, 8, 10, 14, 15, 16, 17, 18, 20 and 23 moved to 🟩. Nothing moved
 | 23 | Full | `npm run test:av-home-browser` | The form and links. Not checked: an email arriving |
 | 24 | None | none | `scripts/field_kit_launch.test.mjs` guards the link and page rules. `npm run smoke:field-kit-checkout` is run by hand and never buys |
 
-Sixteen journeys have full proof, five have part and three have none.
+Seventeen journeys have full proof, four have part and three have none.
 
 ## Limits
 

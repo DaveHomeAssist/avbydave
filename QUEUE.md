@@ -345,14 +345,14 @@ Source: user journey audit, Dec 24 2026, live commit `2d6820a3`. Tested in Chrom
 
 Source: the open rows in [`docs/user-journeys.md`](docs/user-journeys.md). Outside the holds on Signal Path, the Field Kit and the anticipatory UX features.
 
-- [ ] **Q-048** — (P2) Let the tech rider use the stage plot saved in this browser
-  - `status:` `claimed`
+- [x] **Q-048** — (P2) Let the tech rider use the stage plot saved in this browser
+  - `status:` `done`
   - `claimed_by:` `claude:cloud-thread`
   - `claimed_at:` `2027-01-01T23:12:01-05:00`
-  - `lease_until:` `2027-01-02T01:12:01-05:00`
-  - `branch_or_pr:` `claude/project-thread-laakb8`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `d2ba217`
   - `done_when:` In Show Ops, a button fills the rider from the plot saved by StagePlotter without a file, never changes that plot, and explains a missing, empty or unreadable plot. A browser test proves it with a plot made in StagePlotter.
-  - `notes:` Journey 14. Same pattern as the saved Audio plan button. Files: `apps/show-ops/src/TechRider.tsx`, `scripts/av_tech_rider.test.mjs`, the `av/` build.
+  - `notes:` Journey 14. Same pattern as the saved Audio plan button. Files: `apps/show-ops/src/TechRider.tsx`, `scripts/av_tech_rider.test.mjs`, the `av/` build. Done January 2, 2027: 10 of 10 release jobs passed in [run 53246900376](https://github.com/DaveHomeAssist/avbydave/actions/runs/53246900376) and the button is in the live console build.
 
 - [ ] **Q-049** — (P2) Prove the Show Timer stage view and the simple tools offline
   - `status:` `claimed`

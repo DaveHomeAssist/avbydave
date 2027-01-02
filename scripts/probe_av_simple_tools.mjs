@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Show Timer: countdown, warning, final seconds, overrun, and the stage view.
+// Teleprompter: a typed script scrolls at the speed shown, pauses, resumes and restarts.
 // Show tools: one visit to any of them is enough to reopen it without a connection.
 // Serves the staged site, so run `npm run build` first.
 import assert from 'node:assert/strict';
@@ -72,6 +73,52 @@ async function timerJourney(viewport) {
   await context.close();
 }
 
+async function teleprompterJourney() {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  await page.goto(`${base}/teleprompter.html`);
+  if (!await page.locator('#scriptRich').isVisible()) await page.locator('#editBtn').click();
+  await page.locator('#scriptRich').fill(Array.from({ length: 120 }, (_, line) => `Line ${line + 1}. Good evening, and welcome to the show.`).join('\n'));
+  await page.locator('#playBtn').click();
+  assert.match(await page.locator('#readerInner').innerText(), /Line 120\./, 'the whole typed script is on the reader');
+  const shown = Number(await page.locator('#speedOut').textContent());
+  assert.ok(shown > 0, 'a speed is shown');
+  // Time and distance are read in the same frame, so a slow machine does not look like a slow scroll.
+  const offset = () => page.evaluate(() => -new DOMMatrix(getComputedStyle(document.querySelector('#readerInner')).transform).m42);
+  const pace = await page.evaluate(() => new Promise(done => {
+    const inner = document.querySelector('#readerInner'), read = () => -new DOMMatrix(getComputedStyle(inner).transform).m42;
+    let first, last, moved = 0, spent = 0;
+    const frame = now => {
+      const at = read();
+      // The reader caps one step at a tenth of a second on purpose; leave those frames out.
+      if (last && now - last.now < 90) { moved += at - last.at; spent += now - last.now; }
+      first ??= now; last = { now, at };
+      if (now - first < 2500) requestAnimationFrame(frame); else done(moved / spent * 1000);
+    };
+    requestAnimationFrame(frame);
+  }));
+  assert.ok(Math.abs(pace - shown) / shown < 0.1, `scrolls at ${pace.toFixed(1)} px a second, shows ${shown}`);
+
+  await page.keyboard.press('Space');
+  await page.locator('#playBtn[aria-pressed="false"]').waitFor();
+  const held = await offset();
+  await page.waitForTimeout(400);
+  assert.equal(await offset(), held, 'paused text holds still');
+  assert.ok(held > 0, 'pause keeps the place');
+  await page.keyboard.press('Space');
+  await page.locator('#playBtn[aria-pressed="true"]').waitFor();
+  await page.waitForTimeout(400);
+  const resumed = await offset();
+  assert.ok(resumed > held && resumed < held + shown * 3, 'resumes from where it paused');
+  await page.keyboard.press('Space');
+  await page.locator('#playBtn[aria-pressed="false"]').waitFor();
+  await page.keyboard.press('r');
+  await page.waitForFunction(() => Math.abs(new DOMMatrix(getComputedStyle(document.querySelector('#readerInner')).transform).m42) < 1);
+  await context.close();
+  return pace.toFixed(1);
+}
+
 // `proof` is something the page draws itself, so a bare cached shell does not pass.
 const TOOLS = [
   ['cue-sheet.html', '#callerViewTab'],
@@ -95,6 +142,7 @@ async function saveByVisiting([path, proof]) {
 try {
   for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) await timerJourney(viewport);
   console.log('PASS show timer: countdown, warning, final seconds, overrun and stage view at two sizes');
+  console.log(`PASS teleprompter: a typed script scrolls at the speed shown (${await teleprompterJourney()} px a second), pauses, resumes and restarts`);
 
   const saved = [];
   saved.push(...await Promise.all(TOOLS.map(saveByVisiting)));
