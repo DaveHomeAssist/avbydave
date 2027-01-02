@@ -372,6 +372,15 @@ Source: the open rows in [`docs/user-journeys.md`](docs/user-journeys.md). Outsi
   - `done_when:` A browser check on each push to main types a script, plays it, and proves the text moves at the speed shown, holds still on pause, resumes from there and restarts at the top. Any defect found is fixed.
   - `notes:` Journey 9 proved only that Play starts the reader. Files: `scripts/probe_av_simple_tools.mjs`, `docs/user-journeys.md`.
 
+- [ ] **Q-051** — (P1) Update the two build packages with published security advisories
+  - `status:` `claimed`
+  - `claimed_by:` `claude:cloud-thread`
+  - `claimed_at:` `2027-01-01T23:26:34-05:00`
+  - `lease_until:` `2027-01-02T01:26:34-05:00`
+  - `branch_or_pr:` `claude/project-thread-laakb8`
+  - `done_when:` `npm audit` reports 0 vulnerabilities, the checks pass, and the built files do not change.
+  - `notes:` `ws` (high, 4 advisories) and `semver` (moderate), both build and test tools only. Lock file change.
+
 ## Scheduled publishing
 
 - [x] **Q-047** (P2) Publish the January 1 Field Note on the blog
