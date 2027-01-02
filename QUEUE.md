@@ -363,6 +363,15 @@ Source: the open rows in [`docs/user-journeys.md`](docs/user-journeys.md). Outsi
   - `done_when:` Browser checks that run on each push to main prove journey 12 (countdown, warning, danger and overrun states, stage view in and out) and journey 22 (Cue Sheet, Teleprompter, Show Timer, StagePlotter, Learn and Equipment Lab reopen offline after one visit). Any defect found is fixed.
   - `notes:` Journeys 12 and 22 had no or partial automated proof. Chromium only; not a physical phone result.
 
+- [ ] **Q-050** — (P2) Measure the teleprompter's scroll, pause and pace
+  - `status:` `claimed`
+  - `claimed_by:` `claude:cloud-thread`
+  - `claimed_at:` `2027-01-01T23:25:33-05:00`
+  - `lease_until:` `2027-01-02T01:25:33-05:00`
+  - `branch_or_pr:` `claude/project-thread-laakb8`
+  - `done_when:` A browser check on each push to main types a script, plays it, and proves the text moves at the speed shown, holds still on pause, resumes from there and restarts at the top. Any defect found is fixed.
+  - `notes:` Journey 9 proved only that Play starts the reader. Files: `scripts/probe_av_simple_tools.mjs`, `docs/user-journeys.md`.
+
 ## Scheduled publishing
 
 - [x] **Q-047** (P2) Publish the January 1 Field Note on the blog
