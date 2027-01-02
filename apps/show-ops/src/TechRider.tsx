@@ -2,6 +2,9 @@ import { useRef, useState } from "react";
 import { LEGACY, SCHEMA, STORE as AUDIO_STORE, preview as previewAudio } from "../../av-audio/src/model";
 
 const SAVED_AUDIO = "Saved Audio plan";
+/* StagePlotter saves its open plot under this key (STORE in stage-plot.html). */
+const PLOT_STORE = "stage-plot.v1";
+const SAVED_PLOT = "Saved stage plot";
 type Input = { channel: string; source: string; patch: string };
 type PlotItem = { label: string; x: number; y: number; w: number; h: number; rotation: number };
 type RiderPlot = { name: string; items: PlotItem[] };
@@ -120,6 +123,23 @@ export function useTechRider(show: string, date: string) {
       setMessage(error instanceof SyntaxError ? "The saved Audio plan is unreadable. Open Audio to recover it, or choose an export." : error instanceof Error ? error.message : "Could not read the saved Audio plan.");
     }
   }
+  /* Read only: the plot saved by StagePlotter is never changed from here. */
+  function useSavedPlot() {
+    reading.current.plot++;
+    try {
+      let raw: string | null = null;
+      try { raw = localStorage.getItem(PLOT_STORE); } catch { /* storage unavailable */ }
+      if (!raw) throw Error("No stage plot is saved in this browser. Make one in StagePlotter, or choose an export.");
+      const saved = JSON.parse(raw);
+      if (Array.isArray(saved?.items) && !saved.items.length) throw Error("The saved stage plot is empty. Add items in StagePlotter, or choose an export.");
+      let value: RiderPlot;
+      try { value = readPlot(raw); } catch { throw new SyntaxError(); }
+      setPlot({ ...value, name: value.name ? value.name + " · " + SAVED_PLOT : SAVED_PLOT });
+      setPickedItems(value.items.map((_, i) => i)); setMessage("");
+    } catch (error) {
+      setMessage(error instanceof SyntaxError ? "The saved stage plot is unreadable. Open StagePlotter to check it, or choose an export." : error instanceof Error ? error.message : "Could not read the saved stage plot.");
+    }
+  }
   async function importFile(file: File, kind: "inputs" | "plot") {
     const request = ++reading.current[kind];
     try {
@@ -148,10 +168,11 @@ export function useTechRider(show: string, date: string) {
     return set.includes(position) ? set.filter(i => i !== position) : [...set, position];
   }
   const editor = <section className="ops-rider" aria-label="One-page tech rider"><h2>Tech rider</h2>
-    <p>Combine the saved Audio plan or an Audio or Input List export, a StagePlotter export and the production needs for this show. The draft stays open for this session. Use the print preview to save a PDF.</p>
+    <p>Combine the saved Audio plan or an Audio or Input List export, the saved stage plot or a StagePlotter export, and the production needs for this show. The draft stays open for this session. Use the print preview to save a PDF.</p>
     <button type="button" onClick={() => void useSavedAudio()}>Use saved Audio plan</button>
     {fileField("inputs", "Audio inputs JSON")}
     {inputs.length > 0 && <details><summary>{pickedInputs.length} of {inputs.length} inputs · {inputFile}</summary>{inputs.map((row, i) => <label className="ops-check-choice" key={i}><input type="checkbox" checked={pickedInputs.includes(i)} onChange={() => setPickedInputs(current => include(current, i))} />{row.channel} · {row.source || "Unnamed source"}</label>)}</details>}
+    <button type="button" onClick={useSavedPlot}>Use saved stage plot</button>
     {fileField("plot", "StagePlotter JSON")}
     {plot.items.length > 0 && <details><summary>{pickedItems.length} of {plot.items.length} plot items · {plot.name || "Stage plot"}</summary>{plot.items.map((row, i) => <label className="ops-check-choice" key={i}><input type="checkbox" checked={pickedItems.includes(i)} onChange={() => setPickedItems(current => include(current, i))} />{row.label}</label>)}</details>}
     <label>Production needs<textarea rows={3} value={needs} onChange={event => setNeeds(event.target.value)} /></label>

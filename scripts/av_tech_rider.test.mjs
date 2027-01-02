@@ -103,3 +103,59 @@ test('use the Audio plan saved in this browser without changing it', async t => 
   await rider.getByRole('alert').filter({ hasText: 'saved Audio plan is unreadable' }).waitFor();
   assert.equal(await page.evaluate(() => localStorage.getItem('sbd.avAudio.v1')), '{broken');
 });
+
+test('use the plot StagePlotter saved in this browser without a file and without changing it', async t => {
+  const { site, browser } = await openBrowserFixture(t);
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(12000);
+  page.on('dialog', dialog => dialog.accept());
+  const savedPlot = () => page.evaluate(() => localStorage.getItem('stage-plot.v1'));
+  const riderUrl = site.base + '/av/?app=show-ops&start=gig';
+  const rider = page.getByRole('region', { name: 'One-page tech rider' });
+  const use = rider.getByRole('button', { name: 'Use saved stage plot' });
+  const summary = rider.locator('summary').filter({ hasText: 'plot items' });
+
+  await page.goto(riderUrl);
+  await use.click();
+  await rider.getByRole('alert').filter({ hasText: 'No stage plot is saved in this browser' }).waitFor();
+  assert.equal(await summary.count(), 0);
+
+  // The plot comes from StagePlotter itself, so its real saved shape is what is read.
+  await page.goto(site.base + '/stage-plot.html?taskView=sampleBtn');
+  await page.locator('#sampleBtn').click();
+  await page.goto(site.base + '/stage-plot.html?taskView=showName');
+  await page.locator('#showName').fill('Community showcase');
+  await page.locator('#showName').press('Tab');
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('stage-plot.v1') || '{}').meta?.showName === 'Community showcase');
+  const made = await savedPlot();
+  const { items } = JSON.parse(made);
+
+  await page.goto(riderUrl);
+  await use.click();
+  await summary.filter({ hasText: items.length + ' of ' + items.length + ' plot items · Community showcase · Saved stage plot' }).click();
+  await rider.getByRole('checkbox', { name: 'Panel table' }).uncheck();
+  await rider.getByLabel('Audio inputs JSON').setInputFiles({ name: 'input.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ schema: 'input-list.v1', rows: [{ ch: 1, source: 'Lectern', patch: 'A01' }] })) });
+  await rider.locator('summary').filter({ hasText: '1 of 1 inputs' }).waitFor();
+  await rider.getByLabel('Production needs').fill('One wired mic.');
+  await page.locator('#name').fill('Community showcase');
+  const opened = page.waitForEvent('popup');
+  await rider.getByRole('button', { name: 'Preview printable rider' }).click();
+  const sheet = await opened;
+  const body = await sheet.locator('body').innerText();
+  for (const item of items) assert.equal(body.includes(item.label), item.label !== 'Panel table', item.label);
+  await sheet.close();
+  assert.equal(await savedPlot(), made, 'the saved plot is unchanged');
+
+  // A bad saved plot says so and leaves the plot already in the rider alone.
+  for (const [value, text] of [
+    [JSON.stringify({ ...JSON.parse(made), items: [] }), 'saved stage plot is empty'],
+    ['{broken', 'saved stage plot is unreadable'],
+    [JSON.stringify({ schema: 'unrelated', items }), 'saved stage plot is unreadable'],
+  ]) {
+    await page.evaluate(raw => localStorage.setItem('stage-plot.v1', raw), value);
+    await use.click();
+    await rider.getByRole('alert').filter({ hasText: text }).waitFor();
+    assert.equal(await summary.count(), 1);
+    assert.equal(await savedPlot(), value);
+  }
+});
