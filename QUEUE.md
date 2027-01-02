@@ -355,11 +355,11 @@ Source: the open rows in [`docs/user-journeys.md`](docs/user-journeys.md). Outsi
   - `notes:` Journey 14. Same pattern as the saved Audio plan button. Files: `apps/show-ops/src/TechRider.tsx`, `scripts/av_tech_rider.test.mjs`, the `av/` build.
 
 - [ ] **Q-049** — (P2) Prove the Show Timer stage view and the simple tools offline
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:cloud-thread`
+  - `claimed_at:` `2027-01-01T23:15:19-05:00`
+  - `lease_until:` `2027-01-02T01:15:19-05:00`
+  - `branch_or_pr:` `claude/project-thread-laakb8`
   - `done_when:` Browser checks that run on each push to main prove journey 12 (countdown, warning, danger and overrun states, stage view in and out) and journey 22 (Cue Sheet, Teleprompter, Show Timer, StagePlotter, Learn and Equipment Lab reopen offline after one visit). Any defect found is fixed.
   - `notes:` Journeys 12 and 22 had no or partial automated proof. Chromium only; not a physical phone result.
 
