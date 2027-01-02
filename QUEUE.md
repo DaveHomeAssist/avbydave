@@ -363,32 +363,32 @@ Source: the open rows in [`docs/user-journeys.md`](docs/user-journeys.md). Outsi
   - `done_when:` Browser checks that run on each push to main prove journey 12 (countdown, warning, danger and overrun states, stage view in and out) and journey 22 (Cue Sheet, Teleprompter, Show Timer, StagePlotter, Learn and Equipment Lab reopen offline after one visit). Any defect found is fixed.
   - `notes:` Journeys 12 and 22 had no or partial automated proof. Chromium only; not a physical phone result. Defect found and fixed: five tools never saved themselves for offline use on a direct first visit. Learn is saved by a visit to any tool, not by opening only an article, to spare readers a download of about 15 MB. Done January 2, 2027: 10 of 10 release jobs passed in [run 53247867387](https://github.com/DaveHomeAssist/avbydave/actions/runs/53247867387).
 
-- [ ] **Q-050** — (P2) Measure the teleprompter's scroll, pause and pace
-  - `status:` `claimed`
+- [x] **Q-050** — (P2) Measure the teleprompter's scroll, pause and pace
+  - `status:` `done`
   - `claimed_by:` `claude:cloud-thread`
   - `claimed_at:` `2027-01-01T23:25:33-05:00`
-  - `lease_until:` `2027-01-02T01:25:33-05:00`
-  - `branch_or_pr:` `claude/project-thread-laakb8`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `53f8054`
   - `done_when:` A browser check on each push to main types a script, plays it, and proves the text moves at the speed shown, holds still on pause, resumes from there and restarts at the top. Any defect found is fixed.
-  - `notes:` Journey 9 proved only that Play starts the reader. Files: `scripts/probe_av_simple_tools.mjs`, `docs/user-journeys.md`.
+  - `notes:` Journey 9 proved only that Play starts the reader. Files: `scripts/probe_av_simple_tools.mjs`, `docs/user-journeys.md`. The reader moves at 60 px a second when it shows 60. No defect found. Done January 2, 2027: 10 of 10 release jobs passed in [run 53251555122](https://github.com/DaveHomeAssist/avbydave/actions/runs/53251555122).
 
-- [ ] **Q-051** — (P1) Update the two build packages with published security advisories
-  - `status:` `claimed`
+- [x] **Q-051** — (P1) Update the two build packages with published security advisories
+  - `status:` `done`
   - `claimed_by:` `claude:cloud-thread`
   - `claimed_at:` `2027-01-01T23:26:34-05:00`
-  - `lease_until:` `2027-01-02T01:26:34-05:00`
-  - `branch_or_pr:` `claude/project-thread-laakb8`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `3491238`
   - `done_when:` `npm audit` reports 0 vulnerabilities, the checks pass, and the built files do not change.
-  - `notes:` `ws` (high, 4 advisories) and `semver` (moderate), both build and test tools only. Lock file change.
+  - `notes:` `ws` (high, 4 advisories) and `semver` (moderate), both build and test tools only. Lock file change. `ws` 8.23.4, `semver` 6.3.2, 0 advisories left. Done January 2, 2027: 10 of 10 release jobs passed in [run 53251555122](https://github.com/DaveHomeAssist/avbydave/actions/runs/53251555122).
 
-- [ ] **Q-052** — (P1) Let an offline update take over while a page is open
-  - `status:` `claimed`
+- [x] **Q-052** — (P1) Let an offline update take over while a page is open
+  - `status:` `done`
   - `claimed_by:` `claude:cloud-thread`
   - `claimed_at:` `2027-01-01T23:59:49-05:00`
-  - `lease_until:` `2027-01-02T01:59:49-05:00`
-  - `branch_or_pr:` `claude/project-thread-laakb8`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `5b07acd`
   - `done_when:` After an interrupted update, an open page finishes the next one within its 45 second limit, and the show-site upgrade check passes however the timing falls.
-  - `notes:` Found when that check failed in [run 53248136391](https://github.com/DaveHomeAssist/avbydave/actions/runs/53248136391), which released nothing. The page asked the old worker for its version every second, which kept it busy. In plain Chromium the old code stuck for over 50 seconds; now about 35 at worst, Chrome's own idle limit. Files: `js/av-offline.js`, `scripts/av_show_site.test.mjs`.
+  - `notes:` Found when that check failed in [run 53248136391](https://github.com/DaveHomeAssist/avbydave/actions/runs/53248136391), which released nothing. The page asked the old worker for its version every second, which kept it busy. In plain Chromium the old code stuck for over 50 seconds; now about 35 at worst, Chrome's own idle limit. Files: `js/av-offline.js`, `scripts/av_show_site.test.mjs`. Done January 2, 2027: 10 of 10 release jobs passed in [run 53251555122](https://github.com/DaveHomeAssist/avbydave/actions/runs/53251555122).
 
 ## Scheduled publishing
 
