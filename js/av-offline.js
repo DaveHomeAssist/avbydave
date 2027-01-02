@@ -73,7 +73,12 @@
       registration.active?.postMessage({type:'SBD_CLAIM_CLIENTS'});
       return await new Promise(resolve=>{
         const timer=setTimeout(()=>finish(false),45000);
-        const poll=setInterval(async()=>{try{if(await ready())finish(true);}catch{finish(false);}},1000);
+        const poll=setInterval(async()=>{
+          // An update can take over only once the old worker is idle. Asking the old
+          // one again each second keeps it busy, so leave it alone while one waits.
+          if(registration.waiting)return;
+          try{if(await ready())finish(true);}catch{finish(false);}
+        },1000);
         function finish(ok){clearTimeout(timer);clearInterval(poll);if(!ok)report('partial','Offline not ready — stay online');resolve(ok);}
       });
     }catch(error){report('error','Offline unavailable — keep connection');return false;}

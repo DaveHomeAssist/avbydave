@@ -796,7 +796,7 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
   });
 })();
 
-window.AVWorkspaceVersion="v20270101-tools-save-offline";
+window.AVWorkspaceVersion="v20270102-quiet-upgrade";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';
@@ -956,7 +956,12 @@ window.AVWorkspaceVersion="v20270101-tools-save-offline";
       registration.active?.postMessage({type:'SBD_CLAIM_CLIENTS'});
       return await new Promise(resolve=>{
         const timer=setTimeout(()=>finish(false),45000);
-        const poll=setInterval(async()=>{try{if(await ready())finish(true);}catch{finish(false);}},1000);
+        const poll=setInterval(async()=>{
+          // An update can take over only once the old worker is idle. Asking the old
+          // one again each second keeps it busy, so leave it alone while one waits.
+          if(registration.waiting)return;
+          try{if(await ready())finish(true);}catch{finish(false);}
+        },1000);
         function finish(ok){clearTimeout(timer);clearInterval(poll);if(!ok)report('partial','Offline not ready — stay online');resolve(ok);}
       });
     }catch(error){report('error','Offline unavailable — keep connection');return false;}
@@ -1362,7 +1367,7 @@ const offlineBadge = document.getElementById('offlineBadge');
 const offlineStatusTitle = document.getElementById('offlineStatusTitle');
 const offlineStatusDetail = document.getElementById('offlineStatusDetail');
 const ONBOARDING_STORAGE_KEY = 'throwline:stage-onboarding:v1';
-const OFFLINE_CACHE_VERSION = 'v20270101-tools-save-offline';
+const OFFLINE_CACHE_VERSION = 'v20270102-quiet-upgrade';
 const WORKFLOW_STAGES = ['setup','place','room','deliver'];
 const workflowTabs = [...document.querySelectorAll('[data-workflow-tab]')];
 const workflowPanels = [...document.querySelectorAll('[data-workflow-panel]')];

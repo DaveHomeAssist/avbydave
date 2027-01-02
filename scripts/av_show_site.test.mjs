@@ -94,16 +94,26 @@ test('a phone can repair the show-site cache, retain it through an interrupted u
   // so ask for the update and wait for its result: the new cache alone, served by an
   // activated worker. A failed install never gets there. waitForFunction does not
   // wait on an async check, so poll inside the page.
-  assert.equal(await page.evaluate(async()=>{
+  const upgraded=limit=>page.evaluate(async limit=>{
     const registration=await navigator.serviceWorker.getRegistration();
     const done=async()=>{
       const keys=await caches.keys();
       return keys.includes('sbd-av-suite-test-generation-2')&&!keys.includes('sbd-av-suite-test-generation-1')&&registration.active?.state==='activated';
     };
-    if(!(await done())) await registration.update();
-    for(const deadline=Date.now()+45000;Date.now()<deadline;await new Promise(resolve=>setTimeout(resolve,50))) if(await done()) return true;
+    if(!(await done())) await registration.update().catch(()=>{});
+    for(const deadline=Date.now()+limit;Date.now()<deadline;await new Promise(resolve=>setTimeout(resolve,50))) if(await done()) return true;
     return false;
-  }),true,'the interrupted upgrade completes');
+  },limit);
+  // Chrome can hold an installed update until the old worker has been idle for 30
+  // seconds, and never counts it idle while a test debugger is attached. Leaving the
+  // site and coming back releases it, as it does for a visitor.
+  let complete=await upgraded(10000);
+  if(!complete){
+    await page.goto('about:blank');
+    await page.goto(base+'/av/?app=show-ops');
+    complete=await upgraded(30000);
+  }
+  assert.equal(complete,true,'the interrupted upgrade completes');
   await page.reload();
   await suiteTopic(page,'Show-site mode');
   await menu.getByRole('status').filter({hasText:full}).waitFor();

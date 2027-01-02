@@ -354,14 +354,14 @@ Source: the open rows in [`docs/user-journeys.md`](docs/user-journeys.md). Outsi
   - `done_when:` In Show Ops, a button fills the rider from the plot saved by StagePlotter without a file, never changes that plot, and explains a missing, empty or unreadable plot. A browser test proves it with a plot made in StagePlotter.
   - `notes:` Journey 14. Same pattern as the saved Audio plan button. Files: `apps/show-ops/src/TechRider.tsx`, `scripts/av_tech_rider.test.mjs`, the `av/` build. Done January 2, 2027: 10 of 10 release jobs passed in [run 53246900376](https://github.com/DaveHomeAssist/avbydave/actions/runs/53246900376) and the button is in the live console build.
 
-- [ ] **Q-049** — (P2) Prove the Show Timer stage view and the simple tools offline
-  - `status:` `claimed`
+- [x] **Q-049** — (P2) Prove the Show Timer stage view and the simple tools offline
+  - `status:` `done`
   - `claimed_by:` `claude:cloud-thread`
   - `claimed_at:` `2027-01-01T23:15:19-05:00`
-  - `lease_until:` `2027-01-02T01:15:19-05:00`
-  - `branch_or_pr:` `claude/project-thread-laakb8`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `99aebb7`
   - `done_when:` Browser checks that run on each push to main prove journey 12 (countdown, warning, danger and overrun states, stage view in and out) and journey 22 (Cue Sheet, Teleprompter, Show Timer, StagePlotter, Learn and Equipment Lab reopen offline after one visit). Any defect found is fixed.
-  - `notes:` Journeys 12 and 22 had no or partial automated proof. Chromium only; not a physical phone result.
+  - `notes:` Journeys 12 and 22 had no or partial automated proof. Chromium only; not a physical phone result. Defect found and fixed: five tools never saved themselves for offline use on a direct first visit. Learn is saved by a visit to any tool, not by opening only an article, to spare readers a download of about 15 MB. Done January 2, 2027: 10 of 10 release jobs passed in [run 53247867387](https://github.com/DaveHomeAssist/avbydave/actions/runs/53247867387).
 
 - [ ] **Q-050** — (P2) Measure the teleprompter's scroll, pause and pace
   - `status:` `claimed`
@@ -380,6 +380,15 @@ Source: the open rows in [`docs/user-journeys.md`](docs/user-journeys.md). Outsi
   - `branch_or_pr:` `claude/project-thread-laakb8`
   - `done_when:` `npm audit` reports 0 vulnerabilities, the checks pass, and the built files do not change.
   - `notes:` `ws` (high, 4 advisories) and `semver` (moderate), both build and test tools only. Lock file change.
+
+- [ ] **Q-052** — (P1) Let an offline update take over while a page is open
+  - `status:` `claimed`
+  - `claimed_by:` `claude:cloud-thread`
+  - `claimed_at:` `2027-01-01T23:59:49-05:00`
+  - `lease_until:` `2027-01-02T01:59:49-05:00`
+  - `branch_or_pr:` `claude/project-thread-laakb8`
+  - `done_when:` After an interrupted update, an open page finishes the next one within its 45 second limit, and the show-site upgrade check passes however the timing falls.
+  - `notes:` Found when that check failed in [run 53248136391](https://github.com/DaveHomeAssist/avbydave/actions/runs/53248136391), which released nothing. The page asked the old worker for its version every second, which kept it busy. In plain Chromium the old code stuck for over 50 seconds; now about 35 at worst, Chrome's own idle limit. Files: `js/av-offline.js`, `scripts/av_show_site.test.mjs`.
 
 ## Scheduled publishing
 

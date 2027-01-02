@@ -541,7 +541,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20270101-tools-save-offline',
+    version:'v20270102-quiet-upgrade',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
